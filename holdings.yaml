@@ -1,0 +1,9 @@
+# Your holdings — edit this list. Tickers only; no amounts or account numbers needed.
+# Stocks/ETFs use their exchange ticker; crypto uses its symbol (e.g. BTC, ETH).
+stocks:
+  - AAPL
+  - MSFT
+  - NVDA
+crypto:
+  - BTC
+  - ETH
