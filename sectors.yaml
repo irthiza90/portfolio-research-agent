@@ -1,0 +1,21 @@
+# Sectors the outlook covers. Each is tracked by an ETF (a fund that follows the sector).
+# The scorecard uses the ETF's price to check each call. Edit freely.
+benchmark: SPY   # S&P 500, for context
+
+sectors:
+  - {id: ai_chips,      name: "AI & semiconductors",        etf: SMH,     examples: [NVDA, AMD, TSM, AVGO]}
+  - {id: big_tech,      name: "Big tech & software",        etf: XLK,     examples: [MSFT, AAPL, ORCL, CRM]}
+  - {id: communication, name: "Internet & media",           etf: XLC,     examples: [GOOGL, META, NFLX]}
+  - {id: autos,         name: "Autos & EVs",                etf: CARZ,    examples: [TSLA, GM, F, TM]}
+  - {id: retail,        name: "Retail & consumer spending", etf: XLY,     examples: [AMZN, HD, LOW, NKE]}
+  - {id: homebuilders,  name: "Housing & home improvement", etf: XHB,     examples: [HD, LOW, DHI, LEN]}
+  - {id: staples,       name: "Consumer staples",           etf: XLP,     examples: [WMT, COST, PG, KO]}
+  - {id: healthcare,    name: "Healthcare & pharma",        etf: XLV,     examples: [LLY, UNH, JNJ, PFE]}
+  - {id: banks,         name: "Banks & finance",            etf: XLF,     examples: [JPM, BAC, GS, V]}
+  - {id: energy,        name: "Oil & energy",               etf: XLE,     examples: [XOM, CVX, COP]}
+  - {id: utilities,     name: "Utilities & power",          etf: XLU,     examples: [NEE, DUK, VST, CEG]}
+  - {id: industrials,   name: "Industrials & transport",    etf: XLI,     examples: [CAT, GE, UPS, BA]}
+  - {id: defense,       name: "Defense & aerospace",        etf: ITA,     examples: [LMT, RTX, NOC, GD]}
+  - {id: materials,     name: "Materials & metals",         etf: XLB,     examples: [FCX, NEM, LIN]}
+  - {id: china,         name: "China & emerging markets",   etf: FXI,     examples: [BABA, PDD, BIDU]}
+  - {id: crypto,        name: "Crypto",                     etf: BTC-USD, examples: [BTC, ETH, COIN, MSTR]}

@@ -1,0 +1,25 @@
+# Free headline feeds the outlook reads. No API key needed.
+# Google News searches pull from hundreds of outlets; "when:3d" means the last 3 days.
+google_news_queries:
+  - stock market
+  - sanctions OR tariffs OR export controls
+  - AI data center OR AI chips OR AI infrastructure
+  - Federal Reserve OR inflation OR interest rates
+  - geopolitical risk markets OR war markets OR ceasefire
+  - White House OR Congress OR Supreme Court economy
+  - China trade OR Taiwan
+  - oil prices OR OPEC
+  - earnings OR guidance OR layoffs
+  - cryptocurrency OR bitcoin regulation
+
+cnbc_feeds:
+  US top news: 100003114
+  World: 100727362
+  Economy: 20910258
+  Tech: 19854910
+  Finance: 10000664
+  Energy: 19836768
+  Health: 10000108
+  Earnings: 15839135
+
+max_headlines: 250   # cap so each run stays cheap

@@ -1,0 +1,38 @@
+name: Sunday sector outlook
+
+on:
+  schedule:
+    - cron: "0 23 * * 0"  # Sunday 23:00 UTC = 6pm New York, when futures open
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python outlook.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: python build_dashboard.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outlook/ docs/
+          git diff --cached --quiet && exit 0
+          git commit -m "Sunday sector outlook $(date -u +%F)"
+          git pull --rebase
+          git push

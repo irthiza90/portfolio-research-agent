@@ -14,6 +14,9 @@ import markdown
 ROOT = pathlib.Path(__file__).parent
 REPORTS = ROOT / "reports"
 OUT = ROOT / "docs" / "index.html"
+OUTLOOKS = ROOT / "outlook"
+SCORECARDS = ROOT / "scorecards"
+LESSONS = ROOT / "lessons.md"
 
 SECTION_RE = re.compile(r"^##\s+(.+?)\s+\(([A-Z0-9.\-]{1,10})\)\s*$", re.M)
 MOVE_RE = re.compile(r"\*\*Price move this week:?\*\*:?\s*\*\*(?:about\s+|~)?([−\-+]?\d+(?:\.\d+)?)%", re.I)
@@ -53,6 +56,24 @@ def load_reports() -> list:
             "html": md_to_html(body),
         })
     return reports
+
+
+def load_json_dir(folder: pathlib.Path) -> list:
+    return [json.loads(f.read_text()) for f in sorted(folder.glob("*.json"), reverse=True)]
+
+
+def load_outlooks() -> list:
+    out = []
+    for o in load_json_dir(OUTLOOKS):
+        # Keep the page light: headline titles, outlets and links only.
+        o["headlines"] = [{k: h.get(k) for k in ("title", "outlet", "link")} for h in o.get("headlines", [])]
+        out.append(o)
+    return out
+
+
+def load_sectors() -> list:
+    import yaml
+    return yaml.safe_load((ROOT / "sectors.yaml").read_text())["sectors"]
 
 
 PAGE = """<!DOCTYPE html>
@@ -106,6 +127,29 @@ main { padding: 24px 32px 64px; max-width: 980px; min-width: 0; }
 table.history td.num, table.history th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .section-title { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 28px 0 10px; }
 .empty { color: var(--muted); padding: 40px; text-align: center; }
+nav h2 + div { margin-bottom: 18px; }
+.mood { display: flex; gap: 14px; align-items: flex-start; }
+.chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--chip); color: var(--muted); white-space: nowrap; }
+.chip.up { background: color-mix(in srgb, var(--up) 16%, transparent); color: var(--up); }
+.chip.down { background: color-mix(in srgb, var(--down) 16%, transparent); color: var(--down); }
+.heat { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+.cell { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--panel); cursor: pointer; }
+.cell .nm { font-weight: 600; font-size: 13px; line-height: 1.3; min-height: 34px; }
+.cell .etf { color: var(--muted); font-size: 11px; }
+.cell .call { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.cell .res { font-size: 12px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.ok { color: var(--up); font-weight: 700; } .bad { color: var(--down); font-weight: 700; }
+.banner { background: var(--chip); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; }
+table.grid { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.grid th, table.grid td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+table.grid th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+table.grid td.num, table.grid th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.hl td { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.event { padding: 10px 0; border-bottom: 1px solid var(--line); } .event:last-child { border-bottom: 0; }
+.event .imp { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+details summary { cursor: pointer; color: var(--accent); }
+.headlines li { margin: 2px 0; font-size: 14px; } .headlines .o { color: var(--muted); font-size: 12px; }
+.note { color: var(--muted); font-size: 13px; }
 @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } nav { border-right: 0; border-bottom: 1px solid var(--line); }
   nav a { display: inline-block; } nav a .tag { float: none; margin-left: 6px; } main { padding: 16px; } .card { padding: 4px 16px 16px; } }
 </style>
@@ -113,15 +157,22 @@ table.history td.num, table.history th.num { text-align: right; font-variant-num
 <body>
 <header>
   <h1>Portfolio research</h1>
-  <span class="meta">__COUNT__ weekly report(s) · last built __BUILT__ · informational only, not financial advice</span>
+  <span class="meta">last built __BUILT__ · informational only, not financial advice</span>
 </header>
 <div class="layout">
-  <nav><h2>Reports</h2><div id="list"></div></nav>
+  <nav><h2>Sector outlook</h2><div id="olist"></div><h2>Holdings reports</h2><div id="list"></div></nav>
   <main id="main"></main>
 </div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
-const reports = JSON.parse(document.getElementById("data").textContent);
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const reports = DATA.reports, outlooks = DATA.outlooks, cards = DATA.scorecards, sectors = DATA.sectors;
+const sectorName = id => (sectors.find(s => s.id === id) || {name: id}).name;
+const sectorEtf = id => (sectors.find(s => s.id === id) || {}).etf || "";
+const cardFor = d => cards.find(c => c.outlook_date === d);
+const arrow = d => d === "up" ? "▲" : d === "down" ? "▼" : "●";
+const dirCls = d => d === "up" ? "up" : d === "down" ? "down" : "flat";
+const safeUrl = u => /^https?:/.test(u || "") ? u : "#";
 const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, {day: "numeric", month: "short", year: "numeric"});
 const cls = p => p == null ? "flat" : p > 0 ? "up" : p < 0 ? "down" : "flat";
 const fmtPct = p => p == null ? "–" : (p > 0 ? "+" : p < 0 ? "−" : "") + Math.abs(p).toFixed(1) + "%";
@@ -141,21 +192,98 @@ function historyTable() {
     <div class="card" style="padding:8px 16px"><table class="history"><tr><th>Asset</th>${head}</tr>${rows}</table></div>`;
 }
 
-function render() {
-  const list = document.getElementById("list"), main = document.getElementById("main");
-  if (!reports.length) { main.innerHTML = '<div class="empty">No reports yet. They appear here after the weekly workflow runs.</div>'; return; }
-  const wanted = location.hash.slice(1);
-  const r = reports.find(x => x.date === wanted) || reports[0];
-  list.innerHTML = reports.map((x, i) =>
-    `<a href="#${x.date}" class="${x === r ? "active" : ""}">${fmtDate(x.date)}${i === 0 ? '<span class="tag">latest</span>' : ""}</a>`).join("");
+function heatStyle(c) {
+  if (c.direction === "neutral") return "";
+  const a = Math.round(8 + (c.probability - 50) / 45 * 30);
+  const v = c.direction === "up" ? "--up" : "--down";
+  return `background: color-mix(in srgb, var(${v}) ${a}%, var(--panel)); border-color: color-mix(in srgb, var(${v}) 40%, var(--line));`;
+}
+
+function outlookView(o) {
+  const card = cardFor(o.date);
+  const res = id => card ? card.results.find(r => r.sector_id === id) : null;
+  const mood = o.market_mood || {};
+  let h = `<div class="section-title">Outlook from ${fmtDate(o.date)} · Friday close → Tuesday close</div>`;
+  h += `<div class="card" style="padding:16px 20px"><div class="mood"><span class="chip ${dirCls(mood.direction)}">Market: ${esc(mood.direction || "?")}</span><div>${esc(mood.summary || "")}</div></div></div>`;
+  if (card) {
+    h += `<div class="section-title">Result</div><div class="banner"><b>${card.summary.correct} of ${card.summary.scored} calls right (${card.summary.hit_rate}%)</b> · S&amp;P 500 ${fmtPct(card.benchmark_move)} from ${fmtDate(card.window.base)} to ${fmtDate(card.window.tuesday)} · Brier score ${card.summary.brier} (lower is better; 0.25 = coin flip)</div>`;
+  } else {
+    h += `<div class="banner">Not scored yet. The scorecard runs after Tuesday's close.</div>`;
+  }
+  h += `<div class="section-title">Sector calls · probability the call is right</div><div class="heat">` + o.sectors.map((c, i) => {
+    const r = res(c.sector_id);
+    const result = r && r.correct !== null ? `<div class="res">actual ${fmtPct(r.move)} <span class="${r.correct ? "ok" : "bad"}">${r.correct ? "✓" : "✗"}</span></div>` : "";
+    return `<div class="cell" style="${heatStyle(c)}" data-row="${i}"><div class="nm">${esc(sectorName(c.sector_id))}</div><div class="etf">${esc(sectorEtf(c.sector_id))}</div>
+      <div class="call ${dirCls(c.direction)}">${arrow(c.direction)} ${c.probability}%</div>${result}</div>`;
+  }).join("") + `</div>`;
+  h += `<div class="section-title">Why · click a sector above to jump here</div><div class="card" style="padding:4px 12px; overflow-x:auto"><table class="grid">
+    <tr><th>Sector</th><th>Call</th><th>Drivers</th><th>Watch</th><th>What would change it</th></tr>` +
+    o.sectors.map((c, i) => `<tr id="row${i}"><td><b>${esc(sectorName(c.sector_id))}</b></td>
+      <td class="num ${dirCls(c.direction)}">${arrow(c.direction)} ${esc(c.direction)} ${c.probability}%</td>
+      <td>${esc(c.drivers)}</td><td>${c.watch.map(esc).join(", ")}</td><td class="note">${esc(c.what_would_change)}</td></tr>`).join("") + `</table></div>`;
+  h += `<div class="section-title">Key events</div><div class="card" style="padding:4px 20px">` + (o.key_events || []).map(e =>
+    `<div class="event"><span class="chip">${esc(e.category.replace(/_/g, " "))}</span> ${esc(e.event)}
+      <div class="imp">${e.impacts.map(i => `<span class="chip ${dirCls(i.direction)}" title="${esc(i.reason)}">${arrow(i.direction)} ${esc(sectorName(i.sector_id))} · ${esc(i.strength)}</span>`).join("")}</div></div>`).join("") + `</div>`;
+  if (o.caveats) h += `<div class="section-title">Caveats</div><div class="card note" style="padding:12px 20px">${esc(o.caveats)}</div>`;
+  h += `<div class="section-title">Headlines read (${o.headlines.length})</div><div class="card" style="padding:12px 20px"><details><summary>Show all headlines</summary><ol class="headlines">` +
+    o.headlines.map(x => `<li><a target="_blank" rel="noopener" href="${esc(safeUrl(x.link))}">${esc(x.title)}</a> <span class="o">${esc(x.outlet || "")}</span></li>`).join("") + `</ol></details></div>`;
+  return h;
+}
+
+function trackView() {
+  let h = `<div class="section-title">Track record</div>`;
+  if (!cards.length) return h + `<div class="card empty">No scored weeks yet. The first scorecard appears after the first outlook's Tuesday close.</div>` + lessonsBlock();
+  const all = cards.flatMap(c => c.results.filter(r => r.correct !== null));
+  const hit = all.filter(r => r.correct).length;
+  h += `<div class="banner"><b>Overall: ${hit} of ${all.length} calls right (${(hit / all.length * 100).toFixed(1)}%)</b> over ${cards.length} week(s). Small samples are noisy, so give it 8–12 weeks before trusting the numbers.</div>`;
+  h += `<div class="card" style="padding:4px 12px; overflow-x:auto"><table class="grid"><tr><th>Outlook</th><th class="num">Right</th><th class="num">Hit rate</th><th class="num">Brier</th><th class="num">S&amp;P 500</th></tr>` +
+    cards.map(c => `<tr><td><a href="#outlook/${c.outlook_date}">${fmtDate(c.outlook_date)}</a></td><td class="num">${c.summary.correct}/${c.summary.scored}</td><td class="num">${c.summary.hit_rate}%</td><td class="num">${c.summary.brier}</td><td class="num ${cls(c.benchmark_move)}">${fmtPct(c.benchmark_move)}</td></tr>`).join("") + `</table></div>`;
+  const buckets = [[50, 59], [60, 69], [70, 79], [80, 95]].map(([lo, hi]) => {
+    const rs = all.filter(r => r.probability >= lo && r.probability <= hi);
+    return {lo, hi, n: rs.length, rate: rs.length ? rs.filter(r => r.correct).length / rs.length * 100 : null};
+  });
+  h += `<div class="section-title">Calibration · when it says X%, is it right X% of the time?</div><div class="card" style="padding:4px 12px"><table class="grid"><tr><th>Stated probability</th><th class="num">Calls</th><th class="num">Actually right</th></tr>` +
+    buckets.map(b => `<tr><td>${b.lo}–${b.hi}%</td><td class="num">${b.n}</td><td class="num">${b.rate == null ? "–" : b.rate.toFixed(0) + "%"}</td></tr>`).join("") + `</table></div>`;
+  const bySector = sectors.map(s => {
+    const rs = all.filter(r => r.sector_id === s.id);
+    return {s, n: rs.length, k: rs.filter(r => r.correct).length};
+  }).filter(x => x.n).sort((a, b) => b.k / b.n - a.k / a.n);
+  h += `<div class="section-title">By sector</div><div class="card" style="padding:4px 12px"><table class="grid"><tr><th>Sector</th><th class="num">Right</th><th class="num">Hit rate</th></tr>` +
+    bySector.map(x => `<tr><td>${esc(x.s.name)}</td><td class="num">${x.k}/${x.n}</td><td class="num">${(x.k / x.n * 100).toFixed(0)}%</td></tr>`).join("") + `</table></div>`;
+  return h + lessonsBlock();
+}
+
+function lessonsBlock() {
+  return `<div class="section-title">Lessons learned · read by every new outlook</div><div class="card">${DATA.lessons_html || "<p class='note'>No lessons yet. They are written after each scorecard.</p>"}</div>`;
+}
+
+function reportView(r) {
   const tiles = r.moves.map((m, i) =>
-    `<a class="tile" href="#${r.date}" data-sec="${i}"><div class="t">${esc(m.ticker)}</div><div class="n">${esc(m.name)}</div>
+    `<a class="tile" href="#report/${r.date}" data-sec="${i}"><div class="t">${esc(m.ticker)}</div><div class="n">${esc(m.name)}</div>
      <div class="p ${cls(m.pct)}">${fmtPct(m.pct)}</div></a>`).join("");
-  main.innerHTML =
-    (tiles ? `<div class="section-title">Week ending ${fmtDate(r.date)} · price move</div><div class="tiles">${tiles}</div>` : "") +
+  return (tiles ? `<div class="section-title">Week ending ${fmtDate(r.date)} · price move</div><div class="tiles">${tiles}</div>` : "") +
     (r === reports[0] ? historyTable() : "") +
     `<div class="section-title">Full report</div><div class="card" id="report">${r.html}</div>`;
-  // Tiles jump to that asset's section in the report.
+}
+
+function render() {
+  const list = document.getElementById("list"), olist = document.getElementById("olist"), main = document.getElementById("main");
+  let [kind, date] = location.hash.slice(1).split("/");
+  if (!kind) kind = outlooks.length ? "outlook" : "report";
+  const o = kind === "outlook" ? (outlooks.find(x => x.date === date) || outlooks[0]) : null;
+  const r = kind === "report" ? (reports.find(x => x.date === date) || reports[0]) : null;
+  olist.innerHTML = outlooks.map((x, i) => `<a href="#outlook/${x.date}" class="${x === o ? "active" : ""}">${fmtDate(x.date)}${i === 0 ? '<span class="tag">latest</span>' : ""}</a>`).join("") +
+    `<a href="#track" class="${kind === "track" ? "active" : ""}">Track record &amp; lessons</a>`;
+  list.innerHTML = reports.map((x, i) => `<a href="#report/${x.date}" class="${x === r ? "active" : ""}">${fmtDate(x.date)}${i === 0 ? '<span class="tag">latest</span>' : ""}</a>`).join("") || '<span class="note" style="padding:0 10px">None yet</span>';
+  if (kind === "track") main.innerHTML = trackView();
+  else if (o) main.innerHTML = outlookView(o);
+  else if (r) main.innerHTML = reportView(r);
+  else main.innerHTML = '<div class="empty">Nothing here yet. Outlooks and reports appear after the workflows run.</div>';
+  main.querySelectorAll(".cell").forEach(el => el.addEventListener("click", () => {
+    const row = document.getElementById("row" + el.dataset.row);
+    main.querySelectorAll("tr.hl").forEach(t => t.classList.remove("hl"));
+    if (row) { row.classList.add("hl"); row.scrollIntoView({behavior: "smooth", block: "center"}); }
+  }));
   main.querySelectorAll(".tile").forEach(el => el.addEventListener("click", e => {
     e.preventDefault();
     const m = r.moves[+el.dataset.sec];
@@ -176,13 +304,20 @@ def main() -> None:
     import datetime
 
     reports = load_reports()
-    data = json.dumps(reports).replace("</", "<\\/")  # keep it safe inside <script>
+    outlooks = load_outlooks()
+    bundle = {
+        "reports": reports,
+        "outlooks": outlooks,
+        "scorecards": load_json_dir(SCORECARDS),
+        "sectors": load_sectors(),
+        "lessons_html": md_to_html(LESSONS.read_text()) if LESSONS.exists() else "",
+    }
+    data = json.dumps(bundle).replace("</", "<\\/")  # keep it safe inside <script>
     page = (PAGE.replace("__DATA__", data)
-                .replace("__COUNT__", str(len(reports)))
                 .replace("__BUILT__", html.escape(datetime.datetime.now(datetime.timezone.utc).strftime("%d %b %Y %H:%M UTC"))))
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(page)
-    print(f"Dashboard built: {OUT} ({len(reports)} report(s))")
+    print(f"Dashboard built: {OUT} ({len(reports)} report(s), {len(outlooks)} outlook(s))")
 
 
 if __name__ == "__main__":
