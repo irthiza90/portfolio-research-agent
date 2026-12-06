@@ -76,7 +76,7 @@ def load_sectors() -> list:
     return yaml.safe_load((ROOT / "sectors.yaml").read_text())["sectors"]
 
 
-PAGE = """<!DOCTYPE html>
+PAGE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -150,6 +150,9 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 details summary { cursor: pointer; color: var(--accent); }
 .headlines li { margin: 2px 0; font-size: 14px; } .headlines .o { color: var(--muted); font-size: 12px; }
 .note { color: var(--muted); font-size: 13px; }
+.synopsis { border-left: 4px solid var(--accent); }
+.synopsis ul { padding-left: 20px; } .synopsis li { margin: 6px 0; }
+a.jump { color: var(--accent); white-space: nowrap; font-size: 13px; margin-left: 4px; }
 @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } nav { border-right: 0; border-bottom: 1px solid var(--line); }
   nav a { display: inline-block; } nav a .tag { float: none; margin-left: 6px; } main { padding: 16px; } .card { padding: 4px 16px 16px; } }
 </style>
@@ -199,12 +202,41 @@ function heatStyle(c) {
   return `background: color-mix(in srgb, var(${v}) ${a}%, var(--panel)); border-color: color-mix(in srgb, var(${v}) 40%, var(--line));`;
 }
 
+function synopsisView(o) {
+  const card = cardFor(o.date);
+  const res = id => card ? card.results.find(r => r.sector_id === id) : null;
+  const group = dir => o.sectors.filter(c => c.direction === dir).sort((a, b) => b.probability - a.probability);
+  const item = c => {
+    const r = res(c.sector_id);
+    const mark = r && r.correct !== null ? ` <span class="${r.correct ? "ok" : "bad"}">${r.correct ? "✓" : "✗"} ${fmtPct(r.move)}</span>` : "";
+    return `${esc(sectorName(c.sector_id))} (${c.probability}%)${mark}`;
+  };
+  const line = (label, cls, list) => list.length ? `<li><b class="${cls}">${label}:</b> ${list.map(item).join(", ")}</li>` : "";
+  const mood = o.market_mood || {};
+  const firstSentence = (mood.summary || "").split(/(?<=\.)\s/)[0];
+  const drivers = (o.key_events || []).map(e => esc(e.event.replace(/\s*\([\d,\s]+\)/g, "").split(/:\s|;\s/)[0])).join("; ");
+  const probs = o.sectors.map(c => c.probability);
+  const avg = probs.length ? probs.reduce((a, b) => a + b, 0) / probs.length : 0;
+  const confidence = avg < 58 ? "Almost every probability is in the 50s: the system is saying honestly that the signals are weak or mixed."
+    : avg < 68 ? "Probabilities are mostly in the 50s and 60s: some clear signals, but plenty of uncertainty."
+    : "Several high-confidence calls: the news points strongly one way this week.";
+  const scored = cards.length ? `It has ${cards.length} scored week(s) so far — see Track record.` : "There is no track record yet, so treat these as uncalibrated.";
+  let h = `<div class="section-title" id="synopsis">Synopsis · what it says for Monday and Tuesday</div><div class="card synopsis" style="padding:14px 24px">`;
+  h += `<p><b>Overall mood: <span class="${dirCls(mood.direction)}">${esc(mood.direction || "?")}</span>.</b> ${esc(firstSentence)}</p><ul>`;
+  h += line("Leaning down", "down", group("down")) + line("Leaning up", "up", group("up")) + line("No clear direction", "flat", group("neutral"));
+  h += `</ul>`;
+  if (drivers) h += `<p><b>Main drivers:</b> ${drivers}.</p>`;
+  if (card) h += `<p><b>Result:</b> ${card.summary.correct} of ${card.summary.scored} calls were right (${card.summary.hit_rate}%), while the S&amp;P 500 moved ${fmtPct(card.benchmark_move)}.</p>`;
+  h += `<p class="note"><b>How to read it:</b> ${confidence} ${scored} Informational analysis, not trading advice.</p></div>`;
+  return h;
+}
+
 function outlookView(o) {
   const card = cardFor(o.date);
   const res = id => card ? card.results.find(r => r.sector_id === id) : null;
   const mood = o.market_mood || {};
   let h = `<div class="section-title">Outlook from ${fmtDate(o.date)} · Friday close → Tuesday close</div>`;
-  h += `<div class="card" style="padding:16px 20px"><div class="mood"><span class="chip ${dirCls(mood.direction)}">Market: ${esc(mood.direction || "?")}</span><div>${esc(mood.summary || "")}</div></div></div>`;
+  h += `<div class="card" style="padding:16px 20px"><div class="mood"><span class="chip ${dirCls(mood.direction)}">Market: ${esc(mood.direction || "?")}</span><div>${esc(mood.summary || "")} <a href="#" class="jump">Plain-English summary ↓</a></div></div></div>`;
   if (card) {
     h += `<div class="section-title">Result</div><div class="banner"><b>${card.summary.correct} of ${card.summary.scored} calls right (${card.summary.hit_rate}%)</b> · S&amp;P 500 ${fmtPct(card.benchmark_move)} from ${fmtDate(card.window.base)} to ${fmtDate(card.window.tuesday)} · Brier score ${card.summary.brier} (lower is better; 0.25 = coin flip)</div>`;
   } else {
@@ -227,6 +259,7 @@ function outlookView(o) {
   if (o.caveats) h += `<div class="section-title">Caveats</div><div class="card note" style="padding:12px 20px">${esc(o.caveats)}</div>`;
   h += `<div class="section-title">Headlines read (${o.headlines.length})</div><div class="card" style="padding:12px 20px"><details><summary>Show all headlines</summary><ol class="headlines">` +
     o.headlines.map(x => `<li><a target="_blank" rel="noopener" href="${esc(safeUrl(x.link))}">${esc(x.title)}</a> <span class="o">${esc(x.outlet || "")}</span></li>`).join("") + `</ol></details></div>`;
+  h += synopsisView(o);
   return h;
 }
 
@@ -279,6 +312,11 @@ function render() {
   else if (o) main.innerHTML = outlookView(o);
   else if (r) main.innerHTML = reportView(r);
   else main.innerHTML = '<div class="empty">Nothing here yet. Outlooks and reports appear after the workflows run.</div>';
+  main.querySelectorAll("a.jump").forEach(el => el.addEventListener("click", e => {
+    e.preventDefault();
+    const t = document.getElementById("synopsis");
+    if (t) t.scrollIntoView({behavior: "smooth"});
+  }));
   main.querySelectorAll(".cell").forEach(el => el.addEventListener("click", () => {
     const row = document.getElementById("row" + el.dataset.row);
     main.querySelectorAll("tr.hl").forEach(t => t.classList.remove("hl"));
