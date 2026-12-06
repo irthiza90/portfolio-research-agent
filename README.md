@@ -36,3 +36,13 @@ Edit the `cron` line in `.github/workflows/weekly-research.yml`. The default is
 
 Each run makes one Claude request with up to 40 web searches. Expect roughly a few dimes
 to a couple of dollars per run, depending on how many tickers you hold.
+
+## Dashboard
+
+After each run, `build_dashboard.py` rebuilds `docs/index.html`: one static page with every
+report, a price-move tile per holding, and a week-by-week history table. To view it on your
+Mac, pull the latest changes and open the file:
+
+```bash
+git pull && open docs/index.html
+```
