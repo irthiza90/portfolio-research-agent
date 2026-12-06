@@ -94,6 +94,9 @@ details summary { cursor: pointer; color: var(--accent); }
 .tks { display: flex; flex-wrap: wrap; gap: 5px; }
 .tk { display: inline-flex; gap: 5px; align-items: baseline; padding: 3px 8px; border-radius: 7px; background: var(--chip); font-size: 12px; white-space: nowrap; }
 .tk b { font-size: 12px; } .tk span { color: var(--muted); }
+a.tk { text-decoration: none; color: inherit; } a.tk:hover { outline: 1px solid var(--accent); }
+.knock { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
+.knock .lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
 .tk.hit { outline: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 15%, var(--panel)); }
 .tk.up { background: color-mix(in srgb, var(--up) 15%, var(--panel)); } .tk.up b { color: var(--up); }
 .tk.down { background: color-mix(in srgb, var(--down) 15%, var(--panel)); } .tk.down b { color: var(--down); }
@@ -113,7 +116,7 @@ input.search { width: 100%; max-width: 520px; padding: 10px 14px; border-radius:
 <header>
   <h1>Portfolio research</h1>
   <nav class="tabs" id="tabs"></nav>
-  <span class="meta">last built 06 Dec 2026 21:33 UTC · informational only, not financial advice</span>
+  <span class="meta">last built 06 Dec 2026 21:39 UTC · informational only, not financial advice</span>
 </header>
 <div class="layout">
   <nav><h2>Sector outlook</h2><div id="olist"></div><h2>Supply chains</h2><div id="clist"></div><h2>Holdings reports</h2><div id="list"></div></nav>
@@ -179,6 +182,10 @@ function synopsisView(o) {
   h += line("Leaning down", "down", group("down")) + line("Leaning up", "up", group("up")) + line("No clear direction", "flat", group("neutral"));
   h += `</ul>`;
   if (drivers) h += `<p><b>Main drivers:</b> ${drivers}.</p>`;
+  const knocks = {};
+  (o.key_events || []).forEach(e => (e.knock_on || []).forEach(k => { knocks[k.ticker + k.direction] = k; }));
+  const kl = Object.values(knocks);
+  if (kl.length) h += `<p><b>Knock-on effects to watch (supply chain):</b></p><div class="knock">${kl.map(knockChip).join("")}</div>`;
   if (card) h += `<p><b>Result:</b> ${card.summary.correct} of ${card.summary.scored} calls were right (${card.summary.hit_rate}%), while the S&amp;P 500 moved ${fmtPct(card.benchmark_move)}.</p>`;
   h += `<p class="note"><b>How to read it:</b> ${confidence} ${scored} Informational analysis, not trading advice.</p></div>`;
   return h;
@@ -209,7 +216,9 @@ function outlookView(o) {
       <td>${esc(c.drivers)}</td><td>${c.watch.map(esc).join(", ")}</td><td class="note">${esc(c.what_would_change)}</td></tr>`).join("") + `</table></div>`;
   h += `<div class="section-title">Key events</div><div class="card" style="padding:4px 20px">` + (o.key_events || []).map(e =>
     `<div class="event"><span class="chip">${esc(e.category.replace(/_/g, " "))}</span> ${esc(e.event)}
-      <div class="imp">${e.impacts.map(i => `<span class="chip ${dirCls(i.direction)}" title="${esc(i.reason)}">${arrow(i.direction)} ${esc(sectorName(i.sector_id))} · ${esc(i.strength)}</span>`).join("")}</div></div>`).join("") + `</div>`;
+      <div class="imp">${e.impacts.map(i => `<span class="chip ${dirCls(i.direction)}" title="${esc(i.reason)}">${arrow(i.direction)} ${esc(sectorName(i.sector_id))} · ${esc(i.strength)}</span>`).join("")}</div>
+      ${(e.knock_on || []).length ? `<div class="knock"><span class="lbl">Knock-on via supply chain:</span>${e.knock_on.map(knockChip).join("")}</div>
+      <ul class="note" style="margin:4px 0 0; padding-left:18px">${e.knock_on.map(k => `<li><b>${esc(k.ticker)}</b>: ${esc(k.reason)}</li>`).join("")}</ul>` : ""}</div>`).join("") + `</div>`;
   if (o.caveats) h += `<div class="section-title">Caveats</div><div class="card note" style="padding:12px 20px">${esc(o.caveats)}</div>`;
   h += `<div class="section-title">Headlines read (${o.headlines.length})</div><div class="card" style="padding:12px 20px"><details><summary>Show all headlines</summary><ol class="headlines">` +
     o.headlines.map(x => `<li><a target="_blank" rel="noopener" href="${esc(safeUrl(x.link))}">${esc(x.title)}</a> <span class="o">${esc(x.outlet || "")}</span></li>`).join("") + `</ol></details></div>`;
@@ -261,6 +270,13 @@ const allCompanies = () => {
   return map;
 };
 const coName = t => (allCompanies()[t] || {}).n || "";
+const chainLink = t => { const c = allCompanies()[t]; return c ? `#chains/${c.where[0].chain.id}/${encodeURIComponent(t)}` : null; };
+function knockChip(k) {
+  const href = chainLink(k.ticker), name = coName(k.ticker);
+  const inner = `<b>${esc(k.ticker)}</b>${name ? `<span>${esc(name)}</span>` : ""}`;
+  return href ? `<a class="tk ${dirCls(k.direction)}" href="${href}" title="${esc(k.reason)}">${arrow(k.direction)} ${inner}</a>`
+              : `<span class="tk ${dirCls(k.direction)}" title="${esc(k.reason)}">${arrow(k.direction)} ${inner}</span>`;
+}
 const tkChip = (t, n, extra = "") => `<span class="tk ${extra}" title="${esc(n || "")}"><b>${esc(t)}</b>${n ? `<span>${esc(n)}</span>` : ""}</span>`;
 const latestCall = sectorId => {
   const o = outlooks[0];

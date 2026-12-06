@@ -104,6 +104,11 @@ def outlook_schema(sector_ids: list) -> dict:
             "event": {"type": "string"},
             "category": {"type": "string", "enum": CATEGORIES},
             "headline_numbers": {"type": "array", "items": {"type": "integer"}},
+            "knock_on": {"type": "array", "items": obj({
+                "ticker": {"type": "string"},
+                "direction": {"type": "string", "enum": ["up", "down"]},
+                "reason": {"type": "string"},
+            })},
             "impacts": {"type": "array", "items": obj({
                 "sector_id": {"type": "string", "enum": sector_ids},
                 "direction": {"type": "string", "enum": ["up", "down"]},
@@ -138,11 +143,37 @@ be in the 50s and 60s; markets often ignore headlines or have already priced the
 - When the whole market is likely to move together (for example a major government or Fed \
 shock), say so in market_mood and reflect it across sectors.
 - "watch" lists 1-4 tickers in that sector most exposed to the drivers.
+- Use the supply-chain map to trace knock-on effects: when news hits one company or sector, \
+think about its suppliers and customers further along the chain. For each key event, list in \
+"knock_on" 0-6 companies from the map that are likely to move as a side effect, with a short \
+reason (e.g. "Nvidia shipment halt -> TSMC and Micron sell fewer chips/memory"). Only include \
+links that the map or the headlines support, and leave it empty when there are none.
 - Use the lessons and past scorecards provided: if earlier calls of a certain kind were wrong, \
 adjust. Mention in caveats when a lesson changed a call.
 - Headlines can be wrong, duplicated or sensational. Do not invent events that are not in the \
 headlines. Refer to headlines by their numbers.
 - This is informational analysis, not trading advice. Never tell the reader to buy or sell."""
+
+
+def supply_chain_text() -> str:
+    """Compact version of supply_chains.yaml for the prompt."""
+    path = ROOT / "supply_chains.yaml"
+    if not path.exists():
+        return "No supply-chain map available."
+    data = yaml.safe_load(path.read_text())
+    lines = []
+    for c in data["chains"]:
+        lines.append(f"### {c['name']} (sector: {c['sector_id']})")
+        for st in c["stages"]:
+            parts = [f"{g['component']}: " + ", ".join(f"{co['t']} {co['n']}" for co in g["companies"])
+                     for g in st["groups"] if g["companies"]]
+            if parts:
+                lines.append(f"- {st['stage']}: " + " | ".join(parts))
+        for r in c["ripples"]:
+            up = ", ".join(map(str, r["up"])) or "-"
+            down = ", ".join(map(str, r["down"])) or "-"
+            lines.append(f"- If {r['if']}: up {up}; down {down}")
+    return "\n".join(lines)
 
 
 def recent_scorecards(n: int = 4) -> str:
@@ -172,6 +203,7 @@ def run_outlook(headlines: list, sectors: list, today: dt.date) -> dict:
     user = (f"Today is {today:%A %d %B %Y}.\n\n## Sectors\n{sector_text}\n\n"
             f"## Lessons learned from earlier weeks\n{lessons}\n\n"
             f"## Recent scorecards\n{recent_scorecards()}\n\n"
+            f"## Supply-chain map (who supplies whom; typical ripple effects)\n{supply_chain_text()}\n\n"
             f"## Headlines from the last {LOOKBACK_DAYS} days ({len(headlines)})\n{news}\n\n"
             "Give your outlook for every sector listed.")
 
