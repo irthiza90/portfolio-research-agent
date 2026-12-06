@@ -105,10 +105,10 @@ nav a { display: block; padding: 8px 10px; border-radius: 8px; color: var(--text
 nav a:hover { background: var(--chip); }
 nav a.active { background: var(--accent); color: #fff; }
 nav a .tag { float: right; font-size: 11px; opacity: .8; }
-main { padding: 24px 32px 64px; max-width: 980px; min-width: 0; }
+main { padding: 24px 32px 64px; width: 100%; max-width: 1680px; min-width: 0; }
 .card { overflow-wrap: anywhere; }
 .card table { display: block; overflow-x: auto; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
 .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
         text-decoration: none; color: inherit; }
 .tile:hover { border-color: var(--accent); }
@@ -132,9 +132,9 @@ nav h2 + div { margin-bottom: 18px; }
 .chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--chip); color: var(--muted); white-space: nowrap; }
 .chip.up { background: color-mix(in srgb, var(--up) 16%, transparent); color: var(--up); }
 .chip.down { background: color-mix(in srgb, var(--down) 16%, transparent); color: var(--down); }
-.heat { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+.heat { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
 .cell { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--panel); cursor: pointer; }
-.cell .nm { font-weight: 600; font-size: 13px; line-height: 1.3; min-height: 34px; }
+.cell .nm { font-weight: 600; font-size: 14px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cell .etf { color: var(--muted); font-size: 11px; }
 .cell .call { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 2px; }
 .cell .res { font-size: 12px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
@@ -142,6 +142,7 @@ nav h2 + div { margin-bottom: 18px; }
 .banner { background: var(--chip); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; }
 table.grid { border-collapse: collapse; width: 100%; font-size: 14px; }
 table.grid th, table.grid td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+table.grid td:first-child { white-space: nowrap; }
 table.grid th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 table.grid td.num, table.grid th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 tr.hl td { background: color-mix(in srgb, var(--accent) 10%, transparent); }
@@ -245,7 +246,7 @@ function outlookView(o) {
   h += `<div class="section-title">Sector calls · probability the call is right</div><div class="heat">` + o.sectors.map((c, i) => {
     const r = res(c.sector_id);
     const result = r && r.correct !== null ? `<div class="res">actual ${fmtPct(r.move)} <span class="${r.correct ? "ok" : "bad"}">${r.correct ? "✓" : "✗"}</span></div>` : "";
-    return `<div class="cell" style="${heatStyle(c)}" data-row="${i}"><div class="nm">${esc(sectorName(c.sector_id))}</div><div class="etf">${esc(sectorEtf(c.sector_id))}</div>
+    return `<div class="cell" style="${heatStyle(c)}" data-row="${i}"><div class="nm" title="${esc(sectorName(c.sector_id))}">${esc(sectorName(c.sector_id))}</div><div class="etf">${esc(sectorEtf(c.sector_id))}</div>
       <div class="call ${dirCls(c.direction)}">${arrow(c.direction)} ${c.probability}%</div>${result}</div>`;
   }).join("") + `</div>`;
   h += `<div class="section-title">Why · click a sector above to jump here</div><div class="card" style="padding:4px 12px; overflow-x:auto"><table class="grid">
