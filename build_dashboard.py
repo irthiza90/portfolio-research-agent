@@ -16,6 +16,7 @@ REPORTS = ROOT / "reports"
 OUT = ROOT / "docs" / "index.html"
 OUTLOOKS = ROOT / "outlook"
 SCORECARDS = ROOT / "scorecards"
+COMOVE = ROOT / "ai_comove.json"
 LESSONS = ROOT / "lessons.md"
 
 SECTION_RE = re.compile(r"^##\s+(.+?)\s+\(([A-Z0-9.\-]{1,10})\)\s*$", re.M)
@@ -200,7 +201,10 @@ a.tk { text-decoration: none; color: inherit; } a.tk:hover { outline: 1px solid 
 .ripple .lbl { font-size: 12px; font-weight: 700; width: 52px; flex: none; }
 input.search { width: 100%; max-width: 520px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 15px; }
 .results li { margin: 4px 0; font-size: 14px; }
-@media (max-width: 1000px) { .flow { flex-direction: column; } .arrow { transform: rotate(90deg); } }
+.flow.wide { overflow-x: auto; padding-bottom: 8px; } .flow.wide .stage { min-width: 190px; } .flow.wide .tk { white-space: normal; }
+.tk.priv { background: transparent; border: 1px dashed var(--line); } .tk.priv span { font-style: italic; }
+.cm td { vertical-align: middle; } .cmbar { display: inline-block; height: 10px; border-radius: 5px; background: var(--accent); vertical-align: middle; margin-right: 8px; }
+@media (max-width: 1000px) { .flow.wide .stage { min-width: 0; } .flow { flex-direction: column; } .arrow { transform: rotate(90deg); } }
 .synopsis ul { padding-left: 20px; } .synopsis li { margin: 6px 0; }
 @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } nav { border-right: 0; border-bottom: 1px solid var(--line); }
   nav a { display: inline-block; } nav a .tag { float: none; margin-left: 6px; } main { padding: 16px; } .card { padding: 4px 16px 16px; } }
@@ -371,7 +375,9 @@ function knockChip(k) {
   return href ? `<a class="tk ${dirCls(k.direction)}" href="${href}" title="${esc(k.reason)}">${arrow(k.direction)} ${inner}</a>`
               : `<span class="tk ${dirCls(k.direction)}" title="${esc(k.reason)}">${arrow(k.direction)} ${inner}</span>`;
 }
-const tkChip = (t, n, extra = "") => `<span class="tk ${extra}" title="${esc(n || "")}"><b>${esc(t)}</b>${n ? `<span>${esc(n)}</span>` : ""}</span>`;
+const CM = DATA.comove;
+const cmTip = t => { const v = CM && CM.tickers[t]; return v ? ` · moves with NVIDIA: ${v.corr_nvda.toFixed(2)}` + (v.deepseek != null ? ` · DeepSeek day: ${v.deepseek > 0 ? "+" : ""}${v.deepseek}%` : "") : ""; };
+const tkChip = (t, n, extra = "", tip = "") => `<span class="tk ${extra}" title="${esc((n || "") + tip)}"><b>${esc(t)}</b>${n ? `<span>${esc(n)}</span>` : ""}</span>`;
 const latestCall = sectorId => {
   const o = outlooks[0];
   const c = o && o.sectors.find(s => s.sector_id === sectorId);
@@ -407,17 +413,40 @@ function wireSearch() {
   q.focus();
 }
 
+function comoveSection(c) {
+  const pct = v => v == null ? "–" : `<span class="${v < 0 ? "down" : "up"}">${v > 0 ? "+" : ""}${v.toFixed(1)}%</span>`;
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const rows = c.stages.map(st => {
+    const ts = [...new Set(st.groups.flatMap(g => g.companies.map(co => co.t)))].filter(t => CM.tickers[t]);
+    const corr = avg(ts.filter(t => t !== "NVDA").map(t => CM.tickers[t].corr_nvda));
+    const dsl = ts.filter(t => CM.tickers[t].deepseek != null);
+    const worst = dsl.sort((a, b) => CM.tickers[a].deepseek - CM.tickers[b].deepseek)[0];
+    return `<tr><td><b>${esc(st.stage)}</b></td>
+      <td>${corr == null ? "–" : `<span class="cmbar" style="width:${Math.max(2, corr * 120)}px"></span>${corr.toFixed(2)}`}</td>
+      <td>${pct(avg(dsl.map(t => CM.tickers[t].deepseek)))}</td>
+      <td>${worst ? `${tkChip(worst, coName(worst))} ${pct(CM.tickers[worst].deepseek)}` : "–"}</td></tr>`;
+  }).join("");
+  return `<div class="section-title">Do they fall together? · measured from real prices</div>
+    <div class="card" style="padding:14px 20px">
+    <p style="margin:0 0 10px"><b>Moves with NVIDIA</b> runs from 0 (no link) to 1 (moves in lockstep), using daily price changes over the ${esc(CM.period.replace(", daily returns", ""))}. <b>DeepSeek day</b> is 27 Jan 2025, when a cheap Chinese AI model made investors doubt how many chips and how much power AI needs. The S&P 500 fell ${Math.abs(CM.deepseek_spy)}% that day.</p>
+    <table class="cm"><thead><tr><th>Floor of the stack</th><th>Moves with NVIDIA (average)</th><th>DeepSeek day (average)</th><th>Biggest faller</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="note" style="margin:10px 0 0">Reading it: the middle floors (chip making, hardware, power, neoclouds) move most with NVIDIA and fell hardest on DeepSeek day. Software and the companies that pay for AI barely moved, and firms AI might replace tend to move the opposite way. Hover any company above for its own figures. Measured ${esc(fmtDate(CM.as_of))}; re-run <code>comove.py</code> to refresh. Past behaviour, not a forecast.</p></div>`;
+}
+
 function chainView(c, highlight) {
   let h = `<div class="section-title"><a href="#chains">Supply chains</a> › ${esc(c.name)}</div>`;
   h += `<div class="card" style="padding:14px 20px"><div class="mood">${latestCall(c.sector_id) || ""}<div>${esc(c.summary)}</div></div></div>`;
-  h += `<div class="section-title">Lineage · raw materials → suppliers → core companies → customers</div><div class="flow">` +
+  h += `<div class="section-title">${esc(c.flow_label || "Lineage · raw materials → suppliers → core companies → customers")}</div><div class="flow ${c.stages.length > 5 ? "wide" : ""}">` +
     c.stages.map((st, i) => {
       const core = /core/i.test(st.stage);
       return (i ? `<div class="arrow">→</div>` : "") + `<div class="stage ${core ? "core" : ""}"><div class="stage-h">${esc(st.stage)}</div>` +
         st.groups.map(g => `<div class="grp"><div class="c">${esc(g.component)}</div><div class="w">${esc(g.why)}</div><div class="tks">` +
-          (g.companies.length ? g.companies.map(co => tkChip(co.t, co.n, co.t === highlight ? "hit" : "")).join("") : `<span class="note">Not listed companies</span>`) +
+          g.companies.map(co => tkChip(co.t, co.n, co.t === highlight ? "hit" : "", cmTip(co.t))).join("") +
+          (g.private || []).map(n => `<span class="tk priv" title="Private company: not on the stock market"><span>${esc(n)} · private</span></span>`).join("") +
+          (g.companies.length || (g.private || []).length ? "" : `<span class="note">Not listed companies</span>`) +
           `</div></div>`).join("") + `</div>`;
     }).join("") + `</div>`;
+  if (c.id === "ai_stack" && CM) h += comoveSection(c);
   h += `<div class="section-title">Ripple effects · if this happens, who tends to move</div><div class="ripples">` + c.ripples.map(r =>
     `<div class="ripple"><div class="if">If: ${esc(r.if)}</div>` +
     (r.up.length ? `<div class="row"><span class="lbl up">▲ Up</span><div class="tks">${r.up.map(t => tkChip(t, coName(t), "up")).join("")}</div></div>` : "") +
@@ -484,6 +513,7 @@ def main() -> None:
         "scorecards": load_json_dir(SCORECARDS),
         "sectors": load_sectors(),
         "chains": load_chains(),
+        "comove": json.loads(COMOVE.read_text()) if COMOVE.exists() else None,
         "lessons_html": md_to_html(LESSONS.read_text()) if LESSONS.exists() else "",
     }
     data = json.dumps(bundle).replace("</", "<\\/")  # keep it safe inside <script>

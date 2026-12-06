@@ -11,6 +11,148 @@ as_of: "mid-2026"
 
 chains:
 
+  - id: ai_stack
+    sector_id: ai_chips
+    name: "The whole AI stack (raw → outcome)"
+    flow_label: "Lineage · raw inputs → chips → power → compute → AI models → software → who pays"
+    summary: "The full journey of AI, like a data pipeline from raw source to final dashboard: metals and power go in, chips and data centres turn them into computing, labs turn computing into AI models, software turns models into products, and businesses and consumers pay for the result. Money flows back the other way, which is why the whole chain tends to rise and fall together."
+    stages:
+      - stage: "1 · Raw inputs"
+        groups:
+          - component: "Copper"
+            why: "Wiring for data centres, power lines and chips"
+            companies: [{t: FCX, n: Freeport-McMoRan}, {t: SCCO, n: Southern Copper}]
+          - component: "Rare earths & critical minerals"
+            why: "Magnets for motors, cooling fans and power equipment"
+            companies: [{t: MP, n: MP Materials}]
+          - component: "Silicon wafers & ultra-pure gases"
+            why: "The base discs and chemicals every chip is made from"
+            companies: [{t: 4063.T, n: Shin-Etsu Chemical}, {t: LIN, n: Linde}]
+          - component: "Fuel for electricity"
+            why: "Uranium and natural gas generate the power AI runs on"
+            companies: [{t: CCJ, n: Cameco}, {t: EQT, n: EQT}]
+      - stage: "2 · Chip making"
+        groups:
+          - component: "Design software & blueprints"
+            why: "Tools and licensed designs used to draw the chips"
+            companies: [{t: SNPS, n: Synopsys}, {t: CDNS, n: Cadence Design}, {t: ARM, n: Arm Holdings}]
+          - component: "Chip-making machines"
+            why: "Lithography, etching and inspection equipment"
+            companies: [{t: ASML, n: ASML}, {t: AMAT, n: Applied Materials}, {t: LRCX, n: Lam Research}, {t: KLAC, n: KLA}]
+          - component: "Factories (foundries) & packaging"
+            why: "Actually manufacture and assemble the chips"
+            companies: [{t: TSM, n: TSMC}, {t: AMKR, n: Amkor}]
+          - component: "Memory (HBM)"
+            why: "Super-fast memory stacked next to every AI chip"
+            companies: [{t: MU, n: Micron}, {t: 000660.KS, n: SK hynix}]
+      - stage: "3 · Chips & hardware"
+        groups:
+          - component: "AI chips"
+            why: "The 'brains' that train and run AI models"
+            companies: [{t: NVDA, n: NVIDIA}, {t: AMD, n: AMD}, {t: AVGO, n: Broadcom}, {t: MRVL, n: Marvell}]
+          - component: "AI servers"
+            why: "Build the racks the chips sit in"
+            companies: [{t: SMCI, n: Super Micro Computer}, {t: DELL, n: Dell}]
+          - component: "Networking & optics"
+            why: "Connect thousands of chips so they work as one"
+            companies: [{t: ANET, n: Arista Networks}, {t: COHR, n: Coherent}, {t: CRDO, n: Credo Technology}, {t: GLW, n: Corning}]
+          - component: "Storage"
+            why: "Hard drives that hold the training data"
+            companies: [{t: STX, n: Seagate}]
+      - stage: "4 · Power & buildings"
+        groups:
+          - component: "Power generation"
+            why: "Nuclear and gas plants signing deals to feed data centres"
+            companies: [{t: CEG, n: Constellation Energy}, {t: VST, n: Vistra}, {t: TLN, n: Talen Energy}, {t: GEV, n: GE Vernova}]
+          - component: "Electrical gear & cooling"
+            why: "Transformers, switchgear and liquid cooling"
+            companies: [{t: ETN, n: Eaton}, {t: VRT, n: Vertiv}, {t: PWR, n: Quanta Services}]
+          - component: "Data-centre buildings"
+            why: "Landlords that own the buildings"
+            companies: [{t: EQIX, n: Equinix}, {t: DLR, n: Digital Realty}]
+      - stage: "5 · Compute (cloud)"
+        groups:
+          - component: "Hyperscale clouds"
+            why: "The biggest buyers of AI chips; rent computing to everyone else"
+            companies: [{t: MSFT, n: Microsoft}, {t: AMZN, n: Amazon}, {t: GOOGL, n: Alphabet}, {t: ORCL, n: Oracle}]
+          - component: "Neoclouds (GPU landlords)"
+            why: "Newer firms that buy GPUs, often with borrowed money, and rent them out"
+            companies: [{t: CRWV, n: CoreWeave}, {t: NBIS, n: Nebius}]
+      - stage: "6 · Core: AI models"
+        groups:
+          - component: "Frontier AI labs"
+            why: "Train the big models. Most are private, so big tech's stakes are the listed way in"
+            companies: [{t: GOOGL, n: Alphabet (Gemini)}, {t: META, n: Meta (Llama)}, {t: MSFT, n: Microsoft (OpenAI stake)}, {t: AMZN, n: Amazon (Anthropic stake)}]
+            private: [OpenAI, Anthropic, xAI, Mistral]
+          - component: "Open-model hubs"
+            why: "Where developers share and download AI models (like GitHub for AI)"
+            companies: []
+            private: [Hugging Face]
+      - stage: "7 · Software & apps"
+        groups:
+          - component: "Data & AI platforms"
+            why: "Connect a company's data to AI models"
+            companies: [{t: PLTR, n: Palantir}, {t: SNOW, n: Snowflake}, {t: MDB, n: MongoDB}, {t: DDOG, n: Datadog}]
+            private: [Databricks]
+          - component: "Business software with AI built in"
+            why: "Sell AI assistants and agents inside tools companies already use"
+            companies: [{t: MSFT, n: Microsoft (Copilot)}, {t: NOW, n: ServiceNow}, {t: CRM, n: Salesforce}, {t: ADBE, n: Adobe}]
+      - stage: "8 · Outcome: who pays"
+        groups:
+          - component: "Advertisers (via ads)"
+            why: "AI targets ads better; ad money funds much of big tech's AI spending"
+            companies: [{t: META, n: Meta}, {t: GOOGL, n: Alphabet}]
+          - component: "Consumers & devices"
+            why: "AI on phones and PCs; subscriptions to AI assistants"
+            companies: [{t: AAPL, n: Apple}, {t: QCOM, n: Qualcomm}]
+          - component: "Businesses adopting AI"
+            why: "Consultants paid to put AI into companies"
+            companies: [{t: ACN, n: Accenture}, {t: IBM, n: IBM}]
+          - component: "Possibly disrupted by AI"
+            why: "Services AI could partly replace; they often fall on AI-progress news"
+            companies: [{t: EPAM, n: EPAM Systems}, {t: INFY, n: Infosys}]
+    ripples:
+      - if: "Big tech raises AI spending (capex) at earnings"
+        up: [NVDA, AVGO, TSM, MU, VRT, CEG, CRWV]
+        down: []
+        note: "One company's spending is the next one's income, so orders flow down the whole chain: chips, memory, power and buildings."
+      - if: "Big tech holds back or cuts AI spending"
+        up: []
+        down: [NVDA, AVGO, CRWV, SMCI, VRT, VST]
+        note: "The reverse: suppliers lose expected orders. The most AI-dependent names fall hardest."
+      - if: "NVIDIA earnings beat or miss"
+        up: []
+        down: []
+        note: "NVIDIA is the bellwether. A beat tends to lift AMD, TSMC, Micron, Vertiv and CoreWeave with it; a miss tends to pull them all down."
+      - if: "A much cheaper or more efficient AI model appears (the 'DeepSeek' shock, Jan 2025)"
+        up: [AAPL, META]
+        down: [NVDA, AVGO, CEG, VST, VRT, TLN]
+        note: "Investors fear fewer chips and less power will be needed. Measured on the day: power and neocloud stocks fell 20-37% while the S&P 500 fell 1.4%; Apple and Meta rose."
+      - if: "New US chip export rules on China"
+        up: []
+        down: [NVDA, AMD, ASML, AMAT, LRCX]
+        note: "Chip designers lose China sales; equipment makers lose Chinese factory orders."
+      - if: "Interest rates rise or rate-cut hopes fade"
+        up: []
+        down: [PLTR, CRWV, NBIS, SNOW]
+        note: "Stocks priced on profits far in the future fall the most. Heavy borrowers (neoclouds) also pay more interest."
+      - if: "Power shortages or grid delays for new data centres"
+        up: [CEG, VST, GEV, ETN, PWR]
+        down: [CRWV, NBIS]
+        note: "Whoever owns power or builds the grid gains pricing power; companies waiting for power to switch on GPUs are delayed."
+      - if: "Big new AI lab contract or funding round (e.g. OpenAI, Anthropic)"
+        up: [ORCL, CRWV, NVDA, AMD]
+        down: []
+        note: "Labs sign multi-year deals for computing; the clouds and chip makers named in them jump."
+      - if: "AI agents launch that can do office or coding work"
+        up: []
+        down: [EPAM, INFY, ACN, ADBE]
+        note: "Investors fear AI replaces services and software seats, so these can fall even while chip stocks rise."
+      - if: "Doubts that AI will make money ('AI bubble' worries)"
+        up: []
+        down: [NVDA, CRWV, PLTR, ORCL, VRT, SMCI]
+        note: "The whole story is questioned at once, so every floor of the chain falls together."
+
   - id: ai_chips
     sector_id: ai_chips
     name: "AI & semiconductors"
