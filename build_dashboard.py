@@ -71,6 +71,22 @@ def load_outlooks() -> list:
     return out
 
 
+def load_chains() -> dict:
+    import yaml
+    path = ROOT / "supply_chains.yaml"
+    if not path.exists():
+        return {"as_of": "", "chains": []}
+    data = yaml.safe_load(path.read_text())
+    for c in data["chains"]:  # tickers like 005930.KS must stay strings
+        for st in c["stages"]:
+            for g in st["groups"]:
+                for co in g["companies"]:
+                    co["t"] = str(co["t"])
+        for r in c["ripples"]:
+            r["up"], r["down"] = [str(t) for t in r["up"]], [str(t) for t in r["down"]]
+    return data
+
+
 def load_sectors() -> list:
     import yaml
     return yaml.safe_load((ROOT / "sectors.yaml").read_text())["sectors"]
@@ -152,6 +168,36 @@ details summary { cursor: pointer; color: var(--accent); }
 .headlines li { margin: 2px 0; font-size: 14px; } .headlines .o { color: var(--muted); font-size: 12px; }
 .note { color: var(--muted); font-size: 13px; }
 .synopsis { border-left: 4px solid var(--accent); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs a { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; }
+.tabs a:hover { border-color: var(--accent); }
+.tabs a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chain-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.chain-card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; color: inherit; text-decoration: none; }
+.chain-card:hover { border-color: var(--accent); }
+.chain-card h3 { margin: 0 0 6px; font-size: 16px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.chain-card p { margin: 0; color: var(--muted); font-size: 13px; }
+.flow { display: flex; gap: 6px; align-items: stretch; }
+.stage { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.stage-h { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; text-align: center; padding: 6px; border-radius: 8px; background: var(--chip); }
+.stage.core .stage-h { background: var(--accent); color: #fff; }
+.arrow { align-self: center; color: var(--muted); font-size: 22px; padding: 0 2px; }
+.grp { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.stage.core .grp { border-color: var(--accent); border-width: 2px; }
+.grp .c { font-weight: 650; font-size: 14px; } .grp .w { color: var(--muted); font-size: 12px; margin: 2px 0 8px; }
+.tks { display: flex; flex-wrap: wrap; gap: 5px; }
+.tk { display: inline-flex; gap: 5px; align-items: baseline; padding: 3px 8px; border-radius: 7px; background: var(--chip); font-size: 12px; white-space: nowrap; }
+.tk b { font-size: 12px; } .tk span { color: var(--muted); }
+.tk.hit { outline: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 15%, var(--panel)); }
+.tk.up { background: color-mix(in srgb, var(--up) 15%, var(--panel)); } .tk.up b { color: var(--up); }
+.tk.down { background: color-mix(in srgb, var(--down) 15%, var(--panel)); } .tk.down b { color: var(--down); }
+.ripples { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+.ripple { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.ripple .if { font-weight: 650; margin-bottom: 8px; } .ripple .row { display: flex; gap: 8px; align-items: baseline; margin: 6px 0; }
+.ripple .lbl { font-size: 12px; font-weight: 700; width: 52px; flex: none; }
+input.search { width: 100%; max-width: 520px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 15px; }
+.results li { margin: 4px 0; font-size: 14px; }
+@media (max-width: 1000px) { .flow { flex-direction: column; } .arrow { transform: rotate(90deg); } }
 .synopsis ul { padding-left: 20px; } .synopsis li { margin: 6px 0; }
 @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } nav { border-right: 0; border-bottom: 1px solid var(--line); }
   nav a { display: inline-block; } nav a .tag { float: none; margin-left: 6px; } main { padding: 16px; } .card { padding: 4px 16px 16px; } }
@@ -160,10 +206,11 @@ details summary { cursor: pointer; color: var(--accent); }
 <body>
 <header>
   <h1>Portfolio research</h1>
+  <nav class="tabs" id="tabs"></nav>
   <span class="meta">last built __BUILT__ · informational only, not financial advice</span>
 </header>
 <div class="layout">
-  <nav><h2>Sector outlook</h2><div id="olist"></div><h2>Holdings reports</h2><div id="list"></div></nav>
+  <nav><h2>Sector outlook</h2><div id="olist"></div><h2>Supply chains</h2><div id="clist"></div><h2>Holdings reports</h2><div id="list"></div></nav>
   <main id="main"></main>
 </div>
 <script id="data" type="application/json">__DATA__</script>
@@ -299,16 +346,93 @@ function reportView(r) {
     `<div class="section-title">Full report</div><div class="card" id="report">${r.html}</div>`;
 }
 
+const CH = DATA.chains || {chains: []};
+const allCompanies = () => {
+  const map = {};
+  CH.chains.forEach(c => c.stages.forEach(st => st.groups.forEach(g => g.companies.forEach(co => {
+    (map[co.t] = map[co.t] || {t: co.t, n: co.n, where: []}).where.push({chain: c, stage: st.stage, group: g.component});
+  }))));
+  return map;
+};
+const coName = t => (allCompanies()[t] || {}).n || "";
+const tkChip = (t, n, extra = "") => `<span class="tk ${extra}" title="${esc(n || "")}"><b>${esc(t)}</b>${n ? `<span>${esc(n)}</span>` : ""}</span>`;
+const latestCall = sectorId => {
+  const o = outlooks[0];
+  const c = o && o.sectors.find(s => s.sector_id === sectorId);
+  return c ? `<span class="chip ${dirCls(c.direction)}" title="Latest sector outlook (${fmtDate(o.date)})">${arrow(c.direction)} ${esc(c.direction)} ${c.probability}%</span>` : "";
+};
+
+function chainsIndex() {
+  let h = `<div class="section-title">Supply chains · who supplies whom</div>
+    <div class="card" style="padding:14px 20px"><p style="margin:0 0 10px">Each chain shows the companies behind a sector, from raw materials through suppliers to the core companies and their customers, plus <b>ripple effects</b>: if something happens in one part of the chain, who tends to benefit and who gets hurt. The badge shows the latest sector-outlook call.</p>
+    <input class="search" id="q" placeholder="Find a company or ticker, e.g. NVDA, Goodyear, lithium…" autocomplete="off"><ul class="results" id="results"></ul>
+    <p class="note" style="margin:6px 0 0">Reference data compiled ${esc(CH.as_of || "")}. Supply relationships change, so check before relying on them. Not trading advice.</p></div>`;
+  h += `<div class="section-title">Chains</div><div class="chain-cards">` + CH.chains.map(c => {
+    const n = new Set(c.stages.flatMap(st => st.groups.flatMap(g => g.companies.map(co => co.t)))).size;
+    return `<a class="chain-card" href="#chains/${c.id}"><h3>${esc(c.name)} ${latestCall(c.sector_id)}</h3><p>${esc(c.summary)}</p><p style="margin-top:8px"><b>${n}</b> companies · ${c.ripples.length} ripple effects</p></a>`;
+  }).join("") + `</div>`;
+  return h;
+}
+
+function wireSearch() {
+  const q = document.getElementById("q"), out = document.getElementById("results");
+  if (!q) return;
+  const all = Object.values(allCompanies());
+  q.addEventListener("input", () => {
+    const term = q.value.trim().toLowerCase();
+    if (term.length < 2) { out.innerHTML = ""; return; }
+    const hits = [];
+    all.forEach(co => co.where.forEach(w => {
+      if (co.t.toLowerCase().includes(term) || co.n.toLowerCase().includes(term) || w.group.toLowerCase().includes(term))
+        hits.push(`<li>${tkChip(co.t, co.n)} → <a href="#chains/${w.chain.id}/${encodeURIComponent(co.t)}">${esc(w.chain.name)}</a> › ${esc(w.stage)} › ${esc(w.group)}</li>`);
+    }));
+    out.innerHTML = hits.slice(0, 40).join("") || `<li class="note">No match.</li>`;
+  });
+  q.focus();
+}
+
+function chainView(c, highlight) {
+  let h = `<div class="section-title"><a href="#chains">Supply chains</a> › ${esc(c.name)}</div>`;
+  h += `<div class="card" style="padding:14px 20px"><div class="mood">${latestCall(c.sector_id) || ""}<div>${esc(c.summary)}</div></div></div>`;
+  h += `<div class="section-title">Lineage · raw materials → suppliers → core companies → customers</div><div class="flow">` +
+    c.stages.map((st, i) => {
+      const core = /core/i.test(st.stage);
+      return (i ? `<div class="arrow">→</div>` : "") + `<div class="stage ${core ? "core" : ""}"><div class="stage-h">${esc(st.stage)}</div>` +
+        st.groups.map(g => `<div class="grp"><div class="c">${esc(g.component)}</div><div class="w">${esc(g.why)}</div><div class="tks">` +
+          (g.companies.length ? g.companies.map(co => tkChip(co.t, co.n, co.t === highlight ? "hit" : "")).join("") : `<span class="note">Not listed companies</span>`) +
+          `</div></div>`).join("") + `</div>`;
+    }).join("") + `</div>`;
+  h += `<div class="section-title">Ripple effects · if this happens, who tends to move</div><div class="ripples">` + c.ripples.map(r =>
+    `<div class="ripple"><div class="if">If: ${esc(r.if)}</div>` +
+    (r.up.length ? `<div class="row"><span class="lbl up">▲ Up</span><div class="tks">${r.up.map(t => tkChip(t, coName(t), "up")).join("")}</div></div>` : "") +
+    (r.down.length ? `<div class="row"><span class="lbl down">▼ Down</span><div class="tks">${r.down.map(t => tkChip(t, coName(t), "down")).join("")}</div></div>` : "") +
+    `<div class="note" style="margin-top:6px">${esc(r.note)}</div></div>`).join("") + `</div>`;
+  h += `<p class="note" style="margin-top:18px">Reference data compiled ${esc(CH.as_of || "")}; not updated by the weekly runs. Tendencies, not guarantees. Not trading advice.</p>`;
+  return h;
+}
+
 function render() {
   const list = document.getElementById("list"), olist = document.getElementById("olist"), main = document.getElementById("main");
-  let [kind, date] = location.hash.slice(1).split("/");
+  let [kind, date, extra] = location.hash.slice(1).split("/").map(decodeURIComponent);
   if (!kind) kind = outlooks.length ? "outlook" : "report";
+  const tab = kind === "outlook" ? "outlook" : kind;
+  document.getElementById("tabs").innerHTML = [["outlook", "Sector outlook"], ["chains", "Supply chains"], ["track", "Track record"], ["report", "Holdings reports"]]
+    .map(([k, label]) => `<a href="#${k}" class="${tab === k ? "active" : ""}">${label}</a>`).join("");
+  document.getElementById("clist").innerHTML = (CH.chains || []).map(c =>
+    `<a href="#chains/${c.id}" class="${kind === "chains" && date === c.id ? "active" : ""}">${esc(c.name)}</a>`).join("");
   const o = kind === "outlook" ? (outlooks.find(x => x.date === date) || outlooks[0]) : null;
   const r = kind === "report" ? (reports.find(x => x.date === date) || reports[0]) : null;
   olist.innerHTML = outlooks.map((x, i) => `<a href="#outlook/${x.date}" class="${x === o ? "active" : ""}">${fmtDate(x.date)}${i === 0 ? '<span class="tag">latest</span>' : ""}</a>`).join("") +
     `<a href="#track" class="${kind === "track" ? "active" : ""}">Track record &amp; lessons</a>`;
   list.innerHTML = reports.map((x, i) => `<a href="#report/${x.date}" class="${x === r ? "active" : ""}">${fmtDate(x.date)}${i === 0 ? '<span class="tag">latest</span>' : ""}</a>`).join("") || '<span class="note" style="padding:0 10px">None yet</span>';
   if (kind === "track") main.innerHTML = trackView();
+  else if (kind === "chains") {
+    const c = CH.chains.find(x => x.id === date);
+    main.innerHTML = c ? chainView(c, extra) : chainsIndex();
+    if (!c) wireSearch();
+    const hit = main.querySelector(".tk.hit");
+    if (hit) { hit.scrollIntoView({block: "center"}); return; }
+  }
   else if (o) main.innerHTML = outlookView(o);
   else if (r) main.innerHTML = reportView(r);
   else main.innerHTML = '<div class="empty">Nothing here yet. Outlooks and reports appear after the workflows run.</div>';
@@ -343,6 +467,7 @@ def main() -> None:
         "outlooks": outlooks,
         "scorecards": load_json_dir(SCORECARDS),
         "sectors": load_sectors(),
+        "chains": load_chains(),
         "lessons_html": md_to_html(LESSONS.read_text()) if LESSONS.exists() else "",
     }
     data = json.dumps(bundle).replace("</", "<\\/")  # keep it safe inside <script>
