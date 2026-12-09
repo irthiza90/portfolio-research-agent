@@ -1,0 +1,178 @@
+{
+ "outlook_date": "2026-12-06",
+ "window": {
+  "base": "2026-12-04",
+  "monday": "2026-12-07",
+  "tuesday": "2026-12-08"
+ },
+ "benchmark": "SPY",
+ "benchmark_move": -0.51,
+ "results": [
+  {
+   "sector_id": "ai_chips",
+   "etf": "SMH",
+   "direction": "down",
+   "probability": 62,
+   "move_monday": -3.96,
+   "move": -4.06,
+   "vs_market": -3.55,
+   "correct": true
+  },
+  {
+   "sector_id": "big_tech",
+   "etf": "XLK",
+   "direction": "down",
+   "probability": 56,
+   "move_monday": -2.23,
+   "move": -0.78,
+   "vs_market": -0.27,
+   "correct": true
+  },
+  {
+   "sector_id": "communication",
+   "etf": "XLC",
+   "direction": "neutral",
+   "probability": 52,
+   "move_monday": 1.74,
+   "move": 3.46,
+   "vs_market": 3.97,
+   "correct": false
+  },
+  {
+   "sector_id": "autos",
+   "etf": "CARZ",
+   "direction": "neutral",
+   "probability": 52,
+   "move_monday": -2.77,
+   "move": -3.01,
+   "vs_market": -2.5,
+   "correct": false
+  },
+  {
+   "sector_id": "retail",
+   "etf": "XLY",
+   "direction": "neutral",
+   "probability": 52,
+   "move_monday": -2.18,
+   "move": -2.3,
+   "vs_market": -1.79,
+   "correct": false
+  },
+  {
+   "sector_id": "homebuilders",
+   "etf": "XHB",
+   "direction": "down",
+   "probability": 55,
+   "move_monday": -0.84,
+   "move": -1.9,
+   "vs_market": -1.39,
+   "correct": true
+  },
+  {
+   "sector_id": "staples",
+   "etf": "XLP",
+   "direction": "up",
+   "probability": 56,
+   "move_monday": -0.18,
+   "move": -0.69,
+   "vs_market": -0.18,
+   "correct": false
+  },
+  {
+   "sector_id": "healthcare",
+   "etf": "XLV",
+   "direction": "up",
+   "probability": 55,
+   "move_monday": -0.02,
+   "move": -0.15,
+   "vs_market": 0.36,
+   "correct": false
+  },
+  {
+   "sector_id": "banks",
+   "etf": "XLF",
+   "direction": "neutral",
+   "probability": 52,
+   "move_monday": -0.35,
+   "move": -0.14,
+   "vs_market": 0.37,
+   "correct": true
+  },
+  {
+   "sector_id": "energy",
+   "etf": "XLE",
+   "direction": "down",
+   "probability": 54,
+   "move_monday": -0.67,
+   "move": -0.4,
+   "vs_market": 0.11,
+   "correct": true
+  },
+  {
+   "sector_id": "utilities",
+   "etf": "XLU",
+   "direction": "neutral",
+   "probability": 52,
+   "move_monday": -0.56,
+   "move": -1.55,
+   "vs_market": -1.04,
+   "correct": false
+  },
+  {
+   "sector_id": "industrials",
+   "etf": "XLI",
+   "direction": "neutral",
+   "probability": 52,
+   "move_monday": -2.19,
+   "move": -2.27,
+   "vs_market": -1.76,
+   "correct": false
+  },
+  {
+   "sector_id": "defense",
+   "etf": "ITA",
+   "direction": "up",
+   "probability": 53,
+   "move_monday": -1.68,
+   "move": -0.92,
+   "vs_market": -0.41,
+   "correct": false
+  },
+  {
+   "sector_id": "materials",
+   "etf": "XLB",
+   "direction": "up",
+   "probability": 53,
+   "move_monday": -1.65,
+   "move": -2.78,
+   "vs_market": -2.27,
+   "correct": false
+  },
+  {
+   "sector_id": "china",
+   "etf": "FXI",
+   "direction": "down",
+   "probability": 54,
+   "move_monday": 0.84,
+   "move": 1.0,
+   "vs_market": 1.51,
+   "correct": false
+  },
+  {
+   "sector_id": "crypto",
+   "etf": "BTC-USD",
+   "direction": "up",
+   "probability": 56,
+   "move_monday": 4.51,
+   "move": 4.51,
+   "vs_market": 5.02,
+   "correct": true
+  }
+ ],
+ "summary": {
+  "scored": 16,
+  "correct": 6,
+  "hit_rate": 37.5,
+  "brier": 0.25
+ }
+}
