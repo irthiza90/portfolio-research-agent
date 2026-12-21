@@ -1,0 +1,2422 @@
+{
+ "date": "2026-12-21",
+ "created_at": "2026-12-21T01:44:09.515457+00:00",
+ "market_mood": {
+  "direction": "mixed",
+  "summary": "Stocks enter a thin, holiday-shortened week after a strong 3-day rebound, described as the best rally since April 2025 [14,226,237], with tech fund inflows [120] and steady-to-higher futures [105,226]. Several things weigh against that momentum. The Senate passed AI chip export bills and Asian chip names may slip [2,52,227]. Iran's tanker attacks push Brent toward $90 and revive inflation fears [8,16,43,86]. Markets price an 83% chance of a January Fed hike ahead of this week's PCE inflation test [1,4]. Trump is also reported to be preparing new tariffs on 60 partners [57]. Expect rotation rather than one broad move: energy and defense have tailwinds, chips face policy pressure, and rate-sensitive sectors are capped by hike pricing."
+ },
+ "key_events": [
+  {
+   "event": "Senate passes AI chip export-control bills, which now go to the House. Commerce blacklisted Megaspeed Indonesia and dozens more entities, and Trump called TSMC's Taiwan chips 'Made in China'. Asian stocks are seen slipping on the curbs.",
+   "category": "sanctions_tariffs_trade",
+   "headline_numbers": [
+    2,
+    12,
+    20,
+    37,
+    52,
+    53,
+    80,
+    93,
+    106,
+    119,
+    132,
+    168,
+    192,
+    204,
+    209,
+    227,
+    249
+   ],
+   "knock_on": [
+    {
+     "ticker": "NVDA",
+     "direction": "down",
+     "reason": "China and grey-market sales routes are restricted further, with tracking and fines"
+    },
+    {
+     "ticker": "AMD",
+     "direction": "down",
+     "reason": "Same export-control exposure to China"
+    },
+    {
+     "ticker": "TSM",
+     "direction": "down",
+     "reason": "Foundry for the restricted chips; Trump's 'Made in China' remarks add Taiwan risk"
+    },
+    {
+     "ticker": "ASML",
+     "direction": "down",
+     "reason": "Allied toolmakers are named in the bill package [192]"
+    },
+    {
+     "ticker": "AMAT",
+     "direction": "down",
+     "reason": "Export rules on China hit chip-equipment sales"
+    },
+    {
+     "ticker": "LRCX",
+     "direction": "down",
+     "reason": "Export rules on China hit chip-equipment sales"
+    }
+   ],
+   "impacts": [
+    {
+     "sector_id": "ai_chips",
+     "direction": "down",
+     "strength": "medium",
+     "reason": "Direct legislative and blacklist pressure on chip sales to China and Asia"
+    },
+    {
+     "sector_id": "china",
+     "direction": "down",
+     "strength": "low",
+     "reason": "Asian markets are seen slipping on the curbs; Chinese AI buildout is constrained"
+    },
+    {
+     "sector_id": "big_tech",
+     "direction": "down",
+     "strength": "low",
+     "reason": "Some spillover to hardware-heavy XLK names"
+    }
+   ]
+  },
+  {
+   "event": "Iran widens attacks on tankers beyond the Strait of Hormuz and Houthis strike a gas company in Jeddah. Oil rose 4% midweek, Brent is near $90 and still rising Monday. Banks still see oil prices falling in 2027.",
+   "category": "geopolitics",
+   "headline_numbers": [
+    5,
+    8,
+    16,
+    26,
+    43,
+    59,
+    73,
+    86,
+    99,
+    141,
+    171,
+    233
+   ],
+   "knock_on": [
+    {
+     "ticker": "XOM",
+     "direction": "up",
+     "reason": "Higher crude prices"
+    },
+    {
+     "ticker": "CVX",
+     "direction": "up",
+     "reason": "Higher crude prices"
+    },
+    {
+     "ticker": "FRO",
+     "direction": "up",
+     "reason": "Tanker rates rise when shipping is disrupted"
+    },
+    {
+     "ticker": "LMT",
+     "direction": "up",
+     "reason": "Middle East conflict is escalating"
+    },
+    {
+     "ticker": "DAL",
+     "direction": "down",
+     "reason": "Higher jet fuel costs"
+    },
+    {
+     "ticker": "UAL",
+     "direction": "down",
+     "reason": "Higher jet fuel costs"
+    }
+   ],
+   "impacts": [
+    {
+     "sector_id": "energy",
+     "direction": "up",
+     "strength": "medium",
+     "reason": "Supply-risk premium on crude"
+    },
+    {
+     "sector_id": "defense",
+     "direction": "up",
+     "strength": "low",
+     "reason": "Ongoing Iranian and Houthi hostilities"
+    },
+    {
+     "sector_id": "industrials",
+     "direction": "down",
+     "strength": "low",
+     "reason": "Airline and transport fuel costs"
+    }
+   ]
+  },
+  {
+   "event": "Rate pressure stays high. Markets price an 83% chance of a January Fed hike, the ECB and Japan have hiked, and Goolsbee warns AI is adding to inflation. PCE data is due this week. Trump is pushing for 3 points of cuts and wants Fed Governor Cook out.",
+   "category": "central_bank_macro",
+   "headline_numbers": [
+    1,
+    4,
+    13,
+    31,
+    33,
+    39,
+    121,
+    170,
+    220,
+    229
+   ],
+   "knock_on": [
+    {
+     "ticker": "DHI",
+     "direction": "down",
+     "reason": "Mortgage rates stay elevated if the hike materialises"
+    },
+    {
+     "ticker": "LEN",
+     "direction": "down",
+     "reason": "Mortgage rates stay elevated if the hike materialises"
+    },
+    {
+     "ticker": "NEE",
+     "direction": "down",
+     "reason": "Rate-sensitive utility"
+    },
+    {
+     "ticker": "CRWV",
+     "direction": "down",
+     "reason": "Higher rates weigh on long-duration AI names"
+    }
+   ],
+   "impacts": [
+    {
+     "sector_id": "homebuilders",
+     "direction": "down",
+     "strength": "low",
+     "reason": "Hike expectations and inflation risk from oil"
+    },
+    {
+     "sector_id": "utilities",
+     "direction": "down",
+     "strength": "low",
+     "reason": "Higher yields"
+    },
+    {
+     "sector_id": "banks",
+     "direction": "up",
+     "strength": "low",
+     "reason": "Rate-hike margin support"
+    }
+   ]
+  },
+  {
+   "event": "Trump is reported to be set to impose sweeping tariffs on 60 trade partners after the Supreme Court invalidated most existing tariffs. Korea is confronting Section 301 risks over digital rules and auto origin.",
+   "category": "sanctions_tariffs_trade",
+   "headline_numbers": [
+    41,
+    57,
+    95,
+    196,
+    221
+   ],
+   "knock_on": [
+    {
+     "ticker": "GM",
+     "direction": "down",
+     "reason": "Tariffs on imported cars and parts"
+    },
+    {
+     "ticker": "TM",
+     "direction": "down",
+     "reason": "Import tariff exposure"
+    },
+    {
+     "ticker": "F",
+     "direction": "down",
+     "reason": "Parts tariff costs"
+    },
+    {
+     "ticker": "NUE",
+     "direction": "up",
+     "reason": "Steel protection"
+    }
+   ],
+   "impacts": [
+    {
+     "sector_id": "autos",
+     "direction": "down",
+     "strength": "low",
+     "reason": "New tariff threat on trade partners"
+    },
+    {
+     "sector_id": "retail",
+     "direction": "down",
+     "strength": "low",
+     "reason": "Higher import costs, which also feed inflation [95]"
+    },
+    {
+     "sector_id": "china",
+     "direction": "down",
+     "strength": "low",
+     "reason": "Broad tariff threat"
+    }
+   ]
+  },
+  {
+   "event": "Post-rout rebound: best rally since April 2025, $8.39B of inflows into tech funds, and futures drifting higher into the holiday week.",
+   "category": "other",
+   "headline_numbers": [
+    14,
+    29,
+    105,
+    120,
+    195,
+    226,
+    237
+   ],
+   "knock_on": [],
+   "impacts": [
+    {
+     "sector_id": "big_tech",
+     "direction": "up",
+     "strength": "low",
+     "reason": "Inflows and momentum"
+    },
+    {
+     "sector_id": "communication",
+     "direction": "up",
+     "strength": "low",
+     "reason": "Momentum and rotation into mega-cap internet names"
+    }
+   ]
+  },
+  {
+   "event": "Micron beat earnings with revenue more than quadrupling, but the stock fell on peak-earnings worries. Korean memory makers are seen as possibly rebounding.",
+   "category": "earnings_company",
+   "headline_numbers": [
+    100,
+    104,
+    163,
+    187
+   ],
+   "knock_on": [
+    {
+     "ticker": "MU",
+     "direction": "down",
+     "reason": "Debate over whether earnings have peaked"
+    }
+   ],
+   "impacts": [
+    {
+     "sector_id": "ai_chips",
+     "direction": "down",
+     "strength": "low",
+     "reason": "'Sell the beat' reaction in memory"
+    }
+   ]
+  },
+  {
+   "event": "Google launches the Gemini Helium model that cuts coding costs. Anthropic and OpenAI launch new products, and OpenAI is preparing for an IPO. At the same time, worries grow over AI debt and AI capex, including data-centre delivery shortfalls.",
+   "category": "ai_tech",
+   "headline_numbers": [
+    11,
+    62,
+    64,
+    68,
+    90,
+    133,
+    166,
+    178
+   ],
+   "knock_on": [
+    {
+     "ticker": "GOOGL",
+     "direction": "up",
+     "reason": "New model launch"
+    },
+    {
+     "ticker": "EPAM",
+     "direction": "down",
+     "reason": "Coding agents threaten IT services"
+    },
+    {
+     "ticker": "INFY",
+     "direction": "down",
+     "reason": "Coding agents threaten IT services"
+    },
+    {
+     "ticker": "ADBE",
+     "direction": "down",
+     "reason": "Disruption fears for software"
+    }
+   ],
+   "impacts": [
+    {
+     "sector_id": "communication",
+     "direction": "up",
+     "strength": "low",
+     "reason": "GOOGL model launch"
+    },
+    {
+     "sector_id": "big_tech",
+     "direction": "down",
+     "strength": "low",
+     "reason": "Software disruption worries"
+    }
+   ]
+  },
+  {
+   "event": "Taiwan tensions: more F-16Vs delivered, Trump remarks unsettle Taiwan's ruling party, and Chinese pressure campaigns continue. The UK funds sovereign military AI.",
+   "category": "geopolitics",
+   "headline_numbers": [
+    7,
+    85,
+    149,
+    161,
+    185,
+    197,
+    250
+   ],
+   "knock_on": [
+    {
+     "ticker": "LMT",
+     "direction": "up",
+     "reason": "F-16 deliveries and Taiwan demand"
+    },
+    {
+     "ticker": "TSM",
+     "direction": "down",
+     "reason": "Taiwan political risk"
+    }
+   ],
+   "impacts": [
+    {
+     "sector_id": "defense",
+     "direction": "up",
+     "strength": "low",
+     "reason": "Arms demand"
+    }
+   ]
+  },
+  {
+   "event": "Consumer data points: Nike misses estimates in all key markets, Darden rises on its Uber Eats deal, gas prices fall to their lowest since March, and Berkshire raises its Delta stake above 10%.",
+   "category": "earnings_company",
+   "headline_numbers": [
+    18,
+    35,
+    126,
+    186,
+    213
+   ],
+   "knock_on": [
+    {
+     "ticker": "DAL",
+     "direction": "up",
+     "reason": "Berkshire stake increase"
+    }
+   ],
+   "impacts": [
+    {
+     "sector_id": "retail",
+     "direction": "down",
+     "strength": "low",
+     "reason": "Nike weakness, mostly priced in before Friday"
+    }
+   ]
+  },
+  {
+   "event": "Crypto bear market: BTC is near $46.5K, a $12B Christmas options expiry looms, the Senate refused to debate the Clarity Act, and Saylor hints at another buy.",
+   "category": "crypto",
+   "headline_numbers": [
+    10,
+    28,
+    75,
+    101,
+    114,
+    127,
+    176,
+    246
+   ],
+   "knock_on": [],
+   "impacts": [
+    {
+     "sector_id": "crypto",
+     "direction": "down",
+     "strength": "low",
+     "reason": "Bearish trend and failed legislation"
+    }
+   ]
+  },
+  {
+   "event": "China policy support: a state-linked paper hints the stock backstop may grow, and the consumer trade-in scheme will be refined next year.",
+   "category": "geopolitics",
+   "headline_numbers": [
+    42,
+    167
+   ],
+   "knock_on": [],
+   "impacts": [
+    {
+     "sector_id": "china",
+     "direction": "up",
+     "strength": "low",
+     "reason": "Policy support for the market and consumption"
+    }
+   ]
+  }
+ ],
+ "sectors": [
+  {
+   "sector_id": "ai_chips",
+   "direction": "down",
+   "probability": 55,
+   "drivers": "Senate export bills, the blacklist and Trump's TSMC remarks weigh on the group; Micron also sold off after its beat. These are offset partly by the strong rebound momentum and Nvidia rally headlines.",
+   "watch": [
+    "NVDA",
+    "TSM",
+    "AMD",
+    "MU"
+   ],
+   "what_would_change": "House fast-track uncertainty fading, or a continued rotation rally into AI names."
+  },
+  {
+   "sector_id": "big_tech",
+   "direction": "neutral",
+   "probability": 52,
+   "drivers": "Tech inflows and the rebound support the sector; chip curbs and software disruption from AI coding models weigh on it.",
+   "watch": [
+    "MSFT",
+    "ORCL",
+    "CRM"
+   ],
+   "what_would_change": "A hot PCE reading would push it down; a broad Santa rally would push it up."
+  },
+  {
+   "sector_id": "communication",
+   "direction": "up",
+   "probability": 55,
+   "drivers": "Gemini Helium launch and rotation into GOOGL and META, as in prior weeks.",
+   "watch": [
+    "GOOGL",
+    "META",
+    "NFLX"
+   ],
+   "what_would_change": "A broad risk-off move on hot inflation data."
+  },
+  {
+   "sector_id": "autos",
+   "direction": "down",
+   "probability": 53,
+   "drivers": "Threat of new tariffs on 60 partners, higher oil, and auto-origin issues with Korea.",
+   "watch": [
+    "GM",
+    "F",
+    "TM",
+    "TSLA"
+   ],
+   "what_would_change": "Tesla delivery optimism, or the tariff plan being delayed."
+  },
+  {
+   "sector_id": "retail",
+   "direction": "down",
+   "probability": 52,
+   "drivers": "Nike miss, new tariff threat and inflation pressure; lower gas prices help at the margin.",
+   "watch": [
+    "NKE",
+    "AMZN",
+    "HD"
+   ],
+   "what_would_change": "Strong holiday sales reads or a broad rally led by AMZN."
+  },
+  {
+   "sector_id": "homebuilders",
+   "direction": "down",
+   "probability": 52,
+   "drivers": "Markets price an 83% chance of a January hike, and the oil-driven inflation risk comes ahead of PCE.",
+   "watch": [
+    "DHI",
+    "LEN",
+    "BLDR"
+   ],
+   "what_would_change": "A soft PCE reading pulling yields lower."
+  },
+  {
+   "sector_id": "staples",
+   "direction": "down",
+   "probability": 52,
+   "drivers": "Defensives tend to lag in rebound weeks, and input-cost inflation weighs on margins.",
+   "watch": [
+    "PG",
+    "KO",
+    "WMT"
+   ],
+   "what_would_change": "A renewed risk-off move."
+  },
+  {
+   "sector_id": "healthcare",
+   "direction": "neutral",
+   "probability": 51,
+   "drivers": "No major sector-wide catalyst; Novo news affects a non-XLV name, and the Merck cancer vaccine data is early.",
+   "watch": [
+    "LLY",
+    "MRK",
+    "UNH"
+   ],
+   "what_would_change": "Drug-pricing or tariff headlines."
+  },
+  {
+   "sector_id": "banks",
+   "direction": "neutral",
+   "probability": 52,
+   "drivers": "Rate-hike margin support and the rebound are offset by credit and AI-debt worries.",
+   "watch": [
+    "JPM",
+    "GS",
+    "BAC"
+   ],
+   "what_would_change": "A sharp move in yields after PCE."
+  },
+  {
+   "sector_id": "energy",
+   "direction": "up",
+   "probability": 56,
+   "drivers": "Iran widens tanker attacks, Brent is near $90 and rising Monday, and Houthis struck Jeddah.",
+   "watch": [
+    "XOM",
+    "CVX",
+    "COP"
+   ],
+   "what_would_change": "Hormuz flows normalising [99] or glut forecasts dominating [233,241]."
+  },
+  {
+   "sector_id": "utilities",
+   "direction": "down",
+   "probability": 53,
+   "drivers": "Higher yields and hike pricing, plus doubts over AI power buildouts.",
+   "watch": [
+    "NEE",
+    "VST",
+    "CEG"
+   ],
+   "what_would_change": "Yields falling on a soft PCE reading."
+  },
+  {
+   "sector_id": "industrials",
+   "direction": "down",
+   "probability": 52,
+   "drivers": "Oil costs for airlines and transports and the new tariff threat; the Berkshire stake in Delta is a small offset.",
+   "watch": [
+    "UPS",
+    "DAL",
+    "CAT"
+   ],
+   "what_would_change": "A broad cyclical rally."
+  },
+  {
+   "sector_id": "defense",
+   "direction": "up",
+   "probability": 56,
+   "drivers": "Iran and Houthi escalation and Taiwan arms deliveries.",
+   "watch": [
+    "LMT",
+    "RTX",
+    "NOC"
+   ],
+   "what_would_change": "A ceasefire or a de-escalation headline."
+  },
+  {
+   "sector_id": "materials",
+   "direction": "down",
+   "probability": 51,
+   "drivers": "Tariff uncertainty and gold's third weekly drop; gold bouncing Monday and copper's AI story offset this.",
+   "watch": [
+    "FCX",
+    "NEM",
+    "LIN"
+   ],
+   "what_would_change": "A weaker dollar lifting metals."
+  },
+  {
+   "sector_id": "china",
+   "direction": "up",
+   "probability": 52,
+   "drivers": "Hints of a larger state stock backstop and trade-in support; chip curbs and the tariff threat are offsets.",
+   "watch": [
+    "BABA",
+    "PDD",
+    "BIDU"
+   ],
+   "what_would_change": "Concrete new US tariffs or curbs targeting China."
+  },
+  {
+   "sector_id": "crypto",
+   "direction": "down",
+   "probability": 54,
+   "drivers": "Entrenched bear trend near $46.5K, the Christmas options expiry, and the stalled Clarity Act.",
+   "watch": [
+    "BTC",
+    "COIN",
+    "MSTR"
+   ],
+   "what_would_change": "A broad risk-on rally or large Strategy purchases."
+  }
+ ],
+ "caveats": "This is a thin holiday week, so moves may be muted and noisy. PCE timing matters: data released after Tuesday's close cannot be scored directly but may drive positioning beforehand. Several lessons shaped the calls. Big tech is kept neutral because only chips have direct news, while chips are called down in line with the export-control lesson. Communication is called up instead of down. Staples and healthcare are not called up on rotation alone. Autos, retail, industrials and materials lean down, but at very low confidence: that lesson came from a risk-off week, while this week follows a strong rebound. Energy and defense probabilities are kept modest. Neutral calls are limited to sectors with genuinely offsetting news, because neutral calls have a poor record. Calibration so far shows overconfidence, so most probabilities are in the low 50s. The scoring rule (absolute or relative to the S&P) is still unresolved. Headline [195] (Nvidia +30%) looks sensational, and the meaning of [109] is unclear, so neither was relied on. This is informational analysis, not trading advice.",
+ "usage": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 26570,
+  "output_tokens": 9421
+ },
+ "headlines": [
+  {
+   "title": "The Week Ahead: PCE Inflation Test Follows Stock Market Rebound",
+   "outlet": "FXEmpire",
+   "feed": "Google News: stock market",
+   "published": "2026-12-21T01:26:40+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbkg2QmdSdkxOR3N3Tm5FLTRsT1FpdUd2dlgtQU85U3BQSXdLMXpLOVlPSUdvTVdsWGF2aFBFRUg4T19jWmtEZ3g3SXllYk5hNGhIREVaY2VGb1phdlU2Qm9hU3l3MnNKdi1seVVzSnQ0Y1psWDdsTW4xRlpKTk5sVUVwNkl5d1hwSHBDYVBpcVFnanJRQkxsSzBCOE9SWmVkbVluMlFnV3JZZks3Q3NCSGpVSQ?oc=5"
+  },
+  {
+   "title": "Senate Passes Three AI Chip Export Bills After Nvidia Chips Reached China",
+   "outlet": "Around Prague",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-21T01:39:22+00:00",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZXh5d290SUVmOTAxcWZjS2JhR2N3RXhpclJOU1VVNkloLV8yWVkxRktON2w5a3l6Rk5PcEpQTnpIQjFkYzNqTE1NOUFOWDBZS2RwdzFqd1k4SkZIZ2pwWWJrSGE0ck82LUlWV0tIcGZiaWFVamo3cVFDOW9pV0I1V2RKRTJnVDBjbkdnNVdqRUY4SmQwRklIWnl4Z0xqYlRJZHFGVWlzTFBIX3NWS1JSRQ?oc=5"
+  },
+  {
+   "title": "2026 China Enterprise-level AI Data Infrastructure Report Interpretation: Data-AI Integration Drives Accelerated Formation of Hundred-Billion-Scale Foundational Infrastructure",
+   "outlet": "36Kr",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-21T01:43:25+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBTcllITVl3OVZQLXJ6endqUVVwZUtGV0FjSXpzVFVKMG9LN1NnWi1NclJtel9mOFhWQms5dTRqUm9qQUxMMF9xaXp0ZTVxek1ONHRN?oc=5"
+  },
+  {
+   "title": "Markets Price In an 83% Chance of a January Fed Rate Hike: What's Driving It?",
+   "outlet": "Coinpaper",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-21T01:41:18+00:00",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObGpPbHRoaGtSZmw2YVFZeTIzMEUyVjRyVGdpbnVQMkFZemxoNmlPLVJXYnhBalBrNHpXUjJxc0ZBQXVtRmRkSEFIVDFhako5V2IxVlpPY0xaYmROTWRXNVl6cTg5aWl6OUltUktib0t6Q2NqQ1JQOVMycGw2MTl4dUpBU2JJd1VFSEl4WHZLLVNQS0czTW8yQWk0MjhpZ2pRRXFWYQ?oc=5"
+  },
+  {
+   "title": "Iran intensifies attacks on Middle East shipping, oil prices rise",
+   "outlet": "Crypto Briefing",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-20T23:32:14+00:00",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZGZjQ3d4U01IeDdtNS11b0hzdFRtbGktTXI2WHNkaTFNOHM2aEp0azViT1c3YUFVM2pSZi0zVnJOV0dnMzliSUVIc0thWmNOSF9JcW9YYzNXcVV1Z3JfQzZackstQTlzMkRETjdoNjZjZmNBSlA1ZWFtNjBOZVluUFZzLUZSS0tUOE5RZHJpMUV1ODA2WUFz?oc=5"
+  },
+  {
+   "title": "Trump administration loses another round in court battle over cuts to UC research grants",
+   "outlet": "CalMatters",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-20T23:54:44+00:00",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUEVYV1hqdnNXYkYyWTdhWW8zMnRLQVhycmxmM3dtaEJsWkVGaFFwSm9GVk1qLW5zSjN3UGNqbzlGM3pLMFhLRDRuR2txVFZrMHU2ZlpsbU1ZMHFtQVIzSHI2WmFURkNpRWV6bWNwVFF2QTloMURqUDlLQWp1a0dDRTljQjBQQkV5c1ExQ1BOLS1QR0RQT3FCOHRR?oc=5"
+  },
+  {
+   "title": "Taiwan Receives Three More US F-16V Jets Amid China Tensions",
+   "outlet": "ClashReport",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-21T01:13:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPd0pMRDd0TUxzc2FCU2g4Wk5LUmcyY3RIX29wWndvYXBxVUVHQzZDaUdlSFM1NG45MDZZRXV5elBHamZkSExuMk1NZFZLQTAwSVNPR1ozakllRWRmT0pBMERvV1VLLTVnalJaNWZUdlp5QmRiWllJX2U4azk1R19PdkN4b05HVkdMbmNncjhtUnR6STEwS0RvTEtVY2dPWEFQNmxEUFUtN2NETm9YM0x4MA?oc=5"
+  },
+  {
+   "title": "Oil Prices Set for Weekly Gain as Iran Expands Attacks Beyond Strait of Hormuz",
+   "outlet": "International Business Times",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-21T01:25:04+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA5VGpleFkzS1o5ek43eVZwRkJQOFpFOUEycDJrOWV0NGU0WnN2QnlLTmhUaUY2QUVxUmdrY0RzUTdMeFUzUTR3dThsc05TVHExTHVVYXEwT3l2M0lJOGxDdDhIcXZxdHdMb1E?oc=5"
+  },
+  {
+   "title": "Karoon Energy Narrows 2026 Production, Capital Expenditure Guidance; Shares Down 3%",
+   "outlet": "marketscreener.com",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-21T01:04:14+00:00",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOeGVqRWVoajFrTURDbW9aaGp3WXlFRGh1TDhDei14dDF2am9QLWpUTzNnNmdCX0pnRUJkNGVpWUhzcmgwTW9oVXNZbzFVUG1IUzNsbTJDdGZDRDNObFltNXRFakpWUU5NYzNOdFJBUHBuNVF3clB2cGNRSTZhN01BWWNKckhLQlNwSjhqMTgwYzBjQUtNeEdGcm5kVTZhY0Z5Rl9rZnkxY2xpV3lNQ29nVjZ2RndtVWhwZ2VzRzlJUXFyRFlZcFBlbXN3VmVMdw?oc=5"
+  },
+  {
+   "title": "The Anatomy of Bitcoin\u2019s 2026 Bear Market and the Road to 2027",
+   "outlet": "Bitcoin News",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-21T00:00:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPNDNmSHhYMDVHX0lWdFhYYW9SdE9HX2xlMFAxc1daZHFnY2s0c0hub3BBOWg3M21qNl9xb2lqcmtVMXZvX21YNkh5WnM1YVNnS1dESk5McEVuTVhTcTZEdnlxeW9IR2owcWgzc2NJZzRuUlFVVTN0SDR2NVNka3E4R0VZd1RqU21DdV9SU0h4dXdvRHF3czREOWRZZWE?oc=5"
+  },
+  {
+   "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-21T01:35:58+00:00",
+   "link": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html"
+  },
+  {
+   "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+   "outlet": "CNBC",
+   "feed": "CNBC World",
+   "published": "2026-12-18T21:38:05+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+  },
+  {
+   "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
+   "outlet": "CNBC",
+   "feed": "CNBC Economy",
+   "published": "2026-12-18T03:58:03+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html"
+  },
+  {
+   "title": "From market rout to rally: How we navigated Wall Street's wild week in stocks",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-19T18:19:58+00:00",
+   "link": "https://www.cnbc.com/investingclub/2026/12/19/from-market-rout-to-rally-how-we-navigated-wall-streets-wild-week-in-stocks.html"
+  },
+  {
+   "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
+   "outlet": "CNBC",
+   "feed": "CNBC Finance",
+   "published": "2026-12-18T22:43:03+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/howard-lutnick-kalshi-odds-senate-hearing.html"
+  },
+  {
+   "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+   "outlet": "CNBC",
+   "feed": "CNBC Energy",
+   "published": "2026-12-17T19:47:04+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html"
+  },
+  {
+   "title": "The Path: How David Fajgenbaum saved his own life from a rare disease",
+   "outlet": "CNBC",
+   "feed": "CNBC Health",
+   "published": "2026-12-18T13:50:05+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/the-path-how-david-fajgenbaum-saved-his-own-life-from-castleman.html"
+  },
+  {
+   "title": "Darden Restaurants stock rises on Uber Eats partnership, Olive Garden rebound",
+   "outlet": "CNBC",
+   "feed": "CNBC Earnings",
+   "published": "2026-12-18T15:57:44+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/darden-restaurants-dri-q2-2027-earnings.html"
+  },
+  {
+   "title": "Stock Market Today: Gift Nifty, FPI Inflows To Gold Rates; Five Key Factors That May Drive Sensex, Nifty 50 On Dec 21",
+   "outlet": "NDTV Profit",
+   "feed": "Google News: stock market",
+   "published": "2026-12-21T01:16:06+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNQmZNSng2VDJWTk9XNFN4dTBQUEc2TWVTdHZwOFdKbEVVTWpONkIwWHJWS2U1NVJRUEJnbWdfbTktNmtmTUdZR3BhY2JBdFVTNHJFT2xCY2lFVjJrSkZLWTFkMkhPVWtoYmpFLVEzQUpiTWdJT1I3bDJmZWR2dWFHZkp0a2ljVDMzOFZHLU03a1lQQmVUTXdGbk9NbHl1RVkweUpyVF9xQnZjMmtSdkMtekRQRmgwdTRIcTg3ZEFJXzJVcHBSZHNmSVNXMmU1em96TWhLN0VMbEN0Q1ZnWGNiVkJiNFZqZkpEN0phVVRrY1Nwc0hk0gH8AUFVX3lxTFBsb0RvU0ZqUmFMQndJU3Y0d0tfSTF0cUUxMVdueFJETEhXb0VXNTFXQzJDajZmem5HRlRaLVNXbW5lOW15c3p2TkxmVVBUeDVYYnRQUklzQy1mbTA2VUlLRGJaMXB0S2ZqTEprSHlfSnQzYWd4TUxDQWpvbHN0ajFWT1BVVVd0dEQ5RVpSdGxqMDRlODlGUkJtSUlWdzluZElLbXdwakVwcEExTU9sYnBhNm9ueEp0RXNKRkEzblZlY0plM1o2aU50OUZCZHA5V2V3YXlRcnZ4MlV0c2F0ZS13WHJSNEp5NGZzZ3pub29HSmJuNGdLbXZQSmNtLQ?oc=5"
+  },
+  {
+   "title": "US Senate clears bill to tighten export control of advanced chips to China amid Nvidia, Huang controversy: What we know",
+   "outlet": "Livemint",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-21T01:34:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQZjFzV1RpOG9KMkJiRDNOUFMxMWU3eHgzR2kxdnVsbkRzT3hrN2Fva0xQYXBRVld4YXZKZGxORFRqWlNFcFRoY2hYNmxKeW9sNWlrcmhyRDhzZHZhVHBuY3dDRFpxNC1sZHNGZGJXdVp4WTAtSmZBRGFYdlk5b0NHRTVHclVYcl83dldhcUJLUDhkdzBmUC0ycmlzMXdEZURxWWlrOGhZYUtRWEFkYTZicW5YQ2lBeGQ1ZHc3bWVmTnJacEFESU1QUzVvekNad25uajJxOEpDMFRScnJqWDNQTDZmcDFzcnRkbUZXNEhoYmZrb0pZVWs5Y3c5dFZnb29PZjNoS2JB0gGLAkFVX3lxTE1UcFpxcjlDM2x2UjB1eUFQMW96bVU0cFJucXBxLUNnZTI0S0pKYUs3QXJGMUhKb05tWTN5SmU2WVFrT2M0V2dUM3NkOXJlOUNPTGtBS1RueXUyck9mZi1VbW11QVBxZy1sZFZiV2tReWV4cmhUZGdqbzdTMkE5TFQtWk8tYmYwYWExVnE2Z2RfSUhrWDNaUjYtYzBOMWdZMVE1UlRtaVJWZjB6dHBsVkRUUFJfMWtIQmdzcXpnREdmMDEwY1RIMHpNaTByRS00Q1o4aGU4d3g5WmkwR2hOVGtjekt3T2dZNk5PM0IyM3RPak5aNDNZX2hHVDNZYmI2Q3lJYlN0bUxDSzI5VQ?oc=5"
+  },
+  {
+   "title": "Japan unveils first data centre action plan amid AI infrastructure push, local opposition",
+   "outlet": "Moneycontrol.com",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-21T01:05:08+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQbVhobmxUd1JxaWVTVXpOQWJUa2tPWVRmdFFPSy0tOXJIZzFwVnp5Nl93SUt1MUVEQWNPUnZKSUllcVVjc09FUFlhQ2piWWo4TVgxOHRjTG5PZUhBeDVNeUtUanlORXQyNkdVeWMzYS0zV0ZVT2hNUWpwcWJYRERKbHJHYWZIOTcySm1UZmFkLXJESC1VQkhIVU5JbzVZenlhRjItWVRsdHZJZHdOekwyT1BQWWF0a0l4SzBOUXR2dEpadVloR3V1dldrUFQwOTNCUGd4c1I3LU9jNFFsckHSAeMBQVVfeXFMT0VJc3NJSm5tWmdGaVZfSVlTTDl3YVRJdFZkbDBQeG1fTE9QVk1BTUl6MHN2R0tjaXdqNkF0ck5kempFUlJVbmMxLWUxLXhKUzlQdVZ4WmFMblBpSWhoM0RTNFQtQ29GOGRMczhQWmdTelRuXzJwRGJKZEdPMUR4WTNrY19KcWZoNU1mTERBOGdRdTJsSTJfXzludGdzT0h0OTAxcVRxaURxR01yZnZEclpad0ZXdDFXcjI3WVpnWGk3Q0k2VmtBOVRrb3ZIbHdkUjJqSVF0ZVJvX0YzNUtkVnptMTA?oc=5"
+  },
+  {
+   "title": "Lavrieta Kwiatek (@lavrietakwiatek)",
+   "outlet": "Substack",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-21T01:30:53+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Pb3Z6WWJLVlp2LWlsUnF1Q1BOcWxIa2hOWVJ1MlhOc1RFSVE0VlN6YVV0ajM3LWF4MWVxUkdya2dQUWFRX0N2VzZFNmtLX0tOQ00xZGxMZ3JJZ3FDN3h6bzhael8?oc=5"
+  },
+  {
+   "title": "Most Gulf markets close higher",
+   "outlet": "The Financial Express",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-20T20:53:37+00:00",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVnNrTXdieGN2dGxtM0pMdTM4N3J2OUd2N3NFS3lLVDlOZ3EzSDVac3c5UFM3ZlItYVFvVkZtSDlqTGJzZFlTdVFQbFE0Z3FZeGlmTHpzTUxUTWZRYUgtWXdydFY0R3lacmVNeUtONTNHQUVGQ1hYTmhqSWl5OTZCY1BhdTRFTnI1MTRtazY4akVGd1laMWNYN2F4c3NhaWvSAasBQVVfeXFMUGhraTZtYUxvMnpneld6UVc5R1B3Slpfa24tVDIwZDA3eVlxMkNvQ2JfQTJMZTE2Z2c5eDFTM01BWGFPMWFrMGgtQ0ltSHpreGFuWTlZcXNHX2ZIMTAteWlZaTJBYnJaQ2M4Z1piTGxiRHk4QzZRdmhrM1dwREZjMkV5ODJGVjc2bU4tNTVZalFsVnlmQ0JuRDVMTmtLVzZsMWc0WWs3cGJyRkRr?oc=5"
+  },
+  {
+   "title": "Fed's Cook fears White House hearing into fraud allegations 'an ambush': lawyer",
+   "outlet": "AFP.com",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-20T21:56:45+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5maGc4ZEhfdUlTU0xsZVJwajlPTUJnVjZFWlNlYkpRVU9MNFN2OWdfVVlzZGFzN0V4aXdOcjViVjdDV0lpX2dJZjhtbw?oc=5"
+  },
+  {
+   "title": "North Korea-China Trade Tops $2.8B in 11 Months, Exceeding Pre-Pandemic Levels",
+   "outlet": "\ub274\uc2a41",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-21T01:11:12+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE0zZUt5UEZ1Y1FGVjlfY0NKOUdFVlA5MWhwNFRxc3BwSXFabG9lbkZUSnh6WDRCb2hMVDVtNWJIdy13OTJxVVNPRzV1X0FJS1N4WHFiNDhTLVc?oc=5"
+  },
+  {
+   "title": "Oil prices rise on supply worries stoked by Middle East attacks",
+   "outlet": "Yahoo Finance",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-21T01:25:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMVNBSlZuNm42MU1YaVBFQTBDU2VuN3NWUjNocVNkY2lPdEpBOVZOM0hzUWMwWjlUQ3BIU2RjTnNEVEJlY19YNHdTNU1YZEFoNUZPYXZYSG9jOG1BU1RqRXBkNXpIWUVDdlJuRVpVRGVPZVFJZTBBeUQxTnE1aDN0T09TOUNsSTFqbEZLVTNnY3o?oc=5"
+  },
+  {
+   "title": "General-Purpose DRAM Powers Samsung Earnings",
+   "outlet": "Businesskorea",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-21T01:02:27+00:00",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5TVXRfZGhsVXRZeE5NMkdrZHBuYmx2QVFSYmNISWx0MkVUVkduRVV5ZzRQSnRFclNXb2ZmWlZGN2xYWFMwUVZ3cGIxdkhIV2c2QTdFNGIxT1ByWkxBWXpEQmdsa0lXQ09ZOWRjR1owMFR2b1Bo?oc=5"
+  },
+  {
+   "title": "Bitcoin Derivatives Traders Face a $12 Billion Christmas Reckoning",
+   "outlet": "Bitcoin News",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T20:30:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNOUtCMkxBQjJvOUE4UktGYWF0cnpIN3Rqc01YVm44TVBXSEEzdlVUVE5FZzhqaE9wbF9xZ2hVbXNQNFdCYmdkS3BJZ0R6T3U0R2ZwYkxDOU0tLUpONWtyZkNlRnhrSUFjVXRNeHRpZEYyVnBTRnhyNDhiX1p5ZnZQQkI0REFKUnFqNk5aRGJjODUwZXhkN0dRSmk0Wl9QcTN4QThJcVRycnI3Zw?oc=5"
+  },
+  {
+   "title": "Ignore death crosses and other nonsense \u2014 signs of market resilience are everywhere",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T23:45:53+00:00",
+   "link": "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+  },
+  {
+   "title": "How managers can coach their teams as AI changes the job",
+   "outlet": "CNBC",
+   "feed": "CNBC World",
+   "published": "2026-12-18T12:36:59+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/manager-coaching-teams-ai-adoption.html"
+  },
+  {
+   "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
+   "outlet": "CNBC",
+   "feed": "CNBC Economy",
+   "published": "2026-12-17T15:09:51+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html"
+  },
+  {
+   "title": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-18T19:58:58+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+  },
+  {
+   "title": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
+   "outlet": "CNBC",
+   "feed": "CNBC Finance",
+   "published": "2026-12-17T19:40:59+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html"
+  },
+  {
+   "title": "Elizabeth Holmes asks to be freed from prison in new challenge to Theranos conviction",
+   "outlet": "CNBC",
+   "feed": "CNBC Health",
+   "published": "2026-12-18T10:34:01+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/elizabeth-holmes-theranos-fraud-conviction.html"
+  },
+  {
+   "title": "Nike misses earnings and revenue estimates as sales drop in all key markets",
+   "outlet": "CNBC",
+   "feed": "CNBC Earnings",
+   "published": "2026-12-17T22:15:31+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/nike-nke-q2-2027-earnings.html"
+  },
+  {
+   "title": "Nvidia Stock Is on Track to Do Something It Has Never Done in Its 27-Year History.",
+   "outlet": "Nasdaq",
+   "feed": "Google News: stock market",
+   "published": "2026-12-21T01:09:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQT1I0MmNqa0lZeEpLN1F2aHQ1aWw3dnBIQW05YXpqdmMxTmh5UkREc1hvc0hxWjR1cEhmdjk4RXZjUU9aWlJHdy01RlZEVWZGbmpBUzJ0Z1JpT0dFSnlRUmFPOGdlcTlaTk0zTDVuc0lGcG1MOUdXUWlwSEswWi1pOURMUXVwR3BpTmVfaFl5ZVRqVzFFUlFnenBnWFY4N2FfZ0R3?oc=5"
+  },
+  {
+   "title": "Nvidia, AMD and TSMC Stock Face New China Export Risks as US Senate Advances Chip Controls",
+   "outlet": "FXLeaders",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-21T01:32:05+00:00",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxObEh3a2I4anZ0d190MF8tNDdUdjNfb1d3d1JMM0xTelFlMGJJc0hBWmwtLWFkTDFtelBVQlQwM2U3Q1ZOYVAyLThGWmpNTjZkUm9XMDJJR3djcG5iZGJwNWREYUpiazRCR1FaaV9LeThRbmlITGlYbkdod0ZaamJDdW9sQXFrODgxMUFiWFBiT2ozNG1NQVRmNDdISjJIMDNGUEpTTHNUVkRQUDhnempMX3dXcFJ5ampLeF90a1JXWWIweE1Sc1k4Z002WWU?oc=5"
+  },
+  {
+   "title": "Washington\u2019s China Crackdown Throws Asian Data Centers Into Chaos",
+   "outlet": "The Information",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-21T01:01:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPaFU2dWo2R2dKZGNBLUdwQ3E1NElyYnhYUlg0amduakRZazVXTXJpR2NDbFd2YV9ZU1NpREZqRGZqbGNJYTRGX3V2RUJMblQySTMzNU1qZ2ZNOTlfeVd5OHNZNzFhcmhHcm11aU0tWFhhN2VsYnJTWFY0UC1yMC1ZM3N5V293U1FhMUtfTndUR1hKN2xNcW1jbDdTcjNpTm9NYXY4QlNaVG1ISGw0b3E4b1cyLUxJZFJ0T2VlUw?oc=5"
+  },
+  {
+   "title": "Trump Again Pressures Fed to Cut Rates by 3 Percentage Points, Claims $20 Trillion in Savings Over a Decade",
+   "outlet": "BigGo Finance",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-21T01:05:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9mcmxrVTN6VE9mcVFoMTlubGlReHQyRW10WktMNUp5VlZPb0VYUmhtMjVhYWw4SHd2TDdGMnhBZFJHQWlKS3QxdHZOek5oUDhHeW1udHRqSl96NXdRVE5iSDNmSzhZVWg3NV80VjhXbDBOejJ0d2c?oc=5"
+  },
+  {
+   "title": "Wall Street's Biggest 2027 Fears: Cyberattacks, Sticky Inflation and Geopolitical Risks",
+   "outlet": "Benzinga",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-20T18:30:07+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNWTNWX1c5eDluX2pPclA2bGRodkpkMnJuQk41N2V5WUh0WTVzbm9LSTFyUnd6RnJzUG9BVGo0VTloX3lDS0FNOUlCZ1p0emROTTVrNkJGWHo3VzhKQXN3OEZpQXpka2xWRHhxX1hfVlRQRkpWbG91aXpKUVY3UEFlU0RFamRRZDE4U045LW5EcHMzUkZSVjJRUktCSUJycGdHUGpzWkNtUE5UUnFUbHZEdkVqM0VSc044Q1RoWXJaMlpxSGdFNTE2Q1hhYWF5NDlQZEdBbmQ0dlAzM3p2TnZz?oc=5"
+  },
+  {
+   "title": "Will shoppers receive any savings from tariff refunds? Experts explain",
+   "outlet": "ABC News - Breaking News, Latest News and Videos",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-20T11:31:52+00:00",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUjRZdGJOdnZaZWZTa0hpaUJLQ3RFSkNreG1FaklxWHJMNE9EVEZISlpfZVY4aVlXekdFb3NHcE1LekZUYTdwU2JRX05tTlN4SlVOalBGUnBKZ3BEQXJLVERENGtUYWRJdnNHYVlsbzJiUzVNMVZNRWZMaUt2Tkhrejc3UTBmb0xYdmhLbGtNYUJHNFZiSzBRdF9wSlNXNjJVdk81RFV30gGrAUFVX3lxTE5FbGI2YlM4MHA1NzdjcFRqZ3AwdEpERFQ1bFBNZGFLMTJ5aTVHNzRDTGs2NkNwZXFQTHBDbjhiRUJNZFI2cms3Y3Z3REU2eVEtM2tuMlZWYUxmanE4MTRnWFdNaTExTUV2Y2JjRDZyNGpCeWs0ODl3aUJScGlUTGFWTVVxby1MVXpVWnZFYXpBOEoyc0pIVlFKeVdiTEF2dmVCY3Z0cDZPa1ppNA?oc=5"
+  },
+  {
+   "title": "China\u2019s commerce ministry to refine consumer goods trade-in scheme next year",
+   "outlet": "\u8054\u5408\u65e9\u62a5",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-21T00:49:37+00:00",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdjZteEJKM0p3WEwxZi1nMHRxVHJ1Vm5PUGZfaVFNWjFaOFlmVjdPRGVlZ3dZRmVKU21uTE9vdjVhcWRfbUNjc1lMVlJCLWNpbFo5eVV4eXRIbDNzS0VYcy0zSEo2RWRxRU9uWkVUZFpXM0xQaGlWc096cjQ0WHVfTmhkTkloay05RVdXUW82emFhaXlQeXREazZUdnd5T2huVGVTaEdjYWNBS3NDcGc?oc=5"
+  },
+  {
+   "title": "Oil rally raises fresh inflation fears as Iran escalates attacks on tankers",
+   "outlet": "The Vibes",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-21T01:05:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQ0QweVdreDNzSVRDay14RlRjM1BmVWtUOXNydlpsZnhsRldUeDJPc3dLbW5FUXA4bE9nSGkzRGtUb1lvZ3cyS1hnd1J3OFBPT2steTRnUF9KZGl4TEJTRTZGc2dIZkJ4Y09jOTlGSWtueVBfS0tDMV9mQnc0OWd2TXlyaDBTdmp0bE1wc1BPUUFFYzV1X1dPQmpMNjVnOVNQNFdjWk5Ub1Fka0YwMXVqcXJXNnF4OWVoNVBlc0dyUTlWdTg?oc=5"
+  },
+  {
+   "title": "Weekly Recap: JSW Steel target raised to \u20b91,501 and earnings growth expected",
+   "outlet": "TradingView",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-21T01:00:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQdFhweGFWMnZzM2hYc0drY1hNWHYtRGVnWlJoZW9pUVdnOW5nX21vNUpablM0MzZpYmlQSFE5aUctanhJektUUDVOOU40dXRVeUtXT05YWWhnQXA2RlJmTnVialBLbTJSbFNkZk1uVFdIMVlpSS1aSjAxMUR3SWM3RjNWZmJTeDNtS29UTnJ3dENuUFlGUVcyNWJrUHdPS1g1UlFwbnVEdS1Yalo2Qk5WR1NYWjBTVTBzNWNnaERZSmhUUk5HeFNQWl9XSmQxZU5NZVE?oc=5"
+  },
+  {
+   "title": "Bullish's $4.2B Equiniti Deal Gets SEC Tokenization Relief",
+   "outlet": "Altcoin Buzz",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T20:25:39+00:00",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0wQU5DRWg5dWQwYkp6SHo5NUo4Y19qWnpOcUstU2JXZF9KNzhwWWZiLVhfQ0k5SUZ4SnB5dzQtbkJIOHMyZkVuZ19xVTF0b2FXVTFDLXNWbXhuUHFvV3Z2eFNjWjIxVl81ZnNDSmlrMWthcFR4WnF3NQ?oc=5"
+  },
+  {
+   "title": "SpaceX aborts Starship test flight due to fuel leak",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T22:39:30+00:00",
+   "link": "https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html"
+  },
+  {
+   "title": "CD sales are surging \u2014 here's why Gen Z are driving a physical music revival",
+   "outlet": "CNBC",
+   "feed": "CNBC World",
+   "published": "2026-12-18T11:51:24+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/cd-sales-us-physical-music-revival.html"
+  },
+  {
+   "title": "Singapore non-oil exports growth plunges in November, missing expectations by a wide margin",
+   "outlet": "CNBC",
+   "feed": "CNBC Economy",
+   "published": "2026-12-17T03:52:12+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/singapore-nodx-exports-trade.html"
+  },
+  {
+   "title": "Amazon signs deal with rival Zipline to boost drone deliveries",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-18T19:25:48+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/amazon-signs-deal-with-rival-zipline-to-boost-drone-deliveries.html"
+  },
+  {
+   "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
+   "outlet": "CNBC",
+   "feed": "CNBC Finance",
+   "published": "2026-12-17T13:51:23+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/ai-cyberattacks-up-and-coming-cybersecurity-firms-may-help-win-fight.html"
+  },
+  {
+   "title": "FDA approves Novo's next-generation obesity injection, Glemway",
+   "outlet": "CNBC",
+   "feed": "CNBC Health",
+   "published": "2026-12-17T23:15:12+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/fda-approves-novos-next-generation-obesity-injection-glemway.html"
+  },
+  {
+   "title": "Stocks in Asia May Slip on US Chip Export Curbs: Markets Wrap",
+   "outlet": "Bloomberg.com",
+   "feed": "Google News: stock market",
+   "published": "2026-12-21T01:07:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5"
+  },
+  {
+   "title": "Watch New AI Chip Export Controls Pass US Senate",
+   "outlet": "Bloomberg.com",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-21T01:09:39+00:00",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUGEzVlprRm1jUUg2LXRTOXVUU2hIaklmYmpVUFdkZ05FbnZ1Ul9qZWgtQnU2a0xMVTJUOVJXaUlOc2NrdDRmMTh0NFl3ZGw4Y1hVRUZjeWY3eldhdDZib2p2YlBFN2ZsSzhrWGtPR0psQnNSZE9LM3VZOEQ4aWtLZllyeEoyZjZxS2ZvdjhubVBQdUFvcURlRndqZ2pLdw?oc=5"
+  },
+  {
+   "title": "LG chairman urges employees to seize AI opportunity through collaboration",
+   "outlet": "Chosunbiz",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-21T01:00:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZFZlc3BkX0hGUXFXX0dZY0hUWm1aSE10LW9aS3pBWExNYUxybzVrSVVzeUtNQS1GWXFubFdlVklBTjZTZFJOaDBqQzJJYjF2eHJhVU1uTWpXaE1ueGFwVEtTaFNTSGRBVTBfVEEtZktnLThGLTZ6OVN2azdMamx0Tktn0gGWAUFVX3lxTE5KcVo2d010MENka2JIbTMxbFdyVmxxQUpEQkdLay1lRklnd0FpMjI3VFZQeWFRVHJ1ZmNwcFUxREJPTUdadFJvQUp2X01CNUt0LWdBOU5QUE1nYnROQ0lnbFZBMVIxVDZXbEVmU2M3ZzE0YXNUdDFtVHR6WjQ2VC02YzNOZEZtV2VOVHVtX2hpNWVENDc1QQ?oc=5"
+  },
+  {
+   "title": "Asian shares rise, inflation and Nvidia remain risks",
+   "outlet": "KLSE Screener",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-21T01:04:48+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNV3lyYlFDM1d5Vk9TNC1MRGFzMUs3QlBMbWZsSnB2MXhYVEl6XzZZSjRBcVpJaGRrMmoxWXFqMlFNQkpERUIyYVd6bFBKSU9xUFpxVGx1WTlIRzE4VkN5OGxadXZMaHBkRGo0VXVMUS11SzdpcDBUVEhPQnFZMHd5RFBiRHoxRTR2S1RxTUh5ZmwwT0xnWUxjX0dfQlVaNVRncmFn?oc=5"
+  },
+  {
+   "title": "Gold falls for third consecutive week, closes at $3,658",
+   "outlet": "Kuwait Times",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-20T17:00:47+00:00",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZ1NlVVFJUkRLZ3V4cDNDejJROEIyQmN0ODRGcTlyNVNacGxNSDc3ZmVyQmxRcWVaSEFaekd2a1RZTjdDUnhPX0Q3QjFIY0RmT24tWDVBbGM2ajhyeU9DUGNqLWdHX3hhTDZRRXF4djhoMldlbVFpNUNtOHhuc3B1UnNqZWFaT1NSN0twbFUyX0VCbkFqdC1RaW1VekZiejdfZGhKdW1iQWRYc3JaYVHSAbIBQVVfeXFMTUlwYldzQlRPekx1NDRpVkRGTTVfaW9IYjhVLS16cnQ0S0Y0bDMtalFtWTdFVXlocjdGMEdGVkpJMk5jQmVMRldVZ1Blcy1iVXlIWUt4aGVJY2xYX1BDSDlRSHBRUWJ5M0xWTHFZbjl0WS0zWl9qMGw4TDNKdWFQVmJrMXZNdk9DX1hWQ1lFNmNBNWRqbTFMR01qZnlnZGVCQnU3eWV3dzhMVGFCek5IcnFPdw?oc=5"
+  },
+  {
+   "title": "Trump set to impose sweeping tariffs on 60 trade partners",
+   "outlet": "ABC News - Breaking News, Latest News and Videos",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-20T10:09:36+00:00",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNa1BDcjdFRHFWaGlkYlMzZi1ZY2hCaVR5dGRpalctVTI1Q2poOGxFcXZqdmZfX2lqaVZxRmo3MWZIZ2ZUU0xCMm44OFdibDRCNF9BOVNmT1VHNURxR0tabkNtaVdoNTRaTW81cVIyVUdvanhBUS1rX3pEZFdyQmNSbDVDa0VMM2tPVGhYbDkwR1VhcUJJTDJXVmhNZVVVNi1L0gGmAUFVX3lxTE5UdFo2TDl4c1R2ZWRuX1ZxbTA3UmdwQnlrbVh1OXUyd1pucVlQS2dqY2VsbnRNSGt3WWljNkZ3V2kySmZNUzJ4WVBaT2NXSGRuUFlqRmx1UXNzSlEwZkV1MGRWVWxNbHdBcnY3Vm9CMVFqSWZxdnI3TkZqbWxValByNzBMRWxBR3BraFBtbEVuUFBvNDNpUVNBdWVkN3V6enc1YjlIWXc?oc=5"
+  },
+  {
+   "title": "China's Winning From a Green Trade Boom That Trump Rejected",
+   "outlet": "Bloomberg.com",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T23:00:13+00:00",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQR1R0S1I2OHdnXzV3VFo3VWtaQUhqTy1sM2pJSzJzVzF0czlxMlZ3eXZwWFVFWDhLNTIwc1A2ZHA1Y281Uk1oUDQzU2pwNEtudUNCeXFNYlc1THJEM2Z2Y3RaYkxiZzdlbXVoMXRnUEZFUVk2Z1NyNl9EVktBc185U0ZRNzVJMENWaXFDdHFQVE1uZm1FS0k1WE04THdnSlVINXlmcHVuWkc0VE9WTHpZ?oc=5"
+  },
+  {
+   "title": "Oil Prices Rose As Red Sea And Hormuz Risks Grew",
+   "outlet": "Finimize",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-21T01:03:44+00:00",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPanNGNXVrNnhwY3lzdWthZ19BbGtKRlJpYTZyd2lNWC1Yc3hvTENXTlVUVXZDWkUwcE5iUDBMMDAtTGcxZUlWSG5YNF9WdjluTmxUWXprTktQelpFM0JuYllqaV9VNHE2c1lLcndHR3RQN2NwX19PeWYyTGQwZ3dJRzlPSQ?oc=5"
+  },
+  {
+   "title": "How Investors May Respond To Cintas (CTAS) Earnings Beat",
+   "outlet": "Simply Wall St",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-21T00:15:14+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNQ3RjdjVWZUhKWFZrdXcwX0Q0ZnJEX3ZpRnVGb2x5ZjZxVENNQkhGMjVmMXBkV0FUV0ItdE5EMG1yNDc2bjRuNjV5N2kxeUFhRmhBV09KOTVjbzZydDQ3eWxyWHJaN1M2NDg4Ym5PcVFGQ2NSXzdReEk2Tm5ueXRhLWoyQV9vQ0lISWkyQS0zazJzX09jamx0LVN6dkN6ZjVXUmtZOFpMX09rRDI1Z1dWMVgzU2U4ZF9xVzB5UDRaN0V5a1pEWXpQY2FB0gHPAUFVX3lxTE5sdWFudVV5SGtabEhlV2U4NzlhUkNaalEzbjdHaWUxanBQYk5nRVJnc1NJR1k5SmtDbVg2cjBkaFpaM0N5X0oyWGlwZF9KUkVXckx5cGlUdWNOTGdNRW1sOU1pb0xEblctNFJwU2tfMW1HUFRzTmx3SzhWNlBVTlJuS3FwXzY3UW1ldnZnWkdtTVBkeDV2cV9GaDI0Vm1NN0tZUXlINUtOUm8wOGk5Y0xoc0hTOXNyRnlEX3d5OFR4SWV5MW1vd0YzSGNTVFJGNA?oc=5"
+  },
+  {
+   "title": "Arizona Senator Wendy Rogers Prefiles Third Bitcoin Public Funds Bill",
+   "outlet": "www.tokenpost.com",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T19:36:54+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE50N09KZVNzZVU2eVlHRm5GWXRGVEdiYS1ueVJrc3NOMUJaQWZuYzVDT0YwaTg1Qnl1clZXcGV4R3pjc1JuY3pTYWlEQ3NEM0psZmcxbFYyQVBrU3M?oc=5"
+  },
+  {
+   "title": "Anthropic to block Claude from being used to pretrain new AI models",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T19:30:58+00:00",
+   "link": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+  },
+  {
+   "title": "Why South Korea\u2019s central bank is staring at a potential strike for the first time in 76 years",
+   "outlet": "CNBC",
+   "feed": "CNBC World",
+   "published": "2026-12-18T06:19:28+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/bok-south-korea-central-bank-strike.html"
+  },
+  {
+   "title": "Google launches Gemini Helium AI model that can cut coding costs",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-18T19:20:57+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html"
+  },
+  {
+   "title": "Moderna, Merck say individualized cancer vaccine showed promising early signs in bladder cancer trial",
+   "outlet": "CNBC",
+   "feed": "CNBC Health",
+   "published": "2026-12-17T15:04:28+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/cancer-vaccine-moderna-merck-see-positive-signs-in-bladder-cancer.html"
+  },
+  {
+   "title": "The Artificial Intelligence (AI) Revolution Is Entering Year 4. Here's What Past Tech Cycles Say Happens Next.",
+   "outlet": "The Motley Fool",
+   "feed": "Google News: stock market",
+   "published": "2026-12-21T01:00:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQUjJ3XzZycEt6aVhrZ0JpcFFlZkVVdV9DLWRYZnVWbE5oVFRIUlpRYmh4dHp2YkRZeDJmV0JlSDVtaTJtdk9NUmZ1bVFlSDFXd1k4dUtIa3k2cy1za1FNN0lpYzdwTnVISklnZm9TTEFNR2pwV0JHejJpU3RjX0JhUDF3aWFZT0Exell6WXlDMXMtdHNKMUY2VXVXUHo4dE1SemNGX0haY29CWXJUTWRUUTlBYW9vWTRFVks5RWNEOHd4MnZqZTB2dE5wdE5BQ2hTZzA0Ymw5ODBPU3QxUWU2ZmtIaw?oc=5"
+  },
+  {
+   "title": "S\u2019pore prepared to consider new laws against abuse of advanced chip export controls",
+   "outlet": "Yahoo News Singapore",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-21T01:00:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQRy1hZGtQMWZzZ3FJSVk3LXREUEpNd0dFWUE2TExWMVdhQ3pKOV96cEpDN1JSbU1pS2ZUbXBoSkJmNmVlX2VSenNxLUhRNDk3QVJuS2xGcnNNdWs5U0gwb1F1THg1STgzSmJ4c0lJdHh4bDVTVVMzQTlYSGhEN2k5SmlB?oc=5"
+  },
+  {
+   "title": "America's $1 Trillion AI Gamble Shows Cracks",
+   "outlet": "\uc870\uc120\uc77c\ubcf4",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T23:52:34+00:00",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNejFNUnlVYURqcVdGcTlvd1kwOTNLV3JRckg2S2hiMjVua2loYnJzaWZPbndadTJXSTUwMnNpNUQtZ3hFODFGQVdWc2dJd2hVOWdfSUpSSWltTHhxcWVjbTJfdVY5Vmd6OTY2NDhkYVBkd3A5TU9nMjNMNjNZRW9zQ3UtYnhyVDBqTWV4R01n?oc=5"
+  },
+  {
+   "title": "The walls are closing in on the global economy",
+   "outlet": "SMH.com.au",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-21T00:58:47+00:00",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOdXlxZWYydjVxbElhOThNZXVTTUNVLU9sVExidzFXZnV1S1AwYUxFQnE2RnBQb3NILW5UVXhjWXEzV3Y0d3NPX1RlaV8zRUxDTXhPTEJadXBQX1hEbHBqTDFRa3VRalYxM0NMa2dnblJ1b0hDRkdpc1dua3JPQzl2dHowVFdGVlRQRTYxMVQzQnc1OWNoRVUtOFFua0MtMHNlS0NaQ0NrbWh3QW8yT0ZLUQ?oc=5"
+  },
+  {
+   "title": "Duterte\u2019s conviction tests investor confidence as markets weigh risks",
+   "outlet": "BusinessWorld",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-20T12:33:03+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNVENfanBzbmFydmx6UVRWejBYNzBlYmRxTzhyclJCVVI5VVduOHoyUkFtSDZRUjNUcHQ4a1ppVDZLVS0wbUs5VXI3TG9SRWtvWHJzcWFETS1VbG5mdWdPeTJ3dE81dzgzajIzT1FSLXlBOGg4MWdTQTBSc2JhTkxHdnJxTWU3eHpXSV9IN2ptNlM0c2pNMTFrenhLTkdfYm1ZeXk4dTJkVXdRMEJ3dzZSLU43T1V4dDRfa3ppOU1iSnA?oc=5"
+  },
+  {
+   "title": "Donald Trump\u2019s Approval Rating is Shifting With White Evangelicals",
+   "outlet": "Newsweek",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-20T10:00:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNR3g2OXNURFpwckdRd0FLdi1Nb1Bzb1Zka2dheXk5ZU0zWjZYMkgyUmhiLW1TeUZNZUdkRER6NG9lQzFYY1N6YXN1MGNDcVhPcFBJYzlhS3J4emxabFd6ZURiMFNJX3h1VlVCYlFmYWdPRlpfeWNmYVkxWnNTbVdIcExlMDEtdi1ZaGhMUXZEcXg?oc=5"
+  },
+  {
+   "title": "China\u2019s shifting import demand to shape global agricultural trade",
+   "outlet": "Hellenic Shipping News",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T22:09:50+00:00",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMTJNNlVfdERMQk04UFNuOW5IazNRSWZyY0kzVUN6cTg0Y2pjWm9UbXRfNzM4OWtpbUhyWTh4N0FPb3lhNEZ6UjFlNmVaWlJBM2tKdlAtS0xnOVZEaFRMdUtaMWVUNm9rQ2MzZDVpaGdVVmRUZG1HRGwtOERfMDI5bjRBZDhHS1FjSHp1RmhGUV9CSUVjSmZDbHBhTlBkVTJMMUhJOQ?oc=5"
+  },
+  {
+   "title": "Brent rises 0.6% on Dec 21 as Iran steps up tanker attacks",
+   "outlet": "Nation Thailand",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-21T00:50:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE95QWwxSlM1S1JsRUpSU2JFWTczRFRJbEZ5T21aYXpqOElnU3NkdWdXY3JhVmh3Xy1kZTIyNVlOM3kwMHlKSUU4UDg2dVVNS2RTMklhQkkxNDZiT2lwQTZv?oc=5"
+  },
+  {
+   "title": "Atlas Arteria slashes distribution guidance by 25% as French taxes bite",
+   "outlet": "Yahoo Finance Australia",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-21T00:05:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSmEyV3JpNTJzX0daekVzUWRNdlVxOUVJZGxHVFFIQm8tSTdaaF9lVHJoT2Y4bUZ2U05KcmxCY0MyX2JrTW05RHM0cm4tOGVhQ0o5ZmhJSDBOMjdRY0dyY0o3T0FwOWZjeUFCYlRERzhTbDYwZ0hhZmhNMTJENV9NMl9DdE5jelEzTmRDTGhtSldTdzhwellV?oc=5"
+  },
+  {
+   "title": "Michael Saylor Hints at Strategy's 8th Straight Bitcoin Buy Before Christmas",
+   "outlet": "Bitcoin News",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T19:30:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWWJaMG4xQlc2S004YjkycjJObVRYWHpnbFBjME9aTldTYi1FLWhodi1wUG5XWTJnQ285WDZLR0tCaXJIYk5JZ1Q1SG9OZ0sxb0g1M09rMFBmaXlTa0M0RFRfRU13ODNHeTFYMWFsenhPR2d1WlF1VUtYQmpORHdHTmIzTC1lX3NDT2lQajNKYVlUSW9pOFQ4eW5fZU9ObzJWb28wakNRVQ?oc=5"
+  },
+  {
+   "title": "3 big things we're watching in the holiday-shortened trading week ahead",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T18:18:35+00:00",
+   "link": "https://www.cnbc.com/investingclub/2026/12/20/3-big-things-were-watching-in-the-holiday-shortened-trading-week-ahead.html"
+  },
+  {
+   "title": "ExxonMobil invests $14.5 billion in Papua New Guinea as the country eyes Asian energy market",
+   "outlet": "CNBC",
+   "feed": "CNBC World",
+   "published": "2026-12-18T02:24:58+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/exxonmobil-papua-new-guinea-lng-asia.html"
+  },
+  {
+   "title": "Schwab begins restoring Thinkorswim access after two-day outage, but cause remains unclear",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-18T15:30:19+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html"
+  },
+  {
+   "title": "Destination XL Group to Adjourn Special Meeting of Stockholders",
+   "outlet": "Yahoo Finance",
+   "feed": "Google News: stock market",
+   "published": "2026-12-21T01:00:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUmZ1dWNWaTNCMU9leDVCSFNWNWF5Yl9PTnRKa3BPUUJLMTVPQThqRkZESWstbHdsSW5BbEUtbkZlNkc5dWxPS2RTV011aFNjMnhYSHljSkVDUC1JcFFkOHJ5TWhITklub2VjZUxWMGhFQUpMMkVWU2ZLS0xQRzBnTFpQdGJkQVNzSkJ5Rzdxb1BkWXp0dnRaak91TjhXWEdXMHpZ?oc=5"
+  },
+  {
+   "title": "Chip Export Bill Would Quadruple Fines Tied to Foreign Worker Access",
+   "outlet": "immigration-analytics.com",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-21T00:45:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOb19naDhfTkxzNDUxdnZ3aHRRek43Z3FWdmJGVUMwODBLOGMwNzUwX05hMV9YcTFkeXlUSlYtNXIzLUNlT3NNUlkyRWZHT3ZiSGxHT3BXc2E3N0FJSHJHM3ZuNElrN2g2TENJM3VqNExYam1vYlRDS3cwSGU4WWQtdlVjbnZmRWV1?oc=5"
+  },
+  {
+   "title": "AMD Expands AI Data Center Revenue as Investors Assess 2027",
+   "outlet": "Peradaban.id",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T23:27:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9BQlI0YnM0eXU4RmwzNF8zZEM2dVRjN0dpTDA3WWVndWRlaENQNk00UGQ0MEF2V0h6Rnh0TzA4TUhveDB2TnplOWhoaFFQUEpWNS1lV2c0TjJFZG9hc1F3ZFNETFE?oc=5"
+  },
+  {
+   "title": "Gold rises above $3,650 on softer US Dollar, traders await key US inflation data",
+   "outlet": "FXStreet",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-21T00:54:37+00:00",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPR0hBZW9ELWJPbWw1aUhuQjNhWkY3WmlZVHZBOGtsbmhJdGcyUjFjcGw4WFlkdUNTcndwdl9JaXE5MEdCNG8tdUQ0Rl95bDBnNk40UElURk1XQ1V0dVN0UHV2a2dfNHlIbGYwWGp5WnU4YXFhYWowUjdpbERQZ2x2bTJkaWFUZEYyeng3ZEhjMU9veWZaUTlyZ3FSOWFGek1OMEJrV2VuSzhMWllRUHN0ZWpHVUJSOTdWb2lLbzVR?oc=5"
+  },
+  {
+   "title": "Crude Oil and Nasdaq Outlook: Geopolitical and Cyber Risks in Focus",
+   "outlet": "www.stonex.com",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-20T07:54:50+00:00",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOOU90b3lfS28yUkNsWU5xM3F2cnlhVVlUQ0M5RW5pcDdwLVNYbGZ4MnlnYVp0blNEYjcteU83S2V5NmVCSzQ4b2ZOdVUtTVB1UklWVkNCODFUNURaOS1FY2Z3bWRDRlpEYzFGeTRNc0FaTXhzWmlOdDA2SHI1VTZhMTkzSFZ6U3ZreDRneW53OU5HZWRhOS16TnZ4N3k2R3ZUQnNsS2haMHI2Qk9aNTM1RS03QU4?oc=5"
+  },
+  {
+   "title": "Congress sends Trump FISA surveillance extension tied to court and Treasury disclosures",
+   "outlet": "www.razonysaber.com",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-20T09:12:08+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRE8wbTJHYTJFWG85V2tDR0V6bi01Q1F2Nkc2TnQ0V2VUTHJ0TjhxeFZYTmh3aXJzS2F3ZEhFdjFHX2NnSTNXUEpwMFg1WGFDU3pLNXV2cjZkNTNDN2UxWUI0ZU1BcXp4X1hqTjJxbms5VjE1bmtDVGxpaUNxTFBCUTNMWllFN0s4cXZ5dDlIYzZ5WjhxdWJVZXo4SGF6eWl2VWtyM0loTmYwT0NWYnUwNVlUS2p2NXRMaGc?oc=5"
+  },
+  {
+   "title": "China's information war targets Taiwan's trust in America",
+   "outlet": "Washington Times",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T21:37:41+00:00",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPM0lXRU52OUVEeUM4X0VwN3BKQmxXd3RhdmFfMkRoTHRNN0J0cVZuOERGZ2x4N3VuejRjd0d0ZHhJbG1lR1dVVkgyb0pVZ2JBMkY5b2d1aG9Cc1oxQmktY2VpdTJCaDVycjc3NFBLZ2N1em5zZE1LdnBDV3gxb1hUMGx3N2xfTVdfckV4UnRmbUZqa2J6c3lTYWVkekMtSVpFX1I3NA?oc=5"
+  },
+  {
+   "title": "Oil Prices Today: Brent Hovers Near $90 As Iranian Tanker Attacks Keep Supply Fears Alive",
+   "outlet": "NDTV Profit",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-21T00:26:10+00:00",
+   "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPNjlYQlM5U1ZqQWo3dFRrVGx6U3kwTjdIanprby1VLVFTQWl4b2xjdER6VlZsOXNtbVZGUVBSeUo0YS1ubmwwcFpxS3pqN0tZcnJOaXpZQVZndHY5VkNLV2wyV1FWRF9nNTRXZHY1ejR2eWF4STY5TFJ6eEtvVkQ1ZDJNU0lnQTNmVEMyNGFwbkprWkRhTF9oRkYwZHRSLTM3NEdoSWRZaFFZUmNJLU8tb1V6akRDZUQwVU5PNGFNVlVJUkhES20xSktfRFRXQzMtdzQ3Ni15Ri1FalZ6eURTZGhyVjVEWkxMbWxJVE84THA1NWVsTjNvNkFnR2lBQnZpVXdhdXkzSE1RX1g3bjVZcW5jMNIBmwJBVV95cUxNYzQ0bWpZLWNLTDMySWwxYjBSUmVWUWpPcWFjUGtfNURFRTZDanI4ZU03djY5U2tNcW5OMlVpa2Rra2F6UW5FLWd6UTUtS2JOZC16NkhnM3lHcTkzLTBOc001TFhxZTh3bWNveUVocW90NkN4YWZjOU9TR0xmOURhaXJZN1NnMG50X3hlYzNpY3N2cHpFcmRUby1KdVF6M0hzS0RYU1Y4aDZSZFpGREFhY2d4SVRJd2lST1oyNWdyaVhSX0gzcldUNkthVEl1UnE5TGppcXROdzlCR0luOC1hc1U4aDUyUUZmOTFka1BaT1lJZEtnRHJvVXZYVGdfSFJLNFpLLWhkYk9KOWdXdzI4VXRJaUZyRHNlVW1F?oc=5"
+  },
+  {
+   "title": "Hana Securities sees stronger Tencent ties boosting YG Entertainment earnings",
+   "outlet": "Chosunbiz",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T23:26:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPaXdWUnpVMUFHRnFRU3lxUEpCTHJ3b0pZVkVPcDZkQ2lvTG1kR01TdVZMZWVlamJwVldxeUNyZElfRXRKR2NXUVFYdjZuV3hwUk9pRS02UjRSdElWdDhWSjdKVWFab0Y3NW8tYW5DWndLdjdCYlBDRjB1S19LNzRKWNIBlAFBVV95cUxPZVcwYlJyZzd4bDlpYnRibmlKRVdsZEpZa0hmNG1xdVoxU0o1cDNjaWNZYVhUeEN4R0luQU5XQnB6b2tUTm90MmFEdG41LVVadC1YWWxTdTJ6MGlKU1NpMHRnRUJPZlBkamswZTR6blpRblV2bGI0cE9CVEVIRXFSSWZpTERvU2hMVzVHRklWOHdIN3RL?oc=5"
+  },
+  {
+   "title": "XRP vs. Stocks: SEC Filing Reveals How a $26.7 Billion Asset Manager Treats Crypto",
+   "outlet": "Coinpaper",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T19:10:44+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZ0FFWFZyOWxQZFU4Slk2bWM3dnA2aDFqcjRPTUJBeFpNQ1cxRndUREFvbll6dDZhZThkZmVRODZXVVpJVFlCeHFOOXpnVy1UNlpSQU1CSzZCeldKdnI2Qk1xWEU1aWw3dk9mZnlvaE0wQXNYRkhsbVl6Tms3Qm43dVdOSXU4dlRkdTJva2p5aTgyXzRkX2ZWdHdpb3ZmZE9MdWlSVVlMQm5FUjQ?oc=5"
+  },
+  {
+   "title": "'Dunesday' shattered domestic box office records but didn't live up to analysts' lofty expectations",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T18:18:29+00:00",
+   "link": "https://www.cnbc.com/2026/12/20/dunesday-shatters-box-office-records-best-weekend-ever.html"
+  },
+  {
+   "title": "Wall Street is growing wary of AI debt. Here\u2019s what it will still finance",
+   "outlet": "CNBC",
+   "feed": "CNBC World",
+   "published": "2026-12-17T13:06:02+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html"
+  },
+  {
+   "title": "What\u2019s next for Nvidia after Lutnick\u2019s grilling in Congress",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-18T13:24:32+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html"
+  },
+  {
+   "title": "Nikkei Rises 1.2%, Led by Electronics, Technology Stocks",
+   "outlet": "WSJ",
+   "feed": "Google News: stock market",
+   "published": "2026-12-21T00:58:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPLVNiMmRETlAtcklONm1IaXRnOE5tRFJmMnpKSUl2dmhIZjlsQ1RsaHNhdXNYbnFwSnRuZlpTeGRleE9Ud3FQUXVFempnNE5wcTR4ZTRRUklLY2h5X2lOT3hDNEJtejBQOWpiVW93dTNjS19pdVE2MFZTTThldm1LbERTOWlWZUZDeUhUQ1EtcV9ncVFpeTBxTUtXU0wtUQ?oc=5"
+  },
+  {
+   "title": "AI chip export controls pass U.S. Senate in measure aimed at China",
+   "outlet": "The Japan Times",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-21T00:40:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOS0hKdFJZX1dLNUExVHJ2Q3JfWGZfYktWczlpYndZY3RLZmc4eHVYTk5QbjRSSnc3cUhlY09KV2RLLXdQMHhNZEdneEdCVl9haFFyUmd6Z3pCVkZWRHc4bzZCUS1RWFpJaWVNcWpJbEQtZE1aRUMzRDBGcTdvR29BMVlRSFU?oc=5"
+  },
+  {
+   "title": "STMicroelectronics Signs Agreement with AWS for AI Data Center Optical Interconnects",
+   "outlet": "The Fast Mode",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T22:51:39+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPYzhtczljSVNwU09qQXZBcGJkX1dYXzdvd1Q4Y0JtWVdpVGx4UGI4OVdUbDJjd2UwXzBkbW5VUk9DUVRIQV9XYVhXcmRqU2lneU9jQXZEZlZUVWh3Qm4ySS1kOGJvUV9pWjZBMXRSY0RNRzdKTDFzWEZsaU1Ed3Etcl9wNkhYaEJzcE9CWjlONkM5VXZuSXRQU0lBMzNiazdRdGhTYUhoekpDVnRJZG1BbVJpNHUtUW1sQjNqWTBoYnQ2cWhMVjVzdjFOdUdpSkFpWmF0bGtUYUJiZTZH?oc=5"
+  },
+  {
+   "title": "No escape from inflation in 2027 amid Corporate America's price hikes and Trump's new tariffs",
+   "outlet": "Fortune",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-20T23:57:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxObF9wR2ljU0xxdG0xcGZ6Mml5NExxZk81Tmc4WGpwMU80elJxU0pIN2NpSEhCbmVVWXVEc3pEd3pHUWNYS29YVUlUUFM3LTdqU1cyQXVRM3NRRzJjbzhEZWJfMXJGUFZHSzBDeXlYaUFVckt1QnMyQy02dDNUNjhILWI3TE1nRmpGYUptT0RONi04ZEZoWW55QzhwU2RRVXl3ZUZPOW9yb2RkcERQTzZhMjNaOVdMWFNRUHNWRkVn?oc=5"
+  },
+  {
+   "title": "Challenges and Opportunities in Asia\u2019s : What Lies Ahead for Thailand?",
+   "outlet": "Thailand Business News",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-20T07:21:10+00:00",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQaWJvTG9VdkpMTC1kUC1ZM3FGV3ZZVGwyWS1oTDZWQXZYZHprRUd1WkcwcWllakZxekNCQzJPSkI0NUlMdExzOE9ubFRKTW5IUjJaY3lBV05Bb205b3M1Rk5pN2NEbW04Y2tHM2lCakYwT1lMdU1nT2t6Y0pGc3RjZm02bm5fb2VEUkloNWNQaWxwMUI4ZDY3X2lvX1JTZkJhck9Da2U0N244aE1KSkFONG9oUHIxZm4xMkVqT1VKZw?oc=5"
+  },
+  {
+   "title": "A U.S. soldier was convicted of fraud over Maduro raid bets. Here's what to know",
+   "outlet": "WLRN",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-20T00:38:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPN1VEYU1UUGU3Q2lhRzNKM1VtSDNHcWFYcVNUY3ZHY2tFVFhEbE82ZE5sTkprTGpReUs2Qk1Eb3FRZGh5Q1VwZktPcEg5Z3FlU242M3QtcldwbE9OT2U4cG5kUWpKd3BlWDc4NmxoeUhPcDVBYXh3U2M0WlprX0hwQ1FhWFp1X0NwRWFLcTJlUGlESE1JcEhZbWo5VlZBM2RPSUxTa0d6dWp4V3FHR1FyUk1tOU9MWW4zemJ2OFB0RHZjeGhaYlE?oc=5"
+  },
+  {
+   "title": "China Trade Surplus and Rare Earth Leverage Explained",
+   "outlet": "Rare Earth Exchanges",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T21:03:15+00:00",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1NRzkzbzNEZXlWZUEzT0MtMExTQkd3UjJ1TEt0dTM5d1pBZDBwVzNUNG9UVjI3c1VfRFFGQXF6cWR2RlRWT0Q1Y2F5VUZ4NWQwUm5SNlJNYWctTFdxbHhXaUpyeTNVRzNyOFZPR3hLMTlSdjRLRjFj?oc=5"
+  },
+  {
+   "title": "Oil Exports through Hormuz Have Rebounded, At A Cost",
+   "outlet": "Crude Oil Prices Today | OilPrice.com",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-21T00:00:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNVlgxWkpOWUJzdldpMXBPZ05IUDRrUFpHYkhDbG9wTWI0SXoxSF9qOTYyZWFCUkFyb2RBY2hJeUk2QWIyMGJmUlJWWVJDUDUtWGZQRHFpNHhWWXdYb1BfNXB0a19jMUtxRUxhNkJDZXZPR0VTdzR1eEJLZlY5Vk1Vak9pNWhnXzh6bldZS0hUOW5HSHpKZVYydTdR0gGfAUFVX3lxTE9vRXA0WVlMYVk4Nk1QVm1NN2h0eXI5dGRPWnZ5WkJsb0NkZ1phdWNfVmhPbmU0eFMwQVVEdFQwUHFYckxGei1PRlRzWkZVZDd3ZTVScFhReGFmeUFJTThhNERJbm5PNEt4Ty1DdTgwak9wRlRzRUhiMGNGS2VwcF9aejFJN0l4dk95OFVUM3F3eUVEM2FVZUNscDEzYVozVQ?oc=5"
+  },
+  {
+   "title": "Samsung, SK hynix shares may rebound as earnings fears are priced in",
+   "outlet": "Chosunbiz",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T22:58:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPcUo4MjRJRGZpUGNKRF9mYWZLeDV3bTJhaDNvQm82U3M5NDV3cnJVT01mSTA4RUZMTEJxYXZuaVFRYUY2aTlLdE5HVG9NVTZNR0lSNU91TUtHMkJUMVB3bkdLbFRHN3YxR1ZlZjdnSVJ5TlNGdEEzWVJEV3NETUNGR9IBlAFBVV95cUxOdTNyeXRONkM0Nmo0bTRkXzBMTkt6S0F1TS1VcXY3dWRPcnYwSVpHN0F4MHkxWmVLRm84Q1d4UWhOb0wxWllXa1MxeHptTGFQMzFJNHl2UzcyV0dNX2c1dHhzSXhldE1qUEdCanRGdndoWFVKbFlQbEtoMmxaZEFwRnpnbnFXcHB2TUFOZ3dhb2JZM29I?oc=5"
+  },
+  {
+   "title": "Top 20 Crypto Stocks Plunge 45% as Bitcoin Falls in 2026",
+   "outlet": "Bitcoin News",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T18:30:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNYlR2c2phaWc4cE5YeUNONnBZa3dkUjBGTWhqMlY3blFSaUZHZko5VE5ERjF0LVJSdGFUYzN5ZGU0Y0pVbFpJS1ltenpKQkhXTjJNNEI5dmQtZ3FSVlo2SVJwVlRlMU9jdklJYVliQ0RuajUxeU9zVWwtUGl6d3pJdzRDN29tdzRUczF2VUhVcnJvenM0?oc=5"
+  },
+  {
+   "title": "I retired at 40 and felt like I lost my identity\u2014the cure was returning to what I loved at 16",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T16:30:02+00:00",
+   "link": "https://www.cnbc.com/make-it/2026/12/20/early-retirement-40-rediscovering-teenage-passions.html"
+  },
+  {
+   "title": "Modi\u2019s mega trade deals could turn India into a $2 trillion export powerhouse",
+   "outlet": "CNBC",
+   "feed": "CNBC World",
+   "published": "2026-12-17T08:56:23+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html"
+  },
+  {
+   "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-18T10:25:10+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html"
+  },
+  {
+   "title": "Wall St futures steady as investors weigh AI concerns, Fed outlook",
+   "outlet": "Yahoo Finance",
+   "feed": "Google News: stock market",
+   "published": "2026-12-21T00:58:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOamhwRmlXa09NVF8tU0xQdl9GbjRqb2YxalpJaU9BelFlSUZCZG4zVkR2dngyYU9SVkF5bVZuX0pXaWd4RWl0UVJxeVN2SWFSQnVVQUxzenpHQUYyZlRxOTBRRUlsRVpoc0VrV2plOWE4OVcyVGFwcGJPVWo2dmNBbDFtaDV0NnBRZDBXWnNxQktyMWhsYWlsdk9XOXg0UQ?oc=5"
+  },
+  {
+   "title": "Senate passes chip export control bill in wake of Nvidia controversy",
+   "outlet": "The Washington Post",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-21T00:37:14+00:00",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSUFpS0l1SmV2b0laMEEtV0VYRjBieTBQcEllckFPWHBPc3ZXcVE5eXFZRzVtZFh3TURyLTY1UGtVQWRJZzVZQzlFdktYRGtIbHFCcmc4MUlQTlktSkZUWGJrUUhaWGs5S0llbjJLWUlFbms5RndWeWNDVk1uV2MyZVoyZFlVQktmdEExNlpmRXFadC1mamRuS3BydjUyaDJrMDMtc2x4LTI3RE9JaWY0ZXk2MUg?oc=5"
+  },
+  {
+   "title": "AI Data Centers Delivered in Containers as Construction Delays Mount",
+   "outlet": "\uc870\uc120\uc77c\ubcf4",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T22:37:57+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZWVsbkpjU1ZSU3k2VFFETlBMcTJxdEpaOVdiaGRnTm84Z1ljUlBoRnRfQUswY3FxQk9hN3E1bFJwUVBXV09LU2UyNUZzbnFjcDlOeEpuMS1ybmpHX3BHRG1pVW0yblJfT3Q2NURaODBFNHNxS0tobjgyaU5tRVhSdjlPazRqUVUw?oc=5"
+  },
+  {
+   "title": "EUR/USD extends downward trend",
+   "outlet": "The Business Times",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-20T23:00:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUTd0a04tbnE1NzIzU2dxRmlsWXB6MHFRY2o4SF9zVUJSLVdiRmt4Zll1TE0wZG9QZG4wSzdEeUlKejdhWEwtcGNMN1hsc21TbkFMbk82cUJtamwtelFMRGdNQnNLU3cydndSbUw1MU9iS0t5NEhlYWkyeUdwOExMRmRZV3lPRXc?oc=5"
+  },
+  {
+   "title": "Democratic Party Sweeps Senate and House; Fidelity Says Three Key Variables Emerge for Asia-Pacific Markets, With Tightening Financial Conditions the Top Concern",
+   "outlet": "BigGo Finance",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-19T19:05:27+00:00",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9aNU4yUmJ0Qy10VlNuNlhvTWw5ZUI1RHBxcnNraDkzd0dqU1lmeGg4a0V6YWFCYzhmSzdnMzFkVnMwS0JnQkgwd1J1OFpxLUtEUjlZOEtFZ2lhRzFyMTdLQXZpSXBVNWFKR05HZDJLLWdBYV94N1E?oc=5"
+  },
+  {
+   "title": "Two-thirds of Americans say country is headed in the wrong direction: ABC News/Washington Post/Ipsos poll",
+   "outlet": "ABC News - Breaking News, Latest News and Videos",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-19T23:29:03+00:00",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNTmxqYTFZRHdmcmVOQVJkdzI4SjBGb1UyZXIya0hrNmRNalk4WVN3TlNIbHBXcGFUanM2S21sSzhORmR6Q1NIdlNCdERXQlRCQkdlc05sd19NdUdsMFZJQzRlcm9NQ1UzR3NKNmNrLW5hS3dWRTVacHNITUdxdTRaZXJfa1RsQVpDM2duQXEwcDI4Z01DbFdiQlM5Wm1NWUxoc2tZS3lpWEJKX1NzenRUMy1HNnY?oc=5"
+  },
+  {
+   "title": "Trade & Climate Tracker - China\u2013ASEAN Protocol to Further Upgrade the Framework Agreement on Comprehensive Economic Co-operation and Certain Agreements Thereunder (CAFTA 3.0 Upgrade Protocol)",
+   "outlet": "International Institute for Sustainable Development",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T19:56:58+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxOSHdYTTRGR2JnVXRoTFY4NU0xdEo2WWZCSUZWRDJGTmJ0ZlBlR3B6MFhkQi1oODNBaGpNUHJZM2JwbnZJMkxMclN0MGpOQnMwWGFuOExpcFNvUGNWZHJXSkdRSnFYdDhWUWZqZTI1blIzQndpdWFNRWthMXlQYnp2bnNyTEt5TWNfOTJVSzJ4WkdBOHVuT1ZQMnhObW03dUZDaVpEMXB1bkpvUVIzOWxNWHVfUVdza0lWVTc0M1drMV9hb1lCa3hxa2JTdnlhZEhyTms2eE1KZ2xGaGxDYnhxSlBkWFpSSDdyNVZqVkhFMEZQeTN5U3RvTUpVTVhqTWVFY1JuTXpBNU5JbUllci1HdmVJX2t5Z1FkdW1pUVp5STFBLVJ3cGd1NnBDQkEyWHRTU2NmMmtrdmt6ZVRKTE13azNB?oc=5"
+  },
+  {
+   "title": "Today's fuel prices (December 21): World oil prices are likely to rise.",
+   "outlet": "Vietnam.vn",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-20T23:36:47+00:00",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOU1DUU5Vd0FZa3M1MnVZMWpsQUVBMEp3V3djaUMwZ0c5dXZrSFIxMUF1cDRZeWh1ZkNHbTVVWU1JWXpDaXg0WmdOcW1YWDhIWEloZVRvMVpvNG04UmRFQ3NUNmJfc1BMWGZKMFFVY2xwVUEwX3Jad0ZrMzA2NHcwTVdLSFJlV2g1WW1uUXJ3OA?oc=5"
+  },
+  {
+   "title": "Carnival (CCL) Q4 2026 Earnings Call Transcript",
+   "outlet": "The Motley Fool",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T22:23:16+00:00",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZFJZYjNiV0d2MlFqMUpuVEgyU04wdjQ2RWlQTDEyRTVpcUV5S0ZKeTdJVTNheDVnaFl3S0xtaHdSSjNWNHlwbmtTRi1xN09UcHlEd0ZHd0RGM2VMVEJVbFctUVFPSWNVWVpkVXNoVUVMUXVsNjdQenBMNXBVVlJUVEZoWVpXNm1BME1ISGpVTHZHc3pPN1dwaHFvR0ZScXhROGIycHlxVQ?oc=5"
+  },
+  {
+   "title": "Cryptoquant CEO Warns Bitcoin Awaits S&P 500 Macro Bottom",
+   "outlet": "Bitcoin News",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T16:30:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTUZ4UkpabzhGUmd1a3lWdzVOZE1zSGl3WW5ZWVlnTHZSMTc0MWxwNEVDMFMzYVlSUTFiMV9nVkhKcVMtSVNUM01pMVctVFd1VmJNQ0Vma3VwNG10UjJsaTRHTldSVWpnVHF3Qy1jcldnRjBGM0FQVlFWbXJtcy12U054WDFQMFZfODBBMFdZcVlBRDJMMmkycldLalpIZWc0T3FV?oc=5"
+  },
+  {
+   "title": "Dec. 31 is the deadline to sign up for a bigger federal student loan autopay discount. Here\u2019s how to get it",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T14:30:01+00:00",
+   "link": "https://www.cnbc.com/2026/12/20/federal-student-loan-autopay-interest-rate-discount.html"
+  },
+  {
+   "title": "Small businesses are betting against their own losses. Here\u2019s how it could pay off",
+   "outlet": "CNBC",
+   "feed": "CNBC World",
+   "published": "2026-12-17T05:07:40+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/prediction-market-small-business-hedges-risk-loss.html"
+  },
+  {
+   "title": "Jim Cramer: Steer clear of these two rideshare stocks as robotaxi competition heats up",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-17T23:38:41+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/cramer-avoid-these-two-rideshare-stocks-amid-robotaxi-competition.html"
+  },
+  {
+   "title": "Tesla's Year-End Delivery Report Is Expected in About 2 Weeks. History Says What Happened to the Stock After the Last 5.",
+   "outlet": "The Motley Fool",
+   "feed": "Google News: stock market",
+   "published": "2026-12-21T00:52:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQbjZwUGVNOHZLaXc2MjVhd1E5dXN6VTduVGRLTGVmUV82TjE2UDJFUnJ3YzFuVkN1a2RwMHBGVy1lRi1Vb1I3YVJRQkF3WmJIYWVDeC00N1UyOWc2c3VxendEZkxJUmNTWmJmX3YxYllCMkh0RFpMVTNtY3lwd0pxdGo1ZjIxYmo0SVE4SzB4WFFVN3lhdklHaVdKZGthSXJsUTQ5N3ZZdjk3UjNYSzVHb2czLWV2M3l2SnBCTmNJNnFfUG1YMmpjUXZOVWl4eVBlRGkxSnlXZHZNWEdPWjBXVG5qOExNQnc4SEIzcHRHQU53Ykk?oc=5"
+  },
+  {
+   "title": "US Senate passes export-control bill amid Nvidia concerns",
+   "outlet": "The Guardian",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-21T00:19:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMUt2VEpWMUllLXNPSXFCck5HV1BDWXljMGJmWlNobjZwUDMxODdoSENKc0FtYXo1cUpFOV9taHRUZ1BQdjVmVTVCVGRfN1YxeEYzVkNKTFM1b3U2elhFbl96YnhPYUZWNGhVUDV4NExiTjctLU1iQ3pQU3pkT2hOV1J6TWVvSmxuM1kyamxjU3ZOTjJ6azlGbg?oc=5"
+  },
+  {
+   "title": "Investors Pour $8.39 Billion Into Tech Funds: Is the AI Selloff Ending?",
+   "outlet": "Coinpaper",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T22:30:54+00:00",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeUgyYXBySHFFbF9xcEw0YVdiTzRoaXJVTEpodjZsVXpDRVFHMVBJWEx1aENEamtWdE9JMi04WWQyem5VVmo2MnQ1V19fZXJycmRBZHhEaEFBeUJseHVTUFl3SU1Bc21PVXFFT3gzNjVnZ0s1dmQtTnB2V3FmOU5ON1FzMWR2X2c0Yk9abEdpN29LeWg2bzg4a1hoM2k?oc=5"
+  },
+  {
+   "title": "Trump claims 3-point interest rate cut could generate $20T over a decade",
+   "outlet": "TradingView",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-20T22:15:51+00:00",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxON3g3RzhsWmczUF9iaXdMMXE1TXptSXhJdFg0UkFlSjhCaGhWb2Jkd0FOU3NLdUxKTmIwYVNnckg3dXBUM0ROZFNMVFJpcmJPSUhneEV2LTV5NjdvUWhUV0VPVGRDU05fbTRtMTk1MzhmV3J4TjM4RkExaTdHUkF4MjVLS2I2TGh0dW5vd250U0JsRmxiUmVYY3pRc240ZnliREU1d0J5LS1Ua2ljZzl2NDB5XzZBMW1LbnJKWDhUNkpEZlIxdXBxUFZ0N0lsSlU?oc=5"
+  },
+  {
+   "title": "Polar Capital Global Financials Trust plc Articles",
+   "outlet": "London South East",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-19T18:33:49+00:00",
+   "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPVy05cXRYTjhtV245NDV4c2YwX0tRTEQ2dE5Va2djbnFyaE5qUUh0d0YxeGlSSXd6VThwYjlURk90ekRRcW9rQ2JsZEpPOTV6bkZDS3hzOWx3SWxROUZjVks1b20xRURJcy1GTFh2ZGhMcjVJTklkNFB2RzJSSWg1dU4zeTAwOWtHdkVXSkZyVXlVNnVNYUJ6clZvRlBpdmJOZ3hMTWRqMndsUlhpZjB1ZmtXMFc2WHBlOXYzVjlrdV8tYVIwZ0ZkX1VMTWpoUFc0NXV0TWpZU2xfWmV4ei1UWTFLYW1ENk50bWZxVHZfbkU2bldVMUctTW1FaUZiRU54cHFTQk05UGZZdl9TR3RNQTQ2WXRIUQ?oc=5"
+  },
+  {
+   "title": "Here's a list of the individuals, including James Comey, targeted by the Trump administration",
+   "outlet": "ABC News - Breaking News, Latest News and Videos",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-19T21:22:37+00:00",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeDV4U3lXWlRPTHY5M1ljNzBTUEdlZEx2R2c5N1VSQ0NSLXAxbUp5bW1PREhFV2YtX3VaX0JnTWQteGJHazFYWE9vdXp2ZDVrTkdmREhLVWpkVXUtN0tQQUZfdVNFYUFKWmxWdEZ4a3NfelpMS2lNWjc2V3hpcWdoeldIOHFTRkNRU2hmdV9yNmFVd0NBNmt6U0JiZVU0NUJEeHpkLXo4QThUaWlk0gGyAUFVX3lxTE9nUFNSZ0VyeGtKYkluY181dEdkR3lvdlZNck83dWlhbXAyMzA4aTI3Um8tY01RdkVGWkVDLVhuTUg2b2dDXy1jbFpHMjBnLWZBYm0yV3lLeG9ZSWRUOG56U24xd05NTlBEM2JhMktaaFR4a0VacURFckVIOTFqT2dlNGdKa2Z5ZC1MN2FNUFdIdWNvTWxabG9lMVlmY1owNjF6NlM5VGU3NDRMT29zdUJCcXc?oc=5"
+  },
+  {
+   "title": "Trump Proposes Shipping U.S. Crude to China for Refining, Tapping Chinese Refiners' Idle Capacity to Meet American Demand",
+   "outlet": "BigGo Finance",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T18:35:34+00:00",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMazhEd1pXWFFWeVdJTC1NZnBrX2lLcGI0bEFDZ284RDNtQ0VpOG5pVnU3S2ROcjducThXRDZyY3ZQRF84Q1FQb3ZEWko0REk2RVFOenNMQ0dmbDZaNm5EdTVnXzFqNzNJdVA3eERNRGJhS19VZEE?oc=5"
+  },
+  {
+   "title": "US envoys pitched Europe a Russian gas return and 30% cheaper prices, WSJ reports",
+   "outlet": "investingLive",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-20T23:33:50+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxORW5SQzkyazFCek9EWHBuREZQekttQ1J4UEE2Vmc3SWU1MDlUT09UeHBvSkhhWkx0Q2s3MHVKNmt3bUJ0U2dRam4tbXFzYlN5eXY4cnJ4eE92Zy1jeXR6a3BSd0FWWkkwbWhkUkJFSWlpX0NNcnR0UzVtemROQi1QRXBha3JnMHNsVGpud0h4dUJDVm5YTDVvb290MzdiS1RWLTVVNXNfbVZDWlJEaWxoUTFpQTZBZjJ2dFE?oc=5"
+  },
+  {
+   "title": "Nike CEO Elliott Hill Sees \u2018Achievable Plan\u2019 But Faces Pressure After Earnings Miss \u2014 Stephanie Link Asks When They'll \u2018Pull the Plug\u2019",
+   "outlet": "Yahoo Finance",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T21:30:06+00:00",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPaHN5Yzl5TFZGaVdYLWx3b3o2clh5aTE2dnlUTzl4anJUMTA0M3NUTEF3b05yUFRpenNrTzJoV0s1UTFab0ZuN3JDcHhNM2ZITm9hN0lHN0VBSGd3OVl2SG03eGE0bFNiR0l2SktjSHVJTl94dm85YjZmczBBUFMzdnpSdmhMYzloQ0x0YkpwMlJkZ2JIclE?oc=5"
+  },
+  {
+   "title": "Did the Clarity Act Pass? No, the Senate Refused Debate",
+   "outlet": "Altcoin Buzz",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T12:01:33+00:00",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9EZmRVOWtVRjhPdTFiRk5ockVkenl1YXJuRmxPX0ZUQUhZMnh5QjhWdlRQdGFLbDBVUjU3dXExbkxxcW90UXpxdXZDRWZYMEwzc1YyV0VIUDRfc19CMHViSTZSQ1FSbUtCdkpfN0xSTTJMTjBQbDlTdk9sd0RfZw?oc=5"
+  },
+  {
+   "title": "Nearly half of U.S. workers couldn\u2019t cover 3 months of bills if they lost their job\u2014but you may have to save less than you think, says expert",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T14:00:01+00:00",
+   "link": "https://www.cnbc.com/make-it/2026/12/20/how-much-emergency-fund-to-save.html"
+  },
+  {
+   "title": "Beyond the hype: The race to bring robots into everyday life in Asia",
+   "outlet": "CNBC",
+   "feed": "CNBC World",
+   "published": "2026-12-17T03:40:41+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/humanoid-robots-ai-china.html"
+  },
+  {
+   "title": "Elon Musk, SpaceXSI sued over Maryland man\u2019s gambling addiction, suicide",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-17T23:33:36+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/musk-spacexsi-gambling-suicide-lawsuit.html"
+  },
+  {
+   "title": "Shares rise in Asia, inflation and Nvidia remain a risk",
+   "outlet": "Reuters",
+   "feed": "Google News: stock market",
+   "published": "2026-12-21T00:51:27+00:00",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5"
+  },
+  {
+   "title": "Senate approves AI chip export control laws amid Nvidia scandal",
+   "outlet": "FXStreet",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-21T00:04:57+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOV0FQcDI4T0g5MVFNRkZpeTZ5bnc2MVlHaUVzVWNSLUpLREc4TTE5OWM2QkdLRmxoUWQ0ajVOT3R1bnBaOHZkX0czckdlaVBqQTlBV1JHWmNjb3Mzc0gzMG51clFKUjBuY1JuVng3dGVGMGxPQ0ZTR1pRTF9hY3Z0bVlyeTcxZHc3UDk0bTA5dHY1YmxfTi14dUdhWWdybTY1dlBsbTNXVEpPUQ?oc=5"
+  },
+  {
+   "title": "SemiAnalysis: Inner Mongolia Delivered Only ~4 GW of ~34 GW Committed AI Data-Center Capacity",
+   "outlet": "AI Weekly",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T21:28:14+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZ0NhQTJobzBJei1ITWJWMHJPRzByRFhaNlBoLVRGLXo1SXNPeGdUbnV1dnR1VXV2ejZneVgzRk9BT3NOZXBEYms1TGE1ZG9zUVVtVWNSYVM5M0gtYnZfUUMtWHBNSUJwTnNFcl9TZFVwYXFaTkJrRWhPVWI3czQ0YzN2bC03NlhyR0s0NlN3RWo2Rkl4U2N0LU5walNNcnJLZG9Z?oc=5"
+  },
+  {
+   "title": "Wall Street watches for U.S. inflation figures",
+   "outlet": "Ticker News",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-20T22:01:53+00:00",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5QbWphUUhzYngydzlBUFc0VVRZcUNiVnlFMkFoWlUzMkoydEJLWWZuSl9HczgtUXdZd2tLcDJkel9OQUpwLTZhX1hyYXVXRVY3TS12WDBHT1VFYVpGUi1RQnRRUUVhaVZWYWhsYU96NU8tZVlKR1FR?oc=5"
+  },
+  {
+   "title": "DAX, Gold and Bitcoin forecast: Dollar falls, yields retreat as risk appetite returns",
+   "outlet": "Forex.com",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-19T14:07:13+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNcFBqcmZ2aE05S2ZKNXZiUXdxSDFEODlOT25nbVVKNGpOWDNLR2ozZkdCVHlTZ1RYS0d1T2c3eTdVX20yZURnb2dxU2ZWRktXR0prTXVUcTNSb2E0VmtBdXotVTlqUmd5Q0t5MkFaRWFSNk1ZeTJFclZjaEF1U1ktbUxpUWxobnI5S1RHN1hWUVlzNi13ZlZEbDZtekk4MS1aRU1MWERxQm92SUJfcjZIa3BOamZEX3ZQbGJ5dC1BODZxUGI0UWFxZA?oc=5"
+  },
+  {
+   "title": "Governor Newsom applauds court order forcing Trump to restore $1.2 billion he illegally cut from California as political payback",
+   "outlet": "California State Portal | CA.gov",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-19T19:31:10+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPSWNMbWxvM0FTeGRPU3NHYTdZXzkxMHVrYlJuM2Y4b3c5QTNwOHBxQTdUMk9QQnJ2OWJzamRFNUNiUUVsVkdfdDZqVUljaGVwWDY5TllMdlVuTGFqX09Bd0w5THd0NGxpXzJfRFpYbWFudHhXTUZrT05zRW02bVFZMzlIamFIV2JtMXZ2NmRlbUkzdTd5UkxCRk01MWJ4TXhnNm9NN01ZLUloWmJubVB3SEZHSXBTZFl4MnFWSkRpT2JUNFMzQ3J1TDVjdl96d1Rxay0wV3ZlaE5hVm5OVncxNktlUHZqR3J5clVGYmNrdGxIVV8t?oc=5"
+  },
+  {
+   "title": "China believes Maldives will make 'correct choice' on trade deal",
+   "outlet": "Yeni Safak English",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T17:34:32+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOWklieWVvZFNTeE9JNGNac08wU1B4UHZxTktUa2FpRTBFenNvOU5jX0QyOUFMeU1EZHN1Q2hTLU1ScFBHTThITndjT0RTczhpc19PVFJlc1hBNHQ2dG84X1FmRnhwcGRwN2hvRl9zamYzVmxxZ2JSRmdJLUpqVTB6WlVRZXItc0hkaVYzNkplQ0RNbkdQczMyXy1HQnRMSnVSZDNB?oc=5"
+  },
+  {
+   "title": "Little Change to LA, Orange County Gas Prices",
+   "outlet": "MyNewsLA.com",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-20T23:29:19+00:00",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMWVtdy1pd2lFeUYxQkpUSmpmRDVyb20xUDF4MGFIRGhORHdFYVhqSWtMNHF2NHlCQXpsMVFVMl9FZTJRcFJFUS1vTXNZenlFWnpoZmliREVPc2RnSUpJU2FnSUVTekFTU1p6SnFGRDVjeldydVRUaDVOOW5KUktNaEcwZkpZNDBZS1JFdE1WMjlubW1rNnVEVWVn?oc=5"
+  },
+  {
+   "title": "Appellate justices praise California Supreme Court but seek faster rulings, clearer guidance",
+   "outlet": "Daily Journal",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T21:15:46+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPckZIaVYxenpvWlpOb0FjY3FUMHZaTDhwMzBCWVJ2Y3RfQy01T3dpd0ZTdUc0WEZEcGY0a1pFeUNCS19lTXZDTnJiQnpRaF9FcndYN1I4MVpBTzEzV0JpYWp2a0RaMzE4Z04wQXpKYzlCQXlwWVFoY1BKMXhIYmpNQ29MR2tNQW16cHk4NEVvdm5PaHZfTGhDUlFYb0ZKSDdiLUdrSEN0UVd1cGpVanRWUjZTaXJDT1VlcVhuQzhpaEE4Ni1BX2JrX2JURndXcWFI?oc=5"
+  },
+  {
+   "title": "Kalshi Adds Five Tribal Partners as Eight Others Sue",
+   "outlet": "Altcoin Buzz",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T10:04:22+00:00",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Lc0kwcHJoc1I2WlEyb3hKTGN4eWpEczlmWnpCZlpyYl9pX2xuN1BGeFZ4OEJDZ3N1Tk9jYm14cGFUT1Q5ZVUxWWJ1ZldCZFNfYUFoTnRuUmdQckc4M3ZJTHplRUZZa1FTMWNQZ0oyTmk?oc=5"
+  },
+  {
+   "title": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T13:26:34+00:00",
+   "link": "https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html"
+  },
+  {
+   "title": "GOP military oversight chairman sold entire SpaceX stake as scrutiny of Musk mounts",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-17T21:40:31+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/william-timmons-spacex-stock-sale-military-contracts.html"
+  },
+  {
+   "title": "DNOW (DNOW) Stock Could Still Be A Bargain On Cash Flow",
+   "outlet": "Yahoo Finance",
+   "feed": "Google News: stock market",
+   "published": "2026-12-21T00:10:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTm5aRTFUQ2dtY09IdHowY3RHeEwtY1B1cm9qdGFkVlV4c2lzT1BXQXFuOGdCYkJtUWJnWHh2cjVjbVZyMExKVURJeWRSbTdnX1ItTF9fTWJQdlhjU29rOVpvbktxUkgyQURVeVIwYjRDeEVnaF9TOW9hYXU5M3pmYjAtYVJXeDJlaXJtSUFJY1NiVE9OQ0xZ?oc=5"
+  },
+  {
+   "title": "US Senate Passes Bill to Block China's Access to Advanced AI Chips... Will South Korea Be Affected?",
+   "outlet": "news.sbs.co.kr",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-21T00:04:29+00:00",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1CcGRSNXZmLVB6ZFVoRi1fZS03QmlRX0M3dldXVk1Va2pwSWEzMDVQSUpBV1VTRVBXMHQtWEdsXzJxcFg0U3paTExydlhFZkFnMzZfSDM1SDFzeXJsRDh4SVlWVE43UkFGRFdhenBR?oc=5"
+  },
+  {
+   "title": "Inner Mongolia Delivered 4GW of 34GW AI Datacenter Pipeline",
+   "outlet": "AI Weekly",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T21:28:14+00:00",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQUtKcnhaaG5TWV9qLVpjUjhqeVZEeWRFUk5qVUZtM2lYSmNUSjQ1WWdqdVlvQ2RLRTNTY2VCQ2ZEWlNuZ3lYUjM3TXBEb3ZFTDZ4Zkp1bWljMUM3eTRtREpNdklYSTctWmdNbC1BY1FCRW5iRFFkUFhFbl90RGY5dldvUDcxclU0WkJ4OUZ2Zw?oc=5"
+  },
+  {
+   "title": "Will anxiety incite a US recession?",
+   "outlet": "Interest.co.nz",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-20T20:20:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOOTV1WW1QZHNIN1dHNFg5eTZDaXkwNVNDdllfZVB5MzA1SHBNZlIzZ3gxdFFOb1ljVE9KUHZTc3hBNkVBcHR1WUl6Rkh1Q0lSTE9HcmMxZXVWR3hMd0ZyUG5Bb1FMUWhiN1hkek1vb2xxVkU1RWtaLTVtM1FjNTBfX2pQQ1JSbFlfVkZCV0NNN24xOE1vTDExSlA4anhmMFNaV3d2OU1lWTZSRFhTS3lnVnV6SHlVcVpTNFE2RkZhTQ?oc=5"
+  },
+  {
+   "title": "Oil markets are becoming harder to control as supply resilience challenges geopolitical risk",
+   "outlet": "IOL",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-19T05:54:53+00:00",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNV1lvSDN5emc1YUNfc2FmMHFUaGxuMVlMUjUwTmFEYjR0elZoeWlBTkZOZTBNOXV4UmdNM0Rsd2RaMjJuVmlvOWQxSzY0aDZ5VGhTLWx0WTJKSkNmbVpKcGNKd01WbUJnTjRUcmlVZXJXVEp1dUdoS1YxbS1YVEJvTk1QeGRpVjFqVC1mS1lHS2cwLWlWQkNIWGw3ZjJsTXBFM00wcWxua1VyaFZJV091RFM0Yk9QRjZfcUxBM18ycjlXcmFNNVJHbUc0aWdZQQ?oc=5"
+  },
+  {
+   "title": "Supreme Court allows cancellation of TPS for Haitians, Syrians, as attorneys warn of impact on thousands",
+   "outlet": "ABC News - Breaking News, Latest News and Videos",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-19T19:29:22+00:00",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNEJzVDRVTmxwWVQxbDlhREFTSVdTdk40cDQtS2ZSYmtxLUlFWS1YWDY0SVBoeGJaVnZDTVNJbUxwOVFxOWxJQXpVb0YxQXJod19UWXIwNjRjc1F0WGR4dzF6WWtiLVRlRDRCZXoyV2tBMnoyOXZuS05fTEZURVV1U2tzSW0tUk8yXzhLRHR0Q01Pcms4OGt0T05KWi02eS1Uc0FTNXh0YldpbkNqTVJYZGlBU2k4UHfSAbwBQVVfeXFMTWVUalZudG02Mko3SHA4azNJT0lBaF9JQ3ZhMTN5X25EUUF2RXoya2lOd3JFdWh3d25xQVlDQXFvV2ViZ0xUMVVxQUxoVTZSSDkwQmp1eHhORW1iMkJ1UjdxUGlrNGkwaUxEUzhoaWFMWlp5V1JtMXdmamxaUlhvcUNwaG53YmJlV01meUFMMG1nWUoyclZrSi1SNVpieWI4OW1naUhGSGIwNldBd0NKMjgxeGV2UW5wUlVsYV8?oc=5"
+  },
+  {
+   "title": "Why the US is bound to \u2018abandon Taiwan\u2019: Global Times editorial",
+   "outlet": "Global Times",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T16:01:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE16SGpqekc4T24tYUVJQkJKejZjbWlObW1sUjdWSDAwVEphc09Cd09HNFQ2UVBaYmZueVZCbFB1WHRfWHVvZndzVkZUc0dPcUlnbWgxZzhzWEprc3N2Q0xHTlVn?oc=5"
+  },
+  {
+   "title": "ASX Preview: Australian Shares to Rise as Oil Surges; Pro Medicus Secures AU$288 Million Contract With Advocate Health",
+   "outlet": "Yahoo Finance Australia",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-20T22:55:38+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcGVwWVdnTnNvRkVsYzJQVmNYQmhRNkVqTDZBQWVGYk0wWmVfTE85dEtGbTlVbEhJbWpxRl9aVXlHbnlVM3E2NG5zMmlYRy1wN1BzRWpxLVdoMGN6ZU1MRGtqbU5LQW5veUV3OGM2R29SVjRNdmw1SmxfaWZZNjJCUS1MMlJKdndHYzhz?oc=5"
+  },
+  {
+   "title": "Costa Rica Banana Layoffs Leave Workers Facing Christmas Without Jobs",
+   "outlet": "The Tico Times",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T21:07:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNNl9yX0JhbGlCZUQyOU5MWEZDN2U2OVVUSWtfNHVCUDdkdmkzNk1kUXlQQW5nNFF2d3NXY3p5OVNrSmZGVkdhcFBXN29mOHZabnRXb0J6NUp5UkpxR2lSV19weGJzUEJVZG9DVW5KYVpJNllEdndJMGRpaHVNQXJPb1Azaw?oc=5"
+  },
+  {
+   "title": "Binance Blocks KuCoin Transfers as EU Sanctions Take Effect",
+   "outlet": "Altcoin Buzz",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T09:07:13+00:00",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB6ajktWlpuSllRTElCZXN2N0RlcGViUEV2ZmNnZ0RHQ1M2V3Qwd1pWTVBMTlNsekpnYlZUQ1ZLelZxbUZFYUN3UGRwVXd5MEZTcWZ6NkV3c01ZSmRrTlZnbklZeUZ5WUJ6R09oQkc3T19LYTBwdVV5Q1NPUQ?oc=5"
+  },
+  {
+   "title": "Airlines bet on the rich like never before to fuel profits for years to come",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T13:08:38+00:00",
+   "link": "https://www.cnbc.com/2026/12/18/airlines-premium-seats-coach-cabins.html"
+  },
+  {
+   "title": "'That's not nice': Six takeaways from Howard Lutnick going on defense before Senate panel",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-17T21:15:30+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-congress-nvidia.html"
+  },
+  {
+   "title": "Sompo Holdings (TSE:8630) Names New Leaders, Is The Stock Still Cheap?",
+   "outlet": "Yahoo Finance",
+   "feed": "Google News: stock market",
+   "published": "2026-12-21T00:10:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUVh2Z1p4WENBbEFFWXFXdEtXRXZkRlpWTUs1cF9wenplT2lzMUNHd1dzY01WMWtOazZqcUx4RWhNd3VVdjlOZl9Ma3RidGVacXpSNmJoMkttem5Ra2psWGVURm4tLWk4VXQzYVRIM3FUNHd3NmMwM1UxbEg1RlJ6WnJJbUR5Ti1LSkNBQWt3SXRCc216ZUFkRzZB?oc=5"
+  },
+  {
+   "title": "Nvidia Shifts to GPU Rentals Amid US Export Restrictions",
+   "outlet": "Peradaban.id",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-20T23:51:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5rZnE4N1FYbUU1VXc5Rl82UUZmX3c4c0VrbENVOWNIRXhyWVBmdWhiX0ZMVXk1eXlYLU5WRy1XQk1waU9lYm5iWlAxYmFjQ3dfZldlbGR4SEZKNkN6RW5ndWtOMS1uOXpHOUc3eklB?oc=5"
+  },
+  {
+   "title": "Hackers claim breach of Israeli AI giant Vast Data and leak of hundreds of thousands of records",
+   "outlet": "CTech",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T21:03:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE51SzI3aEJZQ0N5Ui1lRVN2azV4QlpHbTdkRlVxUVFVU0lvYzl5eGFweThIY3M0WDlFN0FYaFVYWFBwbHc2Q192NHRSM1UtRS00UmM3a01RQkxBZE5FRmFybUF2ZWcwM0E?oc=5"
+  },
+  {
+   "title": "3 US Defensive Stocks for Investors Worried About Inflation and Higher Rates",
+   "outlet": "Yahoo Finance",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-20T20:05:56+00:00",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPYjAtWnB5YjMtSGozUlBlREhRM3BHR0s4WjRJVURmN3RRRDNVaFRaN2RabU9ZdWQzVnl0eHJZdU12MkhpX0cyS3VONkowd1RDRDE0d1lfOHRxY2JiZ2VMU0NsZ0hIT0RXbTh5dUlKeXY1U3kxRFg0QkdzVGU4Sllhd0U0QkRhd1Q1ejB5R08tVnFSYjl4YWVlVzg2ZUc?oc=5"
+  },
+  {
+   "title": "3 Big Questions Shaping Global Markets In 2027",
+   "outlet": "Seeking Alpha",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-19T05:30:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMVVCbFVqQWpvUFp6V0Qwbng3UTdia3l5S0c0SjZScVpjdlJNUUFsMzBUZDlHblI5Vk1zX0N6SVR1NElSSXRjUmdEcHFON3dqVE9iNHR2Z0Y1Tjd1OWdVM0pTcmZqUUtIcWFCcnpSX00tdnpKX1VUTVl3cDVRQVVGXzJMbmZIeFI4enI1ZHRoa3o?oc=5"
+  },
+  {
+   "title": "As Trump visits Texas, 3 GOP Senate candidates fight for his endorsement",
+   "outlet": "ABC News - Breaking News, Latest News and Videos",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-19T16:34:59+00:00",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQeVpkNFFVX0tiN2puSml6TEJ1bmJieHkzWDl4QTNjNmpUUUp3Q3Y0SjVRaUlRVlZ1cVh6WGRLVHlpenRlZXRidl9PQmVIN091Rl9HVXBBdVpJcXZ4UDJrQUNuWGRLcUNianlocFMtQ3FmdnE0YmlrelotU19LNEJHUWRVZVRHNXNSU2Y1c2FBN2U4ZDkxV3g2Y0RPZGHSAaIBQVVfeXFMUHBrbEoweTFkdldkNllZM0pGLU1RNGVFU0RZZjJwckRWazVfWmZYWW02SE1vcWI5V0k0bVNLM1V5dDZnOUNfUXppX2JKLUdtNGRJUHJoa2l0N0VwUk1lOGlTN3U0UFV6aTdDQ3JPdzJ2elhETTZKMnJQUWE2U0stMXVvd2t0OGNSal83U2x6eE9pelJhOVpudU9sMkx4QVg0a1RB?oc=5"
+  },
+  {
+   "title": "China escalates election interference: researcher",
+   "outlet": "Taipei Times",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T16:00:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1DbmhIV1ZXN3hlTXRURWZYZHNIUVJkN1ByWlpILWZIVkdoaHl2OTFURDRsSWJVSTF1aGd3MmxlTExXY2VNUGRTdDd2ajh0cXRsd2RpRDB2M05WODFSSHBUSjV4aklzSVVodHZyX0lObGplZEJCVDVIeU5n?oc=5"
+  },
+  {
+   "title": "Both of These 2 Dividend Stocks Yield More Than 9%, and $22,000 in Each Pays You Over $4,600 a Year",
+   "outlet": "24/7 Wall St.",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-20T20:55:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdFlXQi1QcktFMW81d1VBb2RVdGJKMGtzV2N1NzctTVZqcF9kZ09xTWc3NUhpbW9kUmNzeEFQYjdMS1E2WnB2MTZLelF2clc5UmYzQktMeVN3amtLQ01MeFR0clZCZTg3UDhaOU4zWmo2RkNHbUdneXFSOVkxLTB3Y2xwS21CUkRacC1wUDk1YTUtWURjTy0tWGJhbGR4bjIxaGgzTWZZTndKWjcxMTVESkl2OExQVjNqalJtd2UycVdkcXNqMUJaVl85ZVNBR3Q5VmVr?oc=5"
+  },
+  {
+   "title": "VALUE: After Hours: Micron Cheap or Are Earnings at the Peak? | John Buckingham",
+   "outlet": "The Acquirer's Multiple",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T20:31:19+00:00",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8wR3BTRTlnVzRaVWJjRUpZX0NSTkJkZXEwbXFhQmhaS1dxTG94dV9MZXRWTm92WkJad20tZHJFRlpfS0VxNDBVUEhVZlFlelc0aUJ5MnZfZjhVRExuNTVJRlBwaUV4di1zX1BBZUdmU3BqVGNq?oc=5"
+  },
+  {
+   "title": "Texas Miners Face 15-Year Grid Fee Floor Under New Rule",
+   "outlet": "Altcoin Buzz",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T08:18:13+00:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9MU0lzVTVuQWdJZ0N4Sm1tZ2NuanRyOUw4dllOUFJyNkM0YUNZRmo5ZHZTdi1ianI5Yy1JVWdxMkdRRFI4NXh4UmFYVGROMEJpa0hmN05vNjNfUEVoZXRyVWhhWnlmeDg3VGxRWUZXMA?oc=5"
+  },
+  {
+   "title": "I'm a psychologist who studies couples: People in the happiest relationships do 4 things during the holidays\u2014that most neglect",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T13:04:02+00:00",
+   "link": "https://www.cnbc.com/make-it/2026/12/20/ways-couples-can-handle-holiday-stress.html"
+  },
+  {
+   "title": "OpenAI eyes retail investors in new job posting ahead of expected IPO",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-17T19:53:03+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/openai-retail-investor-relations-job-ipo.html"
+  },
+  {
+   "title": "China's stock backstop may get bigger and more open, a state-linked paper hints",
+   "outlet": "investingLive",
+   "feed": "Google News: stock market",
+   "published": "2026-12-20T23:58:27+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPd2g2XzhNellzNEJjQ3lELXk4RGpDX18wTzk5NnlrRHFUc203LVlleVJqMGo3dC1peFBzYUl2aWVvbzZGdVpDWHhuQ1kzWjdPYnBZbDJrTm5BckR2RnVKV25HOUY4Q0J5d256Qk1adTA4bmVCTm1vMS1BNTRpc012emV4eERSR2g2M21Za3NaczJBeVcwcnBNVG5DWWJwLXl0a3VVeWRsZWVrMHJnVmJUU3hEeEZ3UlhwWFhaSTF6VV91ZTg?oc=5"
+  },
+  {
+   "title": "US Senate passes export-control legislation amid Nvidia concerns By Reuters",
+   "outlet": "Investing.com",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-20T23:48:45+00:00",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPT3FjdUZvY1lud0JBTWdNUS1KWWxZdjBlS29VMUFldmZMX2Zwem5Gb2VPSVVJQkdMOUppNG1TOU1nZmJma0lNbUNVdVduSnNCdS10THdFWWlZb3lSUWpOTXMzcHA4bnFvbV9DdWNlTEVTYUF1RWhhRGU3emFHQ0hWQVFFa1lRN1ROaDVCbGpQSEJ1Z0R1a3Y0NUVCYWQxUEZLbzN6ZnRST05UNDBjdUY2cUxlN0E5NzlPQmV5ZA?oc=5"
+  },
+  {
+   "title": "SemiAnalysis Estimates Inner Mongolia\u2019s 34 GW Data Center Pipeline",
+   "outlet": "Unite.AI",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T20:25:02+00:00",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNaDZYMENleW5CNlNjR19UQWdLSkNnd1FVUkd5Y1ZVb1BoLWg0Slo2d1NKNUl4MWl0aHdxaU9HRkJhQmZ6WDVzMTRadUlBUVVTWTAtSWFoRWJEMmNUUnR0eVZGdXNUTWRISThEc1I4UWV4SGM0WUhoWFZCN0Rrc2wyQVlmQWpJeWpmZ3VqRWw1QUg?oc=5"
+  },
+  {
+   "title": "Bond Traders Look Beyond Holidays And Expect Testing January",
+   "outlet": "Bloomberg.com",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-20T20:00:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNaThlMndCTE8yR09HUGF5QmV0NlF4TnlXNENRY1JzY0NyUWZ6aVplZXZkY2lkeGYtdzZLSE01eXBjbGtyMUJXWmdRZF9UeENoREJhX3IwaHZKVWNHM2hiOGR5ZmtuTWw2ZmxxajdfU0pFbE1tYU1oamc3anJGQ0hpV1dlc3JzVjhJR0ZDT1JlUjZoRjZKRFpEWTUtS2tLRDFwcnhreEQ3UDdLcEh3eHFQNjNR?oc=5"
+  },
+  {
+   "title": "Why unrest in the Strait of Hormuz is leading to rising oil and gasoline prices",
+   "outlet": "ABC News - Breaking News, Latest News and Videos",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-19T05:21:35+00:00",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQYV9hZVVCdEgxZVc0S1QzNGtXQmYxN25zTGp2eWFPQU5JNHFMZ3dDTENuYkQwRE1EUm9VRnVPTi1QN2hyU240YnZyeHd6allSczV2WUpIdlAzTHBTNkg3aDJmejc0Z2wycGZYRkZ2aEIxYnY1VlYtdTFxTExRNTBrTWtRWEtMWUo4VkxDRjVJUVBVWVNhektsaHpqcnZvTjJkSndLR1lR0gGrAUFVX3lxTE9aZDdiY0E0V1NsYjdYQlZaY3ZQdjR0QVA5QVoxa0tNTTlvMEE2QTJFRTU3X2lwVklxSXdJUGxEVl9iaU9VLW1PdW4xa0FoeHEwbXFVelVJcTBiU0lRd3N3NG82Y01PRFNmb1MtbDk3REdQOFhUSnFCZ1RqRDc0cEtpX0kzbmtiWTFUeDRjaTNDRzd5TWdQWGJIUXJLZnByTlJHYUg4YlRuUnUzUQ?oc=5"
+  },
+  {
+   "title": "Trump's attorney general appointment challenged at Supreme Court",
+   "outlet": "Yeni Safak English",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-19T15:37:42+00:00",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSHczcDNMM2hxZFpfekliNjBkMFZ5cWt2SDV6VXZSN19YcjVaVElFbjEtQzRQVUNlQk13RndlV0VnN3ZGbkJ1bDgxc0I1RnBTRkxhTnBVVVZRNXczMTJPZS1fVG5YaWRDOWVOUmJBM01ZUFl4cWZMYU5BZHUtVzNQc3FBM0laUFd4YzJueldEM29xdEFlSzhkMkhsTUUwektvVF8wcA?oc=5"
+  },
+  {
+   "title": "Brahma Chellaney On Taiwan: What the Himalayas reveal about China\u2019s playbook for Taiwan",
+   "outlet": "Taipei Times",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T16:00:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1vaHJxallGMW56OEZDZmxnd19xeXBSdG5YblJlVjFxUU9xNnJPRHJSVnExQWluQlloeDUxMUJXR3p3S3dua01lNHRUQnlQaU5nMGVfaTk0Z3l4aTUxNUJxT1hoM0QyQWNkTjd2TUJGa0JDZHU3OWdIdXZnWldEeEU?oc=5"
+  },
+  {
+   "title": "Regional: California Gas Prices Drop 10 Cents Ahead Of Holiday Travel",
+   "outlet": "SFGATE",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-20T20:09:42+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQU2JUMDNWZlFBQW9FanVMQjRhcGRkX1JpZloyTUppdjNmdUpmSk1zclVhYkx5TE9tTUdIMkRlQl9JMjBONkhaRFl3cHh5RGVjdVZCU3RLLURScFlncndFMllkMXozNEhuY0lPRW0zOWpCdUJoQUZyQWQ0QVJjejh1TVZlOXpmNUoxZU54c0dQNFFDZ3pPaTktSmtrU3VmVmJFcHpz?oc=5"
+  },
+  {
+   "title": "Grayscale Lifts Hyperliquid 2027 Earnings Estimate 50% to $1.5 Billion",
+   "outlet": "PrimeXBT",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T20:01:45+00:00",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPbE8ycnQ0eG5PbUp0R3g0SnVBM2JZei13enpNQmVrWHhBdEt6OU1jNEMxTXU2MG1yemdfTUdIdlVUVy1Na3BfaWNGWlVYRXYyZVMwLTlZcGhEZXBxZF9XYTdpRkN1R2V6S3RNWHNycDJGVUREb1ZScjAtS0xMck9mYzBPcFI1VjByTEZVNTVQVGd6ZU10NjZsSDRCNA?oc=5"
+  },
+  {
+   "title": "Bitcoin Price Bearish Trend Tests Rebound near $46,546 Today",
+   "outlet": "The Cryptonomist",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T06:05:17+00:00",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONEJGa1g0ZnlzaGt2Y2MwUlVOSmJfR1U4QzhKNG00dnNHeG9icWNVZ2tSdURPOXRSbmFpeE9TWE5FQWx5Z1puREdrSHk3RXhBalloMFhmUV9SM1RFb3NaVE5mOFBNMXRRZjhUeXlsMXZHUkNrNUFPYk53bDVGZXRRNDZRZ3Zmc0gtY0VFTl9xOXFCU204WnFJWkg5OA?oc=5"
+  },
+  {
+   "title": "Running shoes are booming. Wall Street isn't sold",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T13:00:01+00:00",
+   "link": "https://www.cnbc.com/2026/12/20/running-shoe-sales-on-deckers-stock.html"
+  },
+  {
+   "title": "Anthropic announces new voice features, days after OpenAI's buzzy Skydive launch",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-17T18:01:52+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/anthropic-claude-quick-write-voice-mode.html"
+  },
+  {
+   "title": "Jim Cramer names 3 crushed stocks to buy amid market sell-off",
+   "outlet": "TheStreet",
+   "feed": "Google News: stock market",
+   "published": "2026-12-20T23:47:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObEU4NUttZVFHb3pnTGxqOW9qM0VTYVl5OVJxczlJZGJPNXd3LW5maVdkNHdyNUtYQTkzMnUwRHFSOE1nQkJvZncxcHh3T1l5R0FFdVBTbFV1UkhIZlJSU1FZYkR3dFBSQXRLX0tleUhRYmNQNHJ2WXZfSFlUVzV6MFVLbFZxbE1FTzZlY1ZfMExFQlUx?oc=5"
+  },
+  {
+   "title": "Nvidia Shifts AI Chip Strategy as US Senate Tightens Export Controls",
+   "outlet": "cwibc.co.id",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-20T23:44:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5SdTQ1ZVBZZVc0c1RrWnBqY3BPWUdfNlQ4Y09kR0trX0puSUtNWHJxdWNqSEg0ODRCdnJSWGRsUkdDTmF4MDlkenhVMEdWa0NqeWhXUGlocjNYQjN4V2l6aHFYcw?oc=5"
+  },
+  {
+   "title": "AMD Powers America\u2019s New AI Supercomputer: Can It Challenge Nvidia in 2027?",
+   "outlet": "Coinpaper",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T20:20:51+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSnJlTjB3Q2Q3RWx3eEVob3MwZF9qMGVYQm9URVJpYV9JQmg2MHNERHRWY1J2eWNFUXU0dHBPeHFFRXR2OHItWldGV0FZY2ZlNk5FRDNkdWRUR2pHcVBBMktiMkxfMjl5bzFndGhTbFk4Sld4NzlXZEM2NWV5WksyS2dUelR0ZGdDV25aNXRGSl9YMWlmNkpKd3dyS0czWFlHczBF?oc=5"
+  },
+  {
+   "title": "Wall Street's \"Shadow Banks\" Are Quietly Paying Up to 11% in Dividends. Did the Fed Just Give Them a 2027 Tailwind?",
+   "outlet": "The Motley Fool",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-20T18:17:01+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQQ09wZVpIOE82Tjg5MnVWNDB2VkZyclV2VHYzclFFaVlCT29Kbi1YUHhMYmtYWFo0U1RBbHlJWFRWdE1IUVJqOXJxOUI4bEF5QXdEWURhY05zVk9RdENZdUlBR1p0VjFuSlNNYTNYQ242cGpuTEVYeGxkTDdRQi1FTTlGM2NQQXV4alYwSE5CSEY0bEV3N1V4ZlJKb191Y19ZRzdudnZDNUNRZnNJdWNudkFUVkViYy0ycTdVdzc3MlJ5UUJUTWh1cW9iZ3Rxb0xKY3RVUVNmOHJBbzBJc2UydkxmSmRaRlZu?oc=5"
+  },
+  {
+   "title": "Companies say geopolitical risks are costing them money, yet few have anyone monitoring them",
+   "outlet": "Escudo Digital",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-19T05:15:01+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNeWhEY0hxZ0FGdEVITEkyMk5teTVYcVdhYTluTWN3OW40dV93NDBtRS1aM2JaUmVVTHZ4bWVXbjN0c1gzU19WVVBMWkRUN21DREN1MkNxRXVoM0FNSnFvZ1pfVFlQSHM3M1RjNHpIUTctaVpMYndlMDBLR2wyaW5xZ09PbFhMdWVOTEt6V21Ra0o5VGJGd2dNNTZtaDA1R0FkSWhadWsxUVlaZUY1LXdhWGtpNFQ5ckdCTVBKVWNYRUVkNy1kNWZremhFLXRlQlI5V3ZQajRVRGRuN3dEbnc?oc=5"
+  },
+  {
+   "title": "Hiring worse than expected in June, but White House says labor market on 'upward trajectory'",
+   "outlet": "ABC News - Breaking News, Latest News and Videos",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-19T13:36:35+00:00",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNNGNFemF1MkxCY1FJcC0xZE41RFpxb3NFQWlaNE9PNUNUMWtaRUFaVXlIWUdKa0lTVkc4UWFpbVE2cnZjOERHcUhIbDU1akF4ajBvUHdkU0RHUUxGblE5WENBcHBEYmxHZXhGbGxqNk8yZWQ3aW12SEpxbmtkbDU0aFJkcDdyOEEzb18xR1NiQy3SAZYBQVVfeXFMTjEtazlZUUpJRDNTYlpJSUlzNVNnbXhKT1p0cV9mODk2SDNzVU13R3VwYU9KR1dlU3BIaU1ySlJObmFnR1NBYzZhNmFERFpvbV8yQTh4VzRmX3ZUTGFSa0hxOWM3Q2E5MnpuRDJBSnZQYmtmSHpxeTZPY1B3OWNLdEF3VXJPWEtRSklicG9RcGFKTGMxUThR?oc=5"
+  },
+  {
+   "title": "Trump's remarks seen as warning to Taiwan separatists",
+   "outlet": "China Daily Global Edition",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T15:36:50+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOektzTE9tRjR0cmpQaGZNU2I1WFV6NkQ0Y2p6b2FRc2EzeDFmZzBjLWZoOGhfQ255Tk0yZ0lSYXMzeE1YWC05Q280ZGtUb2o5RlNkaTVGV3lkc1lMUkprSU5zYmFkRFp5UHZRdXAxd3QzWE0xYWFoYUpMRGNDOGZtYmV3?oc=5"
+  },
+  {
+   "title": "Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails",
+   "outlet": "Fox Business",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-20T19:20:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRjJ2X3BjbTRmQzB2Ti1IY1Q1dVk3amdIUVV1RVBZSEt6TGNVdTNySGtRblhNR0F0QWhIWEZlTGZObkUzbnVjR2VZU0hMQWl2ZGVHMnpCLXlmcDE3cFE2dFByUlQ5UFFlaExTNi1paW9ONXNNNDEtYTBuWld2Nzd2UDVZR05HZXFJU2tOUGt2UHhyX0xiRnBCV3BYRk5CMGhoUllmb05kb3rSAa4BQVVfeXFMUEUyXzd3cVFoYXdNLW1QTmw4aWc0bnNsdjZ3Zk5QT1NPeDdhX19UbE9jMUFVTHU5NUl6WHlZSGNKaVZJbWxsdXo2WUQyTGtkeXZYM1ZualMtNHFqZXF6Rkp0cGRic1A4ZjF1ZHlzeVdYUjVteEFPRDM2RGloRlQ1WHl6R3B1NF80UzFyNzl0R1NQZVM4b0dsLXl4a0t5TktEd0lGYVBCQ3R1T0FyWTR3?oc=5"
+  },
+  {
+   "title": "Micron CEO drops a bombshell after Micron\u2019s huge earnings beat",
+   "outlet": "TheStreet",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T18:40:56+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNjg4LU9FMmJ0aDEwX1BiMjVDVkU0Rlp4U2dFN0ZUNU1UamdWSjMwUDdocGFCT3V3THFWUGZBZGp2WmpOU2JTUXdKbllHOGdIdk04aXlTQVRnRTVjdDUzSFdVZDBUeElndnRoZGpWaEFERk8yc20tUXl0OUFwZEJRUm50cm1EVWgtTnBMSHR2dHZXaERieHJkRzJ2Sjh0UUJJU2lGNmtWVXQyMHI2dFVIMFdpcktFYUxFdlA3SmI5NGRPcE5oUlRsUUhNcVFRUENT?oc=5"
+  },
+  {
+   "title": "Brazilian Court Gives Bitcoin Pharaoh\u2019s Wife 30 Days to Turn Over Wallet Keys",
+   "outlet": "www.tokenpost.com",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T05:04:12+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5yaG9rV2VoX1IzSkhIcWVDWkRZSTNrb2swM0lzYmVoOWZGVkdscTN6LVA4YjdIcWVvN0pYQVowV090UUp5aW8xa1Q3ZnFhSkNqLVloNnZiRkRTR28?oc=5"
+  },
+  {
+   "title": "Beware AI toys this holiday season: They could make raising successful kids harder, childhood development experts say",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T13:00:01+00:00",
+   "link": "https://www.cnbc.com/make-it/2026/12/20/ai-toys-kids-child-development.html"
+  },
+  {
+   "title": "JPMorgan's bankers for the ultra rich are getting a small army of AI agents",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-17T14:30:01+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/jpmorgan-wealth-management-ai-agents.html"
+  },
+  {
+   "title": "Billionaire Ray Dalio Called Gold \u2018Risk-Reducing and Return-Enhancing\u2019 in 2019. $100,000 in Gold Then Is Now About $252,000, and It Barely Slipped in the 2020 Crash",
+   "outlet": "Yahoo Finance",
+   "feed": "Google News: stock market",
+   "published": "2026-12-20T23:44:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOLUtVZXJGcW9NSmtuUnJJcFgteGc1dHZZVi1lWXd6ODJoZVhpUzgzZDJJLW95ZWF2QzRyMWl6RnBuc2ZZeGdvbXVFMXh2X0hjUGFEX2lnZGwxMlFPMUhzWjh1QXNXQ0g0bExoTzlJTDlLdkwxMy1LT01ubTZwaVRaVG9WdWtlbXl5S0Nhek9nTlZ3OVk3UmVqZm05YkFxbE9vY3pPNWpB?oc=5"
+  },
+  {
+   "title": "US Senate passes chip export control package, putting Nvidia's foreign sales and allied toolmakers in the frame",
+   "outlet": "digitimes",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-20T23:33:34+00:00",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOejhRelRDd2lQZ1A1VlkybUlRdUNGSUI0STZsaU1JWlYzV0Zjb2xfeklGbk1fZlVxVkVsNFVFcU5ZNDJueW9oTnNFMmdDUjFReDdydGlORFhYcFl4dW9CNnk3VkhWVzE1eWZxTHo4TnlRUkp1SXdWSExXM2NNYlpQbS13S1QyQQ?oc=5"
+  },
+  {
+   "title": "Israel's Energix taps into AI's soaring demand for electricity",
+   "outlet": "Ynetnews",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T20:19:31+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1US29GaFU4ZmZVV00tenozXzMzMEFmeFFHNXNMTlcxR3RqSnEweE9WZ2JRM3hpNWdRdGVCeUNYRWVHckR0ajEyZFVMLXBXSDNFclB0Ny1Cb1BSeDhhQkcwaG1B?oc=5"
+  },
+  {
+   "title": "Vanguard challenges Fed\u2019s approach to fighting inflation",
+   "outlet": "TheStreet",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-20T16:47:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBacUtrOXJlRzhTY1FHR3VBMVBkWFk1SmtiWjA3ZUhCZWdCRjlFU2NxQ3FfdDEwams4eFliTmdaUFJfckpGUXhiMkF4VGVUeFhFV2hBcTB2eENMQllBaEZLZW02Z0hFb01acFRDYg?oc=5"
+  },
+  {
+   "title": "Nvidia Shares Surge 30% as Jensen Huang Returns, Sparking Global Tech Rally",
+   "outlet": "Vocal",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-19T04:56:53+00:00",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOWkZfa3dHbTJkSzN3NVJuTDBSMVd3ZUZBWFJFbFBYcS1PaWVGbi02VHZfRmhBNjNyeWpTRXFzWUFCVWtSM2tjOXpSYlRFeE1oOU5QZFd2eDVTaTV2enRmajhuZE1kYTFNbFNfMTdjS3hfYTRZeGM2a2o0dkZySUtWbXlucjBkVl9PQnJkdkdwbllJcFp3Qm9rRjV6ci0?oc=5"
+  },
+  {
+   "title": "Supreme Court invalidates most of Trump's tariffs",
+   "outlet": "ABC News - Breaking News, Latest News and Videos",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-19T13:13:38+00:00",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNTTZyamI3Uks3N20wbnpWemxhQTh5NG9UODJyVHFXUE5KTGFmMWlYSVZpUW9Eb2JnUmFjU1RJMWYzOW5pX0l3UXlPdWpaaEJqOUNmU1pQa2dNQUtvUjhwQVdweno2bU9kbTVNams1SmhqY1FrZklQU3BTTnF1S0VJd2RMNTZ1VmJVamt0SUdYem9JZ9IBlwFBVV95cUxNa0dWUktjN181VDcyUThKWGIzLTU1VnBsdlhOb3p6NmJMWHpodDh0c2M1WHA2SHZKdTRSQmhNbUxXZW13RllnbS01cktCOWhYY19MZXJtR2w2WnVfZjBYVGRDQ2pnM2NLTGwtZnZOZGlpc3FNM3ZQSWdETHNMQzg3a3hWMTdnV25FQzkyMDlOVkoyR3l6SkZF?oc=5"
+  },
+  {
+   "title": "Trump\u2019s \u2018Made in China\u2019 chip remarks rattle DPP authorities",
+   "outlet": "Global Times",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T15:16:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8tSGNDc0hUaGR3dl9oX3JkcmhzRUhtM215Z3BDeFRYcXNRT3E0RlNiempjb1pRNUxjckQ0OE5tOE9kNXdkVWljalZYZjc4MWNmSDRGdjZIOTlHTTFRR3p1ZGtB?oc=5"
+  },
+  {
+   "title": "Crude oil prices to remain choppy during this week",
+   "outlet": "The Hans India",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-20T19:06:28+00:00",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQeHAzakJwRW1ZNGxuOFlnSUdiTnI0VDFhMGdEZ2ZkRXZkSFl1SUxUdWhnVG9yaWZXY2NXUFNoR0F5YzJEc3IwZGMtVWhTaFZMVU9yWFBfUDZlZlFzV0p4SEZPZk0yQVBxVmVGSkdZNzZCeWV5ckxrVEVENVdfSXJhdzJIN2xFQV9xYUFpc0puZUJuWVZyaU1qSVNHNVXSAaIBQVVfeXFMTUFsRF90V3dFVkhscEZOOGREUTJKZFlMSkFrWEgzQnN1bnhCQ2JPZmxiMWtCd0JVRXF4aXd6WjlUQWFFMlM5YWxzV29BQ2V2b240Y25Bc2lSMVAwRXhBRmZOZkZJTm5nWUR3YW1NYV9FaENUWDdEdTdGaFpkNy1Cc19ESlJTWUQySUQ5QUhiWXJXQjlrYV9qZ001UEVuNEFXQWR3?oc=5"
+  },
+  {
+   "title": "Tech Layoffs Mount as AI-Driven Job Cuts Hit Before the Holidays",
+   "outlet": "Design News",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T18:22:46+00:00",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5RZTFWY19maTVQUnh3b2VlWGFUYS1rWkRnMTY3RHpGUmdBRGNVT01yYnY2bUh6ZXFhYXI0U0RIZENjc3MxOVFYUG52dkFBZWhtVkx4c1hMdExiRE1qODBWNDlrVGRRc3FGUlZpRTFyR094VW1kalpkTg?oc=5"
+  },
+  {
+   "title": "Bitcoin\u2019s 10 Biggest Headwinds and Tailwinds Heading Into 2027",
+   "outlet": "Bitcoin News",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T03:30:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQY1BSQ2JGTkdRMk1wTTRMdE9zVXlEbHF0VUdMc2V6T1J1UVhJem8tN1c4aFBBbldwZWF5a2pVSzg4dVktNnkxVmdUNGlob0w3dm03YkRMLXZmRGN0Z0xTQ2Nfb0x6RmtaYzNpWmQ2c0M5MW9uU3JtakdqYTNRNUxfWVVZa3VFZk1NTUZJeDBJZ0JsX0thWHA1OXBaTjA?oc=5"
+  },
+  {
+   "title": "Dividend investing trounced the S&P 500 this year. Here's your income shopping list for 2027",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T12:45:45+00:00",
+   "link": "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+  },
+  {
+   "title": "Chip stocks rally ahead of Lutnick's Nvidia grilling",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-17T12:43:19+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/nvidia-lutnick-testimony-chips-tech-rebound.html"
+  },
+  {
+   "title": "Robinhood Stock And Other Rate Sensitive Financials Worth Watching Now",
+   "outlet": "Yahoo Finance",
+   "feed": "Google News: stock market",
+   "published": "2026-12-20T23:12:03+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQLTN4N2JpVVJCY1hncTdHV2E4MkVNRkNOTFZLa29hcUgtQ05RUkRQdzRGeXZvN2F3UVZkUnI3RGRobDRabWMzYmUwWFNoOFVjc1Q4N05MMXltNFo5aDdac2RYOW5VcjI3R3VGQXlYVG9YdHZtYjk1Mk5jcWIzTEJ0bnppSmZDSjlSTGpSdFhpLWRHZnBZV3BoM2pCWDVfU2lnTEFj?oc=5"
+  },
+  {
+   "title": "U.S. Senate Passes Bill to Track AI Chips to China",
+   "outlet": "\uc870\uc120\uc77c\ubcf4",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-20T23:28:26+00:00",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYm9ZQm55TG02TzJtZzE0ZWgxX2xJdmd2YVNoZElydW9GUVVvUzdrUGloQWFUc1hTd1E2UFBPdTU1eEZnQlhVdjdyN293eUV4QV9JMEtaY0ZXRmdoeE1KNjIwMDNzNGxKRFpCSklVcXRlRVpVc1BhSmtubnA2NXg1LUU5NDI?oc=5"
+  },
+  {
+   "title": "Bitcoin Mining vs. AI Mining: Can Nvidia GPUs Create a New Source of Crypto Income?",
+   "outlet": "Coinpaper",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T20:10:51+00:00",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPeTJEWGllQ1FqQnR1OFBDVWkwQVNOR3g4ZE5IbU9RQXVxOEQxQUU3MzhzbG50UVc2OERJQTdxdDlQUWpYYm9JZmJ6Q2lldEtLRGNKeWI1dk5iLUNIcXlGdkNKdWV3TTNrV3p1bHU4c1A0TFM2Rk5BUzZZMHBfQUxGTGZNSGNxaS1yRkNNSjc2TzF5S0p6alk1ZVpqM0lxNFRkRzdVSmxkMjdPUmxGc0E?oc=5"
+  },
+  {
+   "title": "Byron Donalds says Florida has to be ready when Washington tells states to do more with less",
+   "outlet": "Florida Politics",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-20T15:54:50+00:00",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPYU56V0djdDgxV3ZJeTdFWEZHNUNZQUhtaURMRW5McmUtWkd3TGhrSFpOZjZyVDgyU3pZeTFHZ1RPVUVaVUptSXdKdXlIMDJUOTdyblBnSkt0X0VKbVZkZldXMUY3Q2ljTVp4VldYMXNLaUJKS1g2Y0JNekswTlZsRDFWb0tWODktZVZiTHlnbWE2QldwUlRnd2hOSGJwTXg4VXZlYUlSczZBbFpFVnVLdmxtZTRqZ0VPNXFCV3Fn?oc=5"
+  },
+  {
+   "title": "THE RETHINK: Cash-Rich Oil Majors Face Post-Iran Strategy Rethink: Bousso",
+   "outlet": "EnergyNow.com",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-19T03:50:05+00:00",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQQ1dteUVaQXFQMkxoTDdtYUtIbFpPYXVybzJZMlFyblVncDhxX1VBNUNSQXE2cy05dWhsLVBoanJDQmZPWE16ZnRKbnBCXy1SV0pPZHZpWXUwLTRmaU8yeU0tdlhjaklxUG1Qbk1EaUM5VVVKdHpnTFp3QVN2SmpoRVF4RXZTdFNrclh0ejNpNExhYS12?oc=5"
+  },
+  {
+   "title": "Leaked memo highlights war between Trump admin and the Supreme Court",
+   "outlet": "AlterNet",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-19T12:40:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBldE9aNHVmWTR3OVBaLUpCRTk0NEkxWU5odHBfajFDNUY2SUZNMW1BV2hfZktScXBRS0pqNjJlblpyMWVHUVg5V2ZncEZaZU44eTRZNkg1NmVBaktwZGJTamRWOA?oc=5"
+  },
+  {
+   "title": "Trump Calls TSMC\u2019s Taiwan Chips \u201cMade in China\u201d",
+   "outlet": "24/7 Wall St.",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T14:37:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQclRoaEkyNVRnNHhUMWJpSkRWQ1B4MnhQSUh6cjVybEdzUHhYQmRRdFBCMmRNZ3Q1TS1aSFZBOXFqbDNZYWpIRExlNjE1OGs1NEh3VVVNOVpYMWQ2b0hpY01wQnhoQ1BBaXlCakJnTEZ6aV8tWGw0VW9Hc2pPN2VIUVh1UzBLemJzNEJmTFJsMmt0QQ?oc=5"
+  },
+  {
+   "title": "DeSoto County Gas Prices Near $3 Ahead of Christmas Travel",
+   "outlet": "DeSoto County News",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-20T18:24:26+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQMHhrSWJqWnNYWlp4MThhMDhhVEt5MG4zckhNVG5IOGRkUWtJdlFselJYSmlRT1Nvb3ZmTnI2NUJONFRDanU4V3RNLTFES0RhMGg1ZlJRb0c5NnloWTcwQW9xRUNkQ2dMa3Nmc0M2UXJGQXIwVVlWa2REX3AzRm15MGxkRVpVdTBzVERB?oc=5"
+  },
+  {
+   "title": "Red Cat Holdings: The Guidance Withdrawal Is Concerning (NASDAQ:RCAT)",
+   "outlet": "Seeking Alpha",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T17:58:14+00:00",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONTZpVDJza1RYem9MYmxJQ25KX1JuT21fdVZsNnprY3RneXRWSHRIU1VSS3otdjUzSWJYVUF0b3R2WkpZMnYtT2h4M1ZOakZWRmc5b2QteFNYWko5WllCMS13OWJfR0JieUk4VElOM1BJZS1ma2ZJQTRUYnBEUkFJTHdYMVFNNjRmd1FUS3Iyc3IzTERwdWZ1Ukt3?oc=5"
+  },
+  {
+   "title": "Ethereum\u2019s Cryptography Warning, Bitcoin\u2019s Upgrade Debate, and More \u2013 Weekly Recap",
+   "outlet": "Bitcoin News",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T03:30:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcUFGUmQxSzdIS0JFNEw3b1I3akNld2paSXdVdHpBdUFNbWNWWnl1ODVJa1k2RHpTYVpLbGVzQk9KMlZIdzNWaE55bGQ4UWZBUUs3YXAxY0xMMVZCTEhIbWZiSUtNbi0xT0FTMWtCWnItei1JRjVHc2x3UmhpRGppd3k0TUY3Q01wSXFtcjhxNGRhMDBWQmdrX1lrOW5jZG5sb3NmNzdyeUdFakhDUWJSRg?oc=5"
+  },
+  {
+   "title": "New Berkshire buys push its Delta stake above 10%",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-20T12:30:21+00:00",
+   "link": "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html"
+  },
+  {
+   "title": "TikTok fined $2 billion by EU over \u2018harmful\u2019 addictive app design",
+   "outlet": "CNBC",
+   "feed": "CNBC Tech",
+   "published": "2026-12-17T12:17:23+00:00",
+   "link": "https://www.cnbc.com/2026/12/17/tiktok-eu-fine-addictive-design.html"
+  },
+  {
+   "title": "The Nasdaq Is in Correction Territory. Here Are 2 Top Growth Stocks to Buy Hand Over Fist Before They Skyrocket in 2027",
+   "outlet": "The Motley Fool",
+   "feed": "Google News: stock market",
+   "published": "2026-12-20T23:09:02+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOVUk1NmtaS0NqSlVZOEkxNjVnVVRJMXhlTUNtNW1PTTNDR1JHdFV1RDhDeHdFcFY5OTlBTTlkdEZpLVk2UVI5N3lVM2YyTWlnbUV2c3kybDljTFhrNXpibmwwSkxUVkkxV0VCMEdhWFM1RV92ZnJWdW1jLWxCV0x3cUlUdGhITUpHcTVuMHNFNV9oeXUybFpxVlJfWnprWURJTm5CVlQ0TWZPU2tUQWFOQ0FqZ0tSaEJoT0lfd3N0b2h2bHFwVnl5SGdBWThVZURfMHgxUGgxdTF6dUZtQmlYd2I1QWJpQmU1LXh0VERoa2tMd3c?oc=5"
+  },
+  {
+   "title": "Sen. Kennedy says Lutnick is \"good at dodging\" on Nvidia, but he needs to \"tell us what's going on\"",
+   "outlet": "CBS News",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-20T23:25:34+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPeVNMWExTNU5OYi1pTEk5bFVZd2RNQWRXSkFlMDNiYTJLeUFJQTl2N2ctZUpIOUlRakdpRjFPMi1EYXVEM3Q1U3JzRFB2b1Bzb2JZWjJkaWFDeTU4NWxxOFhKMjNpbmZrNmFHWkpkRHJFXzZfTzVpUG1OWUQ1ZGpaSWdOZ2NQM3haUmc?oc=5"
+  },
+  {
+   "title": "AI Investing Without Nvidia Stock? New ETF Targets the AI Infrastructure Debt Market",
+   "outlet": "Coinpaper",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T19:55:50+00:00",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObTJVWHNlcnAxV0dhNWRqbFRZOEpaSGF4OFNzSEg3TjVjR2JyTzdVdnZGbkdFYjBNdGlkaHFJQkVuUllydFBxRldGcVQyb1Y1bFRGU0NoNzAyRkN1U21ITk5OaVRINXcyYm9UUmFiUzNBQ3FMeEJaSVBwV0JvVEJwQVg1RGJQcHh2YnE5ZTdTNV85RDBEMTB1Vm41OWhqa2s5M2FTNXdOdmtiM2swdURLcA?oc=5"
+  },
+  {
+   "title": "Real World Economics: A primer on the Federal Reserve",
+   "outlet": "Pioneer Press",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-20T15:26:57+00:00",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYmFqcGtRem1VVWFYcVh2TGY5Ti1sQzFkSGJRMXdTbXR4ZURoOU1PdTRyaVFBSURQYzBrc3pBOTJNN3FxOEUtQkhrQVlscXNHTk9iZVZQVTdFMko2blRvenBRSlNjOVlUMEM0QjBIb3J2OGJlZ1dxR090LXo0ZjlDQUNVWm5PM05jbGhZRHZWaW1ZN0JlX0E?oc=5"
+  },
+  {
+   "title": "Oil prices unlikely to fall sharply as China rebuilds diesel stocks",
+   "outlet": "TOKENPOST",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-18T21:20:20+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rTnNQcEhkZXFHc0REcVVyWGlXNGJaTTE3ckRPVDlpbkx2R01yNmgwWXpOZXlnb1JBWHlrZ0FlZEpkQW5CRjlKU00wRk04ZmdEWEhxNW1CYkRvUQ?oc=5"
+  },
+  {
+   "title": "Trump says he wants Fed Governor Lisa Cook out as Hassett preps a report",
+   "outlet": "MLQ.ai",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-19T11:26:16+00:00",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSzEtQ0JHcVVETXBiZ1pkU3JFaUlhUmRaUnEzOWUwVWNfcWZkb3VhLXBsQjJGcDZIMkJQVVZnb2I4VTJzckR0RThweml4UDJxdk9xWTZMaGFFVGFjemZVQWNsTkdJa3p1Wm1KdzVxNWFwRFVTOVdQVTBidWppU09TY0dncmVhVWd1d2EwMjgwRklwanVaU1ZUbVB3Z2xQMjRKZ0JDTA?oc=5"
+  },
+  {
+   "title": "South Korea's Trade Chief Heads to Washington to Confront 'Section 301 Risks' Over Digital Rules, Auto Origin",
+   "outlet": "BigGo Finance",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T08:45:32+00:00",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1CZElLMGZjVDNSNlVhNHhzV2x2VjdCRlVKUDBYZE5PaS05bV9nUjJuQklpeURPeHAzWnZQME9xOGZ3cE5QdE5wVmxkSC16UGgtSlFiVDFZMm9EZVRTWmd5RktpdG11N3BFcUVYSHZyOXZpQTJ4NkE?oc=5"
+  },
+  {
+   "title": "Geothermal Can't Match Wind or Solar on Cost, So Why Is Everyone Piling In",
+   "outlet": "Crude Oil Prices Today | OilPrice.com",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-20T18:00:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZnlGVVBsOFR6elN2RG5yNkZPR0EtTU1RMXZNRzBUZm42LXJneExnZ2FhX0xUU0dYXzc0cXNrbF9Sb2FhNDJvVUNKdmVmSjlHVjNwMF9YZXZ5T2JsUXNwNkRNQ0Jac1RFOEhlVnl0MnFCLXJoUXZBRXBhamFRSThsNE1NRWlpcHQyd05vLUFtYXhaV0hNemRLcktDM1QtdVZFZXBXem1LaGk0dDNqcTFXQ3BDTlZSV3E5YXNHbtIBwgFBVV95cUxOOXRfU181SERwdkJnV3RINDVPajRrX21aZEhZV05wSXIySHJ1WDBXQUJHQ1F6Q2JGS0dRdWl0SHdiU2VtQmlMR28tc0VlWkVOcFFjelRWbWxYMVZEbzdmWWdvQ2ZSUUowVGtoTUp0emt6MHJZWmZaSDlxUWkzZFJfTkFZY2Npb2d0NTJwaEpZdDdWd0dnOVM4UWlabHhFMUxQbEJhRjgxdUFEUTNrVjJXeC11RndCcjRVZFJjdGs4blBSZw?oc=5"
+  },
+  {
+   "title": "Novo Nordisk Announces More US and Denmark Layoffs After 13,000 Departures",
+   "outlet": "International Business Times",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T17:54:22+00:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9KUEpHdWVFT3NqWENRbkRDQ2tfUlc4dmRuNzBGSE0xV240b09VaDhSbnZ1c0Uxa29EckFVT29lN0phYjFyTnNzanBTQ1Y5SlhsMVJoZDBuWDE1YURCZnhxWFQxaGh0OXJpOEZV?oc=5"
+  },
+  {
+   "title": "Dubai Licenses Bitget for Crypto Exchange and Retail Margin Trading",
+   "outlet": "Bitcoin News",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T01:30:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZXFRaVZwWFl5V2pzRF9NQVhYZHpwQ3d2VzVQMkFjTU9XVkV5QlZXZUIyNVlYcmFMb1Y2UEVOcnlMNnpnZWRuRlhjdEZVYkEwMVFvVWk1N3JzalVlVDJOTFN3VkhqLURjYkZ4OU5STEN3akwxMjk1TklTcFhJSHlkbzBUOUMwOXlKbFJ0cEtMajA0WVd6RktYaC13TDRkVlYzYjloeUFlRE8zVWs3dHFTUGVjcVM?oc=5"
+  },
+  {
+   "title": "You're not a bad person if you feel weird about a friend's big work win, says expert\u2014here's how to handle it",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-19T15:30:01+00:00",
+   "link": "https://www.cnbc.com/make-it/2026/12/19/what-to-do-when-you-feel-weird-about-a-friends-big-work-win.html"
+  },
+  {
+   "title": "Stock Futures Drift Higher After Best Market Rally Since April 2025",
+   "outlet": "Barron's",
+   "feed": "Google News: stock market",
+   "published": "2026-12-20T23:05:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9IVjZyemEzZi03U3NkbnE4WUZMQlA5Ym5LLWVlV3ZKMWVPRS0xM1hpblhGREljbmZ1N2ktR0l4QktMS09pejFBcXFqR3JuX3ZCcUg3dWc2LTZLTmZxOGJ1RENYaXF4WEZsbGZEalRTV2VkZ0xyRjVwQ0pR?oc=5"
+  },
+  {
+   "title": "Stocks in Asia may slip on US chip export curbs",
+   "outlet": "The Edge Singapore",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-20T23:24:08+00:00",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQMUhiOUFpanVXTDF3NjlkX01zLXBUcTZMWDlhd0UtN0M1RXB1SkVEcGdYdkd6VmxEVHFheXk1Z2tXbERqc1lJMGY4THZUMWhhWFhhNjJ0ajR3QlpYZVNEY2Z5UkZDeDh6ZE0zMmZKYjRjSnRKN0cxU250blc3bjRxbG9oazlLVGtreFV0ZnpCQ0dadFU?oc=5"
+  },
+  {
+   "title": "Copper Price Forecast 2027: Can AI Data Centers Push Copper to $13,400?",
+   "outlet": "Coinpaper",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T19:30:49+00:00",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPcExFcHFSa0l3UTVxdk1TVjJJYnpBZThuQzhqZVVFQUFIOHJOdFNXbm1BUUh3WC14Tk9xWjVUNjN1dDhnZ09EQ3p2cjhFRlRxeVRSQzNENG9pUi1oRGhCWV9LQVA2WE1ZZE5oMXpFdGNxTGRxNGZaYjJIZVpkcERneWY1WDlQTVhuUXhUTC1WcHVLa1owUWpwd2pfLW0?oc=5"
+  },
+  {
+   "title": "Will Interest Rates Go Down in 2027? What the Fed\u2019s Latest Hike Signals",
+   "outlet": "Norada Real Estate Investments",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-20T15:21:44+00:00",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWDNnUmZkUFJXTVhtTnNWSjA4VGN6ZkFJdTlSN2wxckM3UnhGakFiRkgyQ29CemNLQnNkbDlLTENvUXFsUHZTcXV3WTRfV0xiUnJXZmV1TFVCMkptTW44Rk9DNFQzRlpGek9adVctUTd1WHFONFBYVGhjc1RKZ2pVUENJV0ZqOUQtN1k0ZVp1dFo?oc=5"
+  },
+  {
+   "title": "The Central and Eastern Europe Fund, Inc., The European Equity Fund, Inc., and The New Germany Fund, Inc. Make Yearly Distribution Announcements",
+   "outlet": "FinancialContent",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-18T21:10:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMisAJBVV95cUxPWFV2NmgwaXB3R0lGakYxUjM5TlhJRDR5YzhZMTVhcXpmaU1YNVRtRnFFZUFTc01qT3NobGh0Q3FQa2NGZ2stZkxnREI4dWlpWjd5WkJSby1HZXJHYXpvRWpvelBpWE01T05MaGRBakNNcEZTVVprWGk4NU5aeUtTeHBtNzFzbWI1aTdOZ3VQZXM2WGRGZ1hRYlo1NXUzUVlycjUtNmljREF0Z1d3c0pKVW5DNTBjZVRwOXVEc3lMTzREdEx1bW5ZdlhkU010aWwxeXdCWF9nNWttc3Z5cTJJV2NiUFpBWFRBa1JuLU1ObEh5M09NbERBY2t0UTZQUk9rSWVzdHg4WFQwQ0l0cUwzY040VkFLMWJwd2ZPaE9COE1MS3IwRW5VWXp4OEp0dElF?oc=5"
+  },
+  {
+   "title": "The 2 Biggest Threats to President Donald Trump's Economy and the AI-Driven Bull Market in 2027 Are, Ironically, Trump and AI",
+   "outlet": "The Motley Fool",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-19T09:04:01+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNzVaZ2R4MUtDNE5CVTc2SWVDcnhBLVl6bHVRMWtQLUlWU2syWDNFNVZvVGRscEt6YkI5OTkyb2FLQ2Z0eV9YbWlPeFlTcTRPakdVS0RSQTZKeHl5S0xuUlpiUEtBZFJTeEJmclBOc0dWbl9tbHZNUWM4NGlwV0FWaUNLeXJLLU4ybHhzd0tjQmljZWJVMUQyNDE3ZjJpNDk0dTNpZUR0ZGxVY2xZbGFBVFNxTTNHSHRIY1ljdGZYbmdGa2lxQmFJamN4dWpzZXBr?oc=5"
+  },
+  {
+   "title": "U.S. Blacklist Reaches Yongsan Shop as Trump Calls Taiwan Chips Chinese",
+   "outlet": "Seoul Economic Daily",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T08:30:36+00:00",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWV9hVTdtMm01N25HVlA5bG9fejhWbXZjNkpxVW96VXNyTUJyMUFoR053MkN4a2dYUDhzMDlNVGc2WFJGNUhueTNEM2JMSnVWcktvWVE0cFFOalVnMXpUcV9zWWJpM3VEZ0FheXVxY0xvMTVpZk5YMnlLdEJ6TkFmazY2LXhDZVdZdkVqcGxZaElnSU9qU2N6ay1naw?oc=5"
+  },
+  {
+   "title": "Crude Oil Jumps as Iran Widens Attacks, but Goldman, JPMorgan and BofA See Prices Falling in 2027",
+   "outlet": "Benzinga",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-20T17:30:07+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNdjhEYWRzTGVIVEJjZU1YVUtFSWZwUElMaEZtaVhiQlYyb2tscTlwVmVuUTZaNjQ0MWhkQVNVdXNTaE1BUkxXTFB1eDJmR3pWcm1vaTVIVUM0cTV6cnBvcDA5TllqZDZZUmlVcUdReEduWlp5LU9hSmM0ek5temRVaEtaSlpaakNhY1FhY3RndFZtYnc5amNLdXRsekNGRjVzNHRWdzc4VHZ1bUdSUlhKMmFOcFVCYjZUS3ljTFJOZW55allFdUsxc1NteFk3T1pMdnQ5aTBTWGplQ3Fma3VhNV91c0l4ZnFhYlNV?oc=5"
+  },
+  {
+   "title": "Op-Ed: What I Said About Layoffs and How the Council Avoided Them",
+   "outlet": "Living Snoqualmie",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T17:33:39+00:00",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZ2lHcHByaDRTb0FTc3BMLUluRG9HYXJwWnNLX0tlYXFGTEJvVFNmeFpZUTAyb1YxN2hMeGFlczlEYk5JQkIzZUpGLVJheWZ4WGNGLVVOUlRRdjlISWhBVzdvbXZlaXVIVFhJZTVUYm9MVkp6NVhJcDN4cUs0SjZIRXl3YVBTX1hIWTN4bzN6cHU1TmtiVFJVekdn?oc=5"
+  },
+  {
+   "title": "DOJ Targets $1M in Frozen Crypto After Man's 401(k) Was Hit by Scam",
+   "outlet": "Bitcoin News",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-20T00:30:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQjI1VE1uUUZQYXZpaTNoTFR3NzUwdWo3eF9ucTcxQTQyenFSelBOU05LdU80ZWZZLXdkZXRmeEFDMGNaSWNfTDQ1bm1KRmJhMTBEc2hqZ0Jqei1JdFhTTW1HTlZZU2F5ak9NdDJySlhOMzJOZklnYVlBdlpLQzVrSUx4b185TnlvOGFrOWg4bTV3ek95dFZLa0JXU0RIZzcwRmJyOUdtV3NHR2ZjX0lMTQ?oc=5"
+  },
+  {
+   "title": "How a bootleg console-only version of GTA VI got running on PCs, thanks in part to AI",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-19T14:59:19+00:00",
+   "link": "https://www.cnbc.com/2026/12/19/gta-6-ai-pc-builds.html"
+  },
+  {
+   "title": "Futures Due; 17 New Buys After Big 3-Day Rally",
+   "outlet": "Investor's Business Daily",
+   "feed": "Google News: stock market",
+   "published": "2026-12-20T22:46:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaF9nRldGbHFMa0lpZldjUXRIeWhwNGViQnpUMG90UlU0cFJTWGFTOXBURXB5QXM2RS12WWhxVktKQTgtR1dXdDNvWnRyOTB1VFJxZXh5eklIWGJqaUkybTdxU251UTBfUmpCNU9GOFpubVdwNk9SUFhtRWlMc2RBcllrMzJhc3JjYU9yVVZGZEtYLTN2Qjl4eTFJeGVJUHpNTVowb0ppLUxkUldCM0VRMXV0ZzNsdw?oc=5"
+  },
+  {
+   "title": "Senate passes export-control bill amid Nvidia concerns",
+   "outlet": "The Canberra Times",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-20T23:10:24+00:00",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPM2JzYzR2emdwX0ozQzJuUDIyM1pqVXRkRkF0SXc4dFJNeVFTZWFubC1XYlRHU3JBMUxHQ1h4MjI1aDZFbldRTjlNNGtGbG9hX1AxZVFwNjE3UEhGSkZIU04teEM5ZUYzQnB3aEM5UTY2ekYzdnBOTUJqNnloRl9DWXRiWEJoU0FLbDE5RmlMYl9rOHZiUWhJWFBjWVc1VWQteTVzYw?oc=5"
+  },
+  {
+   "title": "Colossus 2 AI center emits up to 1,250 kg of nitrogen oxides an hour",
+   "outlet": "TechRadar",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T19:05:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNczl6Yk9oVUtmd0NQWnNZdmg2VkdZRWVRSDRucmFLREx6RU1DNm8xcW0yaVk3MjlnY1hRVnFELUlWcTlCeFVUZmNvMEJJZFlFSkROWTZLNHRmaUJiUzB6MnlXTjBlLXEtV0YzamRpQjNsbzlHTmtxQWQ4aVZMWUtpUHl0RTFHanpIeHNjMXR5M09JWW15QldlUEYyWGZIcEFZejJGWmNOQVVhSFRybUhsYVJmOWdXM28?oc=5"
+  },
+  {
+   "title": "China rates, US inflation data to test thin holiday markets",
+   "outlet": "China Labour Bulletin",
+   "feed": "Google News: Federal Reserve OR inflation OR interest rates",
+   "published": "2026-12-20T14:03:58+00:00",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZk1pSk9XcVZFajhoUDhCNUNEaHo5LWJ1OGQ4SzQyRjgxSkI4Y3JOSFZEdHI0cFQ3bXVwWFlZU3RjemttaEpsd3Y1LW9wZTN5aVYwNHB4MW1mNUkwSGNQc3dTQTRfc0drV1BNdE56aERGODljYjRBeEVIdWZWeGJ4b0N4anNTcXl3LUdYemtTY2ZNSHRKYUM1cVFhOWw?oc=5"
+  },
+  {
+   "title": "Crude Oil 2027 Outlook: Will Oversupply Risks Return?",
+   "outlet": "Forex.com",
+   "feed": "Google News: geopolitical risk markets OR war markets OR ceasefire",
+   "published": "2026-12-18T19:22:29+00:00",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPbm9KbHFCQVJMX2xOQ0locGQzWlE3eVUyd201b294N0h0eHUyaDFJLUhZRUoyVjdmTktRR040YzlwWU5BWDNjMnphR2I4TUF3YVF3cmV3bVVVUng3S1lQWHNvVVBYVWNYUDhlb25OdU1PaE91al9fZGhVQlBfSTJVSk05YXcxM2VFZkZUSzl0dW1aRmoxM2FRX1JEZw?oc=5"
+  },
+  {
+   "title": "US population growth hits record low amid immigration crackdown",
+   "outlet": "Jamaica Gleaner",
+   "feed": "Google News: White House OR Congress OR Supreme Court economy",
+   "published": "2026-12-19T06:06:11+00:00",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVXhFMVVSTkdScUR5eXg2X3dPbTBWUm9uUzVQaFpmUGFjVkNJMzNvdk5ZWFIyQkxqbzU2c01NMUdhQVhwSmZvVFpmak42Y0VKSVNJMmY4MjlhWHJIUkk5TDlGU2ZuWlFlWlR3LURwR2VaVUlBQ21QOHhtbUZ3ZkhJRkFySHFFNDZPSmZqekhaa2QySkpVNjd2bUdrbFd4bGpYQkpTQU5KdHpRc0dtc3BYY2JR?oc=5"
+  },
+  {
+   "title": "China's export drive, trade barriers, EVs shape auto sector in 2026 | Daily Sabah",
+   "outlet": "Daily Sabah",
+   "feed": "Google News: China trade OR Taiwan",
+   "published": "2026-12-20T08:23:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQY2ttbS1ESEx0M3JOM09oX2w1LU1IazhqRngtc3Ywem1SYzJmM0RaaVN0YTRwVmpFYy1iVnZjbnVPVDJELU5LYnVpR3Z6ekVJQTVWYmRxRWxmQzJ5bG5oUGpSbER6U1NJVlRoZHlBYm56S182cGQ0Q3FNV05qLU1pZy11MUtnVkswVmlhMlRNMzgxb2FxSzhDVkJNa0pNTUFkRkJpSGloeS1oX19sdlo2edIBtgFBVV95cUxQdXFkVHB1UzVlQ3g1MUhzMGxETzZVUTZMenZaWUJwZ0lkVkR3NS1qb3RTbGwwQ0g4S181dElNZlhFSmcyZWt6cDVMM3dMcUZhaW5VQUF0NU5hVG51ZUtnNkkzczk2WVlvRV9uOEtIaEJVU0taVV9TMS1PN0UwNEgxWDdXU3lRZG05elp5UE1fc05adkxnczlRMHM0WkFxNlBFa3BFY3c5cHN4MGNlaTdDdGM0UVc4Zw?oc=5"
+  },
+  {
+   "title": "Brzeski Sees No More ECB Rate Hikes in 2027 as Oil Shock Ebbs, Job Insecurity Rises",
+   "outlet": "Kathleen Hays Presents: Central Bank Central",
+   "feed": "Google News: oil prices OR OPEC",
+   "published": "2026-12-20T17:10:05+00:00",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5BWFV1aW1xeUJ6NkRaWGlqVjdnT2FlZEwzMzdrMjZoQUZPUE45dzdSM3gyNW1qNDN3YThJN2lWbk1tcGJvMnhVYTFGenF2VVVvRDJLODA3UzdGRWRWNEtNZlJRWDlNanlBU0tjWE9lTmxGYmF2c3VodFJDVQ?oc=5"
+  },
+  {
+   "title": "Two-card setup combines bonus earnings and travel perks",
+   "outlet": "www.insideflyer.com",
+   "feed": "Google News: earnings OR guidance OR layoffs",
+   "published": "2026-12-20T17:00:54+00:00",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUDZMRG9uMFQ3RnVGUTJIc182SElXYVZmUExEVG8wYk5jbWtxMFQ4cEg5ZnRGYkVZT3NseThLLUNkenFGbVFVRDcxekhndnNsN3paMjlyeS05S1RFVHdVcXJtY1ROOUQ2eWhtY1RpUmE5V0FxVGM5OXJhb191bTNTQUI0cjg4WnFMdkhsMmFWSk1fVklz?oc=5"
+  },
+  {
+   "title": "McGlone Doubles Down on $10K Bitcoin Crash Call for 2027",
+   "outlet": "Bitcoin News",
+   "feed": "Google News: cryptocurrency OR bitcoin regulation",
+   "published": "2026-12-19T23:57:55+00:00",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNzBQMjJla1g4ZktRc1k0S2t1SEF6ZVl3eEFCaVV0dnZnZXJLdUhxNFJOdldtcEdocGpjWmQzdUlQNzFwY255S1dicnV2RDhORl9sbmNULVpEd0tFVE9XS1U0YW9DRTk3TnR3Qm80MHJDMHpncGV1TVlTdVZnVzRqUVZFSU8zRHM2Z3ZLVFFjdllLb1d4bXB4TDAyRzBqM0RR?oc=5"
+  },
+  {
+   "title": "Congress could take another crack at improving the U.S. retirement savings system via 'Secure 3.0.' Here\u2019s what may be on the table",
+   "outlet": "CNBC",
+   "feed": "CNBC US top news",
+   "published": "2026-12-19T14:30:01+00:00",
+   "link": "https://www.cnbc.com/2026/12/19/secure-3-retirement-congress-2027.html"
+  },
+  {
+   "title": "If Another Stock Market Crash Arrives, History Says What the First Year After the Bottom Looks Like",
+   "outlet": "The Motley Fool",
+   "feed": "Google News: stock market",
+   "published": "2026-12-20T22:43:02+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPZHVPZWJUSmdwNkhxaTN6SlhFeUZLcVdiZ1NNeHVGSDk2VGZULWJJdG03cEt1b3BLcXE2N1AzMTJlR251N3kwUEZmbXlGZGFHMjdrb0I1R0JXTGxoYTVMU2NRdnJOVHZMWVpVaHl3WVJOU1hjSmdncVdxajB6TTBPWVUweDNnNmlTY1hybFRFY2RVVm1vM3A2VGs5YmxkLTdjVEYxQUJZTzJNdFloX18zOThNdWVRdVRiZ2J3dFUwcno5MVJMOXJHM0tsZUlqWEdOYU9RRUhoYTA?oc=5"
+  },
+  {
+   "title": "US Senate passes chip export controls, sends legislation to House for vote",
+   "outlet": "\u8054\u5408\u65e9\u62a5",
+   "feed": "Google News: sanctions OR tariffs OR export controls",
+   "published": "2026-12-20T23:09:44+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSENJSjN4WDVMSk9GYkpNNXZZMXNZTm4xQVREaHpNOUVhdVJkb3dtUWVQS25yZVZKdE9XSWNZdVBsY1kxYnd1N0x1dEUtb0YyOXg2VThobk5ydl9xZ3NyaUIyc2F0MFN5MmFtQVFvNVMzLV9RMzUtdWlXbmFCV0VLNnFTT21BUG53LXlvUGd3SGVtVnE5SWY0ZXQ5TldHTWR2bnQ2TnRwNUhvUQ?oc=5"
+  },
+  {
+   "title": "UK invests in sovereign AI infrastructure to accelerate military innovation with Ukraine",
+   "outlet": "GOV.UK",
+   "feed": "Google News: AI data center OR AI chips OR AI infrastructure",
+   "published": "2026-12-20T18:59:37+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNaWduN1JwYUc4aTg5bzZNV2Q4UlI0c0dGZXZTbzB5bW5FMFhCWTFQVEJ6bTJZZGZnNUI5SUdLVU9NSzFMb3J2X1RjczIycDk3MDNTaVJxTk9jZ3dBZXZfQlVyOHpuelRuVTAyY1o3N3VfZXJYQzNrdWpvOFdPUEJpaXJFNV9pZTNtZ2N0TUlkbENPQTdheTBnbFcxeTRFcjRuWGEwRmNpTkNuRHo5REo4M0VhWUtIa01vbUZtT0RTWU8?oc=5"
+  }
+ ]
+}
